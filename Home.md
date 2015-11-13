@@ -1,4 +1,4 @@
-Photon Controller End User Workflow
+***Photon Controller End User Workflow***
 
 
 Photon Controller is a distributed multi-tenant control plane that, in a production environment, would be deployed across several hosts to provide high availability and scale.  This environment provides a minimal functional deployment on a local Fusion or Workstation hypervisor. The goal is to provide a working environment to allow testing of basic controller functionality, but will be severely limited in terms of the number of Clusters and VMs that can be created. The installation itself is very opinionated.  We have seeded meta-data in the Controller to minimize the steps required for installation, so you must use names and network configurations that we have pre-defined.
@@ -6,12 +6,16 @@ Photon Controller is a distributed multi-tenant control plane that, in a product
 Requirements:
 
 Windows or Mac Desktop with 16 GB RAM and 50GB available Disk space
-Note:  if your machine has less than 16GB RAM, you may still be able to run this by enabling memory overcommit for Fusion or workstation.  This configuration has not been completely test.  To enable overcommit, add the following line to your config file:
+Note:  if your machine has less than 16GB RAM, you may still be able to run this by enabling memory overcommit for Fusion or workstation.  This configuration has not been completely test.  
+To enable overcommit, add the following line to your config file:
 prefvmx.minVmMemPct = 25
 The config file is located as follows:
+
     C:\ProgramData\VMware\VMware Workstation\config.ini for Workstation
     /Library/Preferences/VMware\ Fusion/config for Fusion
+
     Note:  This file may not exist by default and you will have to create it
+
 VMWare Fusion 8
 VMware Workstation 12
 ESXi 6.0 installed in local Workstation or Fusion VM
