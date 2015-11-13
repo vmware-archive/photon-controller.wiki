@@ -12,7 +12,7 @@ prefvmx.minVmMemPct = 25
 The config file is located as follows:
 
     C:\ProgramData\VMware\VMware Workstation\config.ini for Workstation
-    /Library/Preferences/VMware\ Fusion/config for Fusion
+    /Library/Preferences/VMware\ Fusion/config          for Fusion
 
     Note:  This file may not exist by default and you will have to create it
 
