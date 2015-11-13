@@ -1,11 +1,14 @@
-***Photon Controller End User Workflow***
+# **Photon Controller End User Workflow**
+
 
 
 Photon Controller is a distributed multi-tenant control plane that, in a production environment, would be deployed across several hosts to provide high availability and scale.  This environment provides a minimal functional deployment on a local Fusion or Workstation hypervisor. The goal is to provide a working environment to allow testing of basic controller functionality, but will be severely limited in terms of the number of Clusters and VMs that can be created. The installation itself is very opinionated.  We have seeded meta-data in the Controller to minimize the steps required for installation, so you must use names and network configurations that we have pre-defined.
 
-Requirements:
+### Requirements: 
 
-Windows or Mac Desktop with 16 GB RAM and 50GB available Disk space
+* Windows or Mac Desktop with 16 GB RAM and 50GB available Disk space
+***
+
 Note:  if your machine has less than 16GB RAM, you may still be able to run this by enabling memory overcommit for Fusion or workstation.  This configuration has not been completely test.  
 To enable overcommit, add the following line to your config file:
 prefvmx.minVmMemPct = 25
@@ -16,14 +19,15 @@ The config file is located as follows:
 
     Note:  This file may not exist by default and you will have to create it
 
-VMWare Fusion 8
-VMware Workstation 12
-ESXi 6.0 installed in local Workstation or Fusion VM
-ESXi VM must be configured with IP 192.168.209.31
-ESXi VM must be configured with datastore named datastore1
-ESXi VM must have root password that meets esxi v6 complexity rules.  Make sure it 
+* VMWare Fusion 8
+* VMware Workstation 12
+* ESXi 6.0 installed in local Workstation or Fusion VM
+* ESXi VM must be configured with IP 192.168.209.31
+* ESXi VM must be configured with datastore named datastore1
+* ESXi VM must have root password that meets esxi v6 complexity rules.  Make sure it 
 has at least 8 characters not counting an uppercase first character, at least 1 upper 
 case, at least 1 lowercase and at least one special character.
+
 Note:  Other versions of the required software may work, but these are the versions 
 we have tested.
 Note2: Some of these commands are long and unfortunately do not copy/paste well 
@@ -31,15 +35,17 @@ from a PDF.  If you do not want to type them, you might try copy/paste into word
 then copy/paste from there to your command line.  
 
 
-Installation workflow 
+### Installation workflow 
 
-Install VMware Fusion or Workstation on your laptop
+1. Install VMware Fusion or Workstation on your laptop
+
         Download Evaluation of VMware Fusion 
 Download Evaluation of VMware Workstation
+
 Note:  A Free Trial License is Available at this link.
 Our deployment will use a private network for your VMs and will assume 
 that the default Fusion/Workstation private network is being used in your deployment.  That means NAT’d VMs should be deployed on the 192.168.209.x network.   If that is not your default NAT network, you must change it.  Instruction are in step 2) below.   IPs between 192.168.209.3-128 are Static and 192.168.209.129-254 are in the defined DHCP scope.
-Create a VM and install ESXi 6.0.
+2. Create a VM and install ESXi 6.0.
 
 Download Evaluation of ESXi 6.0.0  
 a.    Click on Download esxi 6.0, you will be taken to the MyVMware login 
