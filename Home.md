@@ -43,11 +43,11 @@ then copy/paste from there to your command line.
     Note:  A Free Trial License is Available at this link.
     Our deployment will use a private network for your VMs and will assume that the default Fusion/Workstation private network is being used in your deployment.  That means NAT’d VMs should be deployed on the 192.168.209.x network.   If that is not your default NAT network, you must change it.  Instruction are in step 2) below. IPs between 192.168.209.3-128 are Static and 192.168.209.129-254 are in the defined DHCP scope.
  
-2. Create a VM and install ESXi 6.0.
+2. Create a VM and install ESXi 6.0
         
-       Download Evaluation of ESXi 6.0.0  
+        Download Evaluation of ESXi 6.0.0  
 
-  a. Click on Download esxi 6.0, you will be taken to the MyVMware login screen.  Login and download ESXi 6.0.
+  **a.** Click on Download esxi 6.0, you will be taken to the MyVMware login screen.  Login and download ESXi 6.0.
             Note:  If you do not already have a MyVMware account, click on “Create An Account” to acquire one.
 
         **Fusion 8 ESXi VM Creation Steps**
