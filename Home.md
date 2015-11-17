@@ -28,6 +28,7 @@ case, at least 1 lowercase and at least one special character.
 
 Note1:  Other versions of the required software may work, but these are the versions 
 we have tested.
+
 Note2: Some of these commands are long and unfortunately do not copy/paste well 
 from a PDF.  If you do not want to type them, you might try copy/paste into word and 
 then copy/paste from there to your command line.  
