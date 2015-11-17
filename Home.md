@@ -50,7 +50,7 @@ then copy/paste from there to your command line.
   **a.** Click on Download esxi 6.0, you will be taken to the MyVMware login screen.  Login and download ESXi 6.0.
             Note:  If you do not already have a MyVMware account, click on “Create An Account” to acquire one.
 
-        Fusion 8 ESXi VM Creation Steps
+        **Fusion 8 ESXi VM Creation Steps**
               * From Fusion, select File → New
               * Select Create a Custom Virtual Machine → Vmware ESX → ESXi 6
               * Select Create New Virtual disk
