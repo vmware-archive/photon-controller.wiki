@@ -26,7 +26,7 @@ To enable overcommit, add the following line to your config file: prefvmx.minVmM
 has at least 8 characters not counting an uppercase first character, at least 1 upper 
 case, at least 1 lowercase and at least one special character.
 
-Note:  Other versions of the required software may work, but these are the versions 
+Note1:  Other versions of the required software may work, but these are the versions 
 we have tested.
 Note2: Some of these commands are long and unfortunately do not copy/paste well 
 from a PDF.  If you do not want to type them, you might try copy/paste into word and 
