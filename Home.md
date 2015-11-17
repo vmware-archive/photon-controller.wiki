@@ -8,15 +8,14 @@ Photon Controller is a distributed multi-tenant control plane that, in a product
 
 * Windows or Mac Desktop with 16 GB RAM and 50GB available Disk space
 ***
-
-         Note:  if your machine has less than 16GB RAM, you may still be able to run this by enabling memory overcommit for Fusion or workstation.  This configuration has not been completely test.  
-         To enable overcommit, add the following line to your config file: prefvmx.minVmMemPct = 25 
+Note: if your machine has less than 16GB RAM, you may still be able to run this by enabling memory overcommit for Fusion or workstation.  This configuration has not been completely test.  
+To enable overcommit, add the following line to your config file: prefvmx.minVmMemPct = 25 
          The config file is located as follows:
 
          C:\ProgramData\VMware\VMware Workstation\config.ini for Workstation
          /Library/Preferences/VMware\ Fusion/config          for Fusion
 
-         Note:  This file may not exist by default and you will have to create it
+Note:  This file may not exist by default and you will have to create it
 
 * VMWare Fusion 8
 * VMware Workstation 12
