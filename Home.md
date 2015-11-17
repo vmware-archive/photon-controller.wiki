@@ -16,7 +16,6 @@ To enable overcommit, add the following line to your config file: prefvmx.minVmM
          /Library/Preferences/VMware\ Fusion/config          for Fusion
 
    Note:  This file may not exist by default and you will have to create it
-
 * VMWare Fusion 8
 * VMware Workstation 12
 * ESXi 6.0 installed in local Workstation or Fusion VM
