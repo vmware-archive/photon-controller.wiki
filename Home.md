@@ -394,9 +394,13 @@ You have seen how easy it is to deploy container based applications into your en
 ## FAQ and Issues with the Document/Implementation
 
 1) What if my host did not add successfully?
-        verify that you can ssh root@192.168.209.31   with password “VMware1!”
+        
+    verify that you can ssh root@192.168.209.31   with password “VMware1!”
+
 2) What if my Image did not upload successfully?
-         Verify the filepath you entered.
+   
+   Verify the filepath you entered.
+
 3) What if my Mesos Cluster create failed?
       More than likely, you have run out of available resource.  In this small environment, 1 Mesos cluster will take up most of the available RAM.  Each VM in the cluster will require 1GB of RAM.  Verify that you have at least 7GB of RAM available on your esxi host VM.   
 Verify that the static IPs you assigned for Zookeeper nodes are in the range of 192.168.209.3-127,are not in use, and that the gateway, dns and netmask are correct.
