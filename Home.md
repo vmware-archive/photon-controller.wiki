@@ -403,26 +403,37 @@ You have seen how easy it is to deploy container based applications into your en
 
 3) What if my Mesos Cluster create failed?
      
-     More than likely, you have run out of available resource.  In this small environment, 1 Mesos cluster will take up most of the available RAM.  Each VM in the cluster will require 1GB of RAM.  Verify that you have at least 7GB of RAM available on your esxi host VM.   
-Verify that the static IPs you assigned for Zookeeper nodes are in the range of 192.168.209.3-127,are not in use, and that the gateway, dns and netmask are correct.
-Verify that you have uploaded the Mesos image and the name starts with photon-mesos-vm
+     More than likely, you have run out of available resource. In this small environment, 
+     1 Mesos cluster will take up most of the available RAM. Each VM in the cluster will require 1GB of RAM.      
+     Verify that you have at least 7GB of RAM available on your esxi host VM.   
+     Verify that the static IPs you assigned for Zookeeper nodes are in the range of 192.168.209.3-127,
+     are not in use, and that the gateway, dns and netmask are correct.
+     Verify that you have uploaded the Mesos image and the name starts with photon-mesos-vm
 
 4) What is a Tenant? 
     
-     Photon controller is a multi user system that abstracts physical resources  and allocates them across users of the system.  The tenant is allocated a pool of resource that can be consumed by users with access to this tenant.   This pool is created through resource tickets.  The process for providing resources to users to to create a tenant, create resource tickets with a fixed amount of CPU and RAM, then create projects that are allocated resource from the pool of tenant resources
+     Photon controller is a multi user system that abstracts physical resources  and allocates them 
+     across users of the system.  The tenant is allocated a pool of resource that can be consumed by 
+     users with access to this tenant.   This pool is created through resource tickets.  
+     The process for providing resources to users to to create a tenant, create resource tickets with 
+     a fixed amount of CPU and RAM, then create projects that are allocated resource from the pool of 
+     tenant resources
 
 5) What is a Project?
     
-    A project is a way to allocate the pool of resource assigned to a Tenant  through Resource tickets.  I Tenant can have many projects.
+    A project is a way to allocate the pool of resource assigned to a Tenant  through Resource tickets.   
+    I Tenant can have many projects.
 
 6) What is a Resource Ticket?
     
-    A resource ticket is the mechanism for allocated specific pools of resource (ie. CPU, RAM) to Tenants and projects.
+    A resource ticket is the mechanism for allocated specific pools of resource (ie. CPU, RAM) to 
+    Tenants and projects.
 
 7) I don’t want to change my existing vmnet8 network.  Can I add a new network for this 
 application?
    
-    Depending on the version of Fusion or Workstation you are running, you may be able to add a second NAT network.    
+    Depending on the version of Fusion or Workstation you are running, you may be able to add a 
+    second NAT network.    
     Please check your Workstation or Fusion documentation for details.  
 
         For Fusion execute the following:  
