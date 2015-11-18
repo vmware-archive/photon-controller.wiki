@@ -37,7 +37,7 @@ then copy/paste from there to your command line.
 
 1. Install VMware Fusion or Workstation on your laptop
 
-        Download Evaluation of VMware Fusion 
+        [Download Evaluation of VMware Fusion ](https://www.vmware.com/products/fusion/fusion-evaluation.html)
         Download Evaluation of VMware Workstation
 
     Note:  A Free Trial License is Available at this link.
