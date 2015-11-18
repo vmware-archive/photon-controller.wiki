@@ -294,7 +294,7 @@ containers within the Photon OS.
 
   ### Mesos Cluster Deployment
 
-12. We are going to deploy a 2 Node Mesos Cluster and create a simple app on 
+11. We are going to deploy a 2 Node Mesos Cluster and create a simple app on 
 the cluster:
 Note:  This will create 7 VMs.  Master VMs will have 512MB of RAM and Workers will have 256MB.  So, depending on the amount of RAM you gave your ESXi VM, you may need to delete other clusters in order for this to create successfully and remove this cluster in order to create a Kubernetes or Swarm cluster.
         
@@ -302,6 +302,7 @@ Note:  This will create 7 VMs.  Master VMs will have 512MB of RAM and Workers wi
         
         photon cluster create -n Mesos2 -k MESOS --dns 192.168.209.2 --gateway 
                  192.168.209.2 --netmask 255.255.255.0 --zookeeper1 192.168.209.51  -s 2
+        
         Note1:  when prompted for zookeeper2, hit return.  We are only creating 1 because of the 
         size of our environment.
         Note2: If you want to see the VMs that were created on your esxi host VM, connect to the 
@@ -329,7 +330,7 @@ Note:  This will create 7 VMs.  Master VMs will have 512MB of RAM and Workers wi
 
           photon cluster delete “uuid of cluster”
 
-13) Deploy a simple App on your Mesos cluster Using Marathon
+12. Deploy a simple App on your Mesos cluster Using Marathon
 
         a. Connect to Marathon Server from browser:  http://marathonIP:8080
             You should have noted this IP from the previous section
@@ -355,7 +356,7 @@ node.
 
 ### Swarm Cluster Deployment
 
-14. We are going to deploy a 2 Node Swarm Cluster:
+13. We are going to deploy a 2 Node Swarm Cluster:
 
         a. Execute:
 
@@ -364,7 +365,6 @@ node.
 
             Note1: when prompted for etcd2, hit return.  We are only creating 1 because of 
             the size of our environment.
-
             Note2: If you want to see the VMs that were created on your esxi host VM, connect to 
             the host client you may have installed in Optional step 3) above.
             From your browser:  http://192.168.209.31/ui  esxi vm username and password.  
@@ -376,16 +376,16 @@ node.
         c. View Cluster Details and Find Master VM IP
              photon cluster show “uuid of cluster
 
-15. Deploy a simple application on your Swarm Cluster
+14. Deploy a simple application on your Swarm Cluster
 
-       If you do not have a Docker Client, get it here:
+        a. If you do not have a Docker Client, get it here:
             https://www.docker.com/docker-toolbox
 
-    Once you have found the Swarm Master VM IP you can set your docker CLI to point to it by setting the DOCKER_HOST variable.  
+        b. Once you have found the Swarm Master VM IP you can set your docker CLI to point to 
+        it by setting the DOCKER_HOST variable.  
+              export DOCKER_HOST=”tcp://<Master VM IP>:8333
 
-       export DOCKER_HOST=”tcp://<Master VM IP>:8333
-
-     Now you can use your docker CLI against the Swarm cluster.  
+        c. Now you can use your docker CLI against the Swarm cluster.  
 
 You have seen how easy it is to deploy container based applications into your environment using the application framework of your choice.  To gain a more complete understanding of the scope of Photon Controller, please see the Photon Controller Getting Started Guide available here:  
 
@@ -429,9 +429,7 @@ sudo vmnet-cli --stop
 sudo vmnet-cli --start
 
 
-
-
-Best Practices and Troubleshooting
+## Best Practices and Troubleshooting
 
 NAT network must use the 192.168.209.0 network.  This is because we are not doing a normal Photon Controller deployment.  We have already registered the various services in Zookeeper with this network and the expectation that the Control plane will on 192.168.209.29
 
