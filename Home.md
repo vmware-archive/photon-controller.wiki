@@ -193,25 +193,29 @@ containers within the Photon OS.
              The root password is **vmware**
 
 6. Add Host To your Photon Controller Deployment. 
+   
    You have created the esxi VM, but the Photon Controller does not know about it. We are telling Photon Controller that this host can be used to place “CLOUD” resources.  Think of a Cloud host as the place for Tenant/User VMs, disks or Clusters.  The first command is to point your CLI to the Photon Controller Endpoint.       
-          * Set the target: photon target set https://192.168.209.29:443
-          * photon host create --username root --password YourESXiVmPassword --tag CLOUD --address 192.168.209.31
-          * Hit Enter when prompted for MetaData 
+          
+        * Set the target: photon target set https://192.168.209.29:443
+        * photon host create --username root --password YourESXiVmPassword --tag CLOUD --address 192.168.209.31
+        * Hit Enter when prompted for MetaData 
           This command updates the local cloudstore with the Host metadata  and installs the Photon Controller Agent VIB on your host. 
-          * photon host list - Verify Host has been added is in listed as “READY”. 
+        * photon host list - Verify Host has been added is in listed as “READY”. 
     
 We have pre-created a Photon Tenant, Resource Ticket, Project and uploaded a set of VM and Disk flavors.  You must now point your CLI to your tenant and your project.  Note: We have included a brief discussion of each of these at the bottom of this document.  See the Photon Controller Getting Started Guide for a discussion of these objects.   
-         * Set the Tenant:  photon tenant set demo
-         * Set the Project:  photon project set dev-project
+         
+        * Set the Tenant:  photon tenant set demo
+        * Set the Project:  photon project set dev-project
 
 7. Upload base images into Photon Controller shared image datastore.
-        In a production environment you would have a set of images that would be made available to users for VM and Persistent Disk creation.  These images might be replicated across many hosts to facilitate rapid local object creation on that host.  In our environment, we are using a single local datastore attached to our esxi host and we need to upload our images there.   
+   
+   In a production environment you would have a set of images that would be made available to users for VM and Persistent Disk creation.  These images might be replicated across many hosts to facilitate rapid local object creation on that host.  In our environment, we are using a single local datastore attached to our esxi host and we need to upload our images there.   
 
         Download Kubernetes Image Photon Controller Kubernetes Image
         Download Mesos Image         Photon Controller Mesos Image
         Download Swarm image         Photon Controller Swarm Image
 
-       Upload each of these images to Photon controller:
+Upload each of these images to Photon controller:
 
        photon image create KubernetesImagefilename -n photon-kubernetes-vm.vmdk -i EAGER
        photon image create MesosImagefilename -n photon-mesos-vm.vmdk -i EAGER
