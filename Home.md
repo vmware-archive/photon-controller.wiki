@@ -211,7 +211,7 @@ containers within the Photon OS.
    
    In a production environment you would have a set of images that would be made available to users for VM and Persistent Disk creation.  These images might be replicated across many hosts to facilitate rapid local object creation on that host.  In our environment, we are using a single local datastore attached to our esxi host and we need to upload our images there.   
 
-        Download Kubernetes Image Photon Controller Kubernetes Image
+        Download Kubernetes Image    Photon Controller Kubernetes Image
         Download Mesos Image         Photon Controller Mesos Image
         Download Swarm image         Photon Controller Swarm Image
 
@@ -231,17 +231,15 @@ containers within the Photon OS.
         photon cluster create -n Kube2 -k KUBERNETES --dns 192.168.209.2
                    --gateway 192.168.209.2 --netmask 255.255.255.0 --master-ip 192.168.209.35 
                          --container-network  10.2.0.0/16 --etcd1 192.168.209.36  -s 2
+
         Note1: --Container-network should be in CIDR format. Ex. 10.2.0.0/16
         Also, when prompted for etcd2, hit return.  We are only creating 1 because of the size of our environment.
-
         Note2:  We can create these clusters with very small VMs, allowing you to create larger or more clusters.                 
         See the Best Practices and Troubleshooting section at the end of this document for details
-
         Note3: If you want to see the VMs that were created on your esxi host VM, connect to the host client you 
         may have installed in Optional step 3) above.
         From your browser:  http://192.168.209.31/ui  esxi vm username and password.  
         In the navigation pane on the left side, click on VMs to see the list.
-
 
         a. List Cluster
             photon cluster list
@@ -252,13 +250,13 @@ containers within the Photon OS.
         c. Show Cluster VMs
             photon cluster list_vms “uuid of cluster”
 
-       d. After you deploy your app on this cluster, You may need to delete it in order to create additional 
+        d. After you deploy your app on this cluster, You may need to delete it in order to create additional 
           clusters in this small environment.  When you are ready to delete it, run the following command.
             photon cluster delete “uuid of cluster”
 
 10. Deploy Basic Web Server Application onto this Kubernetes cluster.
 
-a.    Download Kubectl utility
+       a. Download Kubectl utility
 
 Download Kubectl for Linux or MacOS
 
