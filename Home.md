@@ -92,31 +92,31 @@ then copy/paste from there to your command line.
               * Install will start Automatically in a few seconds
 
 
-**b.**    Now Install is Complete, Accept the Prompts with Enter
-**c. **   Accept Eula 
-          Fusion: send F11 Key from Virtual Machine → Send Key Menu → F11
-          Workstation: If F11 doesn’t work, try CTRL-F11 or fn-CTRL-F11
-**d.**    Accept Default Disk and Language
-**e.**    Create ESXi Root Password  
-**f.**    Confirm Install by again sending the F11 key.  
-          Note: you may have to hit the Control and Command keys together to 
-          get the cursor out of the VM console Window.
-**g.**    After Install Completes, disconnect the CD and hit Enter to Reboot.
-**h. **   The ESXi Host VM must be configured with the following Static 
-          Network:
-             IP: 192.168.209.31
-             Gateway: 192.168.209.2
-             DNS: 192.168.209.2
-             Netmask: 255.255.255.0
-             Select Configure Management Network → Enter → IPv4 Configuration 
-**i.**    Select Set static IPv4 Address and network configuration using the 
-          space bar and change IP address to 192.168.209.31 → Enter
-**j. **   Select <Esc> and Yes to restart Management Network
-**k. **   Select Test management Network → Enter to verify connectivity.
-**l.**    Enable SSH,  Select Troubleshooting Options → Enable SSH → Esc
+   **b.**    Now Install is Complete, Accept the Prompts with Enter
+   **c. **   Accept Eula 
+             Fusion: send F11 Key from Virtual Machine → Send Key Menu → F11
+             Workstation: If F11 doesn’t work, try CTRL-F11 or fn-CTRL-F11
+   **d.**    Accept Default Disk and Language
+   **e.**    Create ESXi Root Password  
+   **f.**    Confirm Install by again sending the F11 key.  
+             Note: you may have to hit the Control and Command keys together to 
+             get the cursor out of the VM console Window.
+   **g.**    After Install Completes, disconnect the CD and hit Enter to Reboot.
+   **h. **   The ESXi Host VM must be configured with the following Static 
+             Network:
+                IP: 192.168.209.31
+                Gateway: 192.168.209.2
+                DNS: 192.168.209.2
+                Netmask: 255.255.255.0
+                Select Configure Management Network → Enter → IPv4 Configuration 
+   **i.**    Select Set static IPv4 Address and network configuration using the 
+               space bar and change IP address to 192.168.209.31 → Enter
+   **j. **   Select <Esc> and Yes to restart Management Network
+   **k. **   Select Test management Network → Enter to verify connectivity.
+   **l.**    Enable SSH,  Select Troubleshooting Options → Enable SSH → Esc
 
- Note: This VM must be configured with the following datastore name:
-            **datastore1 ** , this is the default, but it should not be changed.
+ Note: This VM must be configured with the following datastore name:**datastore1 ** , 
+this is the default, but it should not be changed
             Also, A licensed Standard, Enterprise or Enterprise+ ESXi VM is 
             required for Photon Controller.  As of this moment, the Free esxi 
             hypervisor is not supported.  If you used the link above to download 
