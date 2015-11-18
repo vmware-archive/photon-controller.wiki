@@ -192,7 +192,7 @@ containers within the Photon OS.
              Netmask: 255.255.255.0
              The root password is **vmware**
 
-6. Add Host To your Photon Controller Deployment. 
+6. Add Host to your Photon Controller Deployment. 
    
    You have created the esxi VM, but the Photon Controller does not know about it. We are telling Photon Controller that this host can be used to place “CLOUD” resources.  Think of a Cloud host as the place for Tenant/User VMs, disks or Clusters.  The first command is to point your CLI to the Photon Controller Endpoint.       
           
@@ -217,14 +217,14 @@ containers within the Photon OS.
 
     Upload each of these images to Photon controller:
 
-       * photon image create KubernetesImagefilename -n photon-kubernetes-vm.vmdk -i EAGER
-       * photon image create MesosImagefilename -n photon-mesos-vm.vmdk -i EAGER
-       * photon image create SwarmImagefilename -n photon-swarm-vm.vmdk -i EAGER
-         Note: The images must have the names listed here in the -n clause. Also, only upload the images for the cluster types you want to deploy.  It takes a little time for the upload and consumes space on your datastore.
-       * Verify that the images uploaded successfully : photon image list
+        * photon image create KubernetesImagefilename -n photon-kubernetes-vm.vmdk -i EAGER
+        * photon image create MesosImagefilename -n photon-mesos-vm.vmdk -i EAGER
+        * photon image create SwarmImagefilename -n photon-swarm-vm.vmdk -i EAGER
+          Note: The images must have the names listed here in the -n clause. Also, only upload the images for the cluster types you want to deploy.  It takes a little time for the upload and consumes space on your datastore.
+        * Verify that the images uploaded successfully : photon image list
 
 
-Kubernetes Cluster Deployment
+### Kubernetes Cluster Deployment
 
 10)     Create a 2 Node Kubernetes Cluster and Deploy the GuestBook App
 
