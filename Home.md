@@ -190,7 +190,7 @@ containers within the Photon OS.
              Gateway: 192.168.209.2
              DNS: 192.168.209.2
              Netmask: 255.255.255.0
-             The root password is **vmware**
+             The root password is vmware
 
 6. Add Host to your Photon Controller Deployment. 
    
@@ -224,38 +224,39 @@ containers within the Photon OS.
         * Verify that the images uploaded successfully : photon image list
 
 
-### Kubernetes Cluster Deployment
+**Kubernetes Cluster Deployment**
 
-10)     Create a 2 Node Kubernetes Cluster and Deploy the GuestBook App
+9. Create a 2 Node Kubernetes Cluster and Deploy the GuestBook App
 
-photon cluster create -n Kube2 -k KUBERNETES --dns 192.168.209.2
---gateway 192.168.209.2 --netmask 255.255.255.0 --master-ip 
-192.168.209.35 --container-network  10.2.0.0/16 --etcd1 192.168.209.36  -s 2
+        photon cluster create -n Kube2 -k KUBERNETES --dns 192.168.209.2
+                   --gateway 192.168.209.2 --netmask 255.255.255.0 --master-ip 192.168.209.35 
+                         --container-network  10.2.0.0/16 --etcd1 192.168.209.36  -s 2
+        Note1: --Container-network should be in CIDR format. Ex. 10.2.0.0/16
+        Also, when prompted for etcd2, hit return.  We are only creating 1 because of the size of our environment.
 
-Note: --Container-network should be in CIDR format. Ex. 10.2.0.0/16
-Also, when prompted for etcd2, hit return.  We are only creating 1 because of the size of our environment.
+        Note2:  We can create these clusters with very small VMs, allowing you to create larger or more clusters.                 
+        See the Best Practices and Troubleshooting section at the end of this document for details
 
-Note2:  We can create these clusters with very small VMs, allowing you to create larger or more clusters.  See the Best Practices and Troubleshooting section at the end of this document for details
+        Note3: If you want to see the VMs that were created on your esxi host VM, connect to the host client you 
+        may have installed in Optional step 3) above.
+        From your browser:  http://192.168.209.31/ui  esxi vm username and password.  
+        In the navigation pane on the left side, click on VMs to see the list.
 
-Note3: If you want to see the VMs that were created on your esxi host VM, connect to the host client you may have installed in Optional step 3) above.
-From your browser:  http://192.168.209.31/ui  esxi vm username and password.  In the navigation pane on the left side, click on VMs to see the list.
 
-
-List Cluster
+        a. List Cluster
             photon cluster list
 
-b.     View Cluster Details
+        b. View Cluster Details
             photon cluster show “uuid of cluster”
 
-c.     Show Cluster VMs
-    photon cluster list_vms “uuid of cluster”
+        c. Show Cluster VMs
+            photon cluster list_vms “uuid of cluster”
 
-d.    After you deploy your app on this cluster, You may need to delete it in 
-order to create additional clusters in this small environment.  When you are ready to delete it, run the following command.
-photon cluster delete “uuid of cluster”
+       d. After you deploy your app on this cluster, You may need to delete it in order to create additional 
+          clusters in this small environment.  When you are ready to delete it, run the following command.
+            photon cluster delete “uuid of cluster”
 
-
-11)   Deploy Basic Web Server Application onto this Kubernetes cluster.
+10. Deploy Basic Web Server Application onto this Kubernetes cluster.
 
 a.    Download Kubectl utility
 
