@@ -293,67 +293,60 @@ containers within the Photon OS.
 
   ### Mesos Cluster Deployment
 
-12)    We are going to deploy a 2 Node Mesos Cluster and create a simple app on 
+12) We are going to deploy a 2 Node Mesos Cluster and create a simple app on 
 the cluster:
-        Note:  This will create 7 VMs.  Master VMs will have 512MB of RAM and 
-Workers will have 256MB.  So, depending on the amount of RAM you gave 
-your ESXi VM, you may need to delete other clusters in order for this to 
-create successfully and remove this cluster in order to create a Kubernetes or 
-Swarm cluster.
-        Execute:
+Note:  This will create 7 VMs.  Master VMs will have 512MB of RAM and Workers will have 256MB.  So, depending on the amount of RAM you gave your ESXi VM, you may need to delete other clusters in order for this to create successfully and remove this cluster in order to create a Kubernetes or Swarm cluster.
+        
+    a.Execute:
+        
+        photon cluster create -n Mesos2 -k MESOS --dns 192.168.209.2 --gateway 
+                 192.168.209.2 --netmask 255.255.255.0 --zookeeper1 192.168.209.51  -s 2
+        Note1:  when prompted for zookeeper2, hit return.  We are only creating 1 because of the 
+        size of our environment.
+        Note2: If you want to see the VMs that were created on your esxi host VM, connect to the 
+        host client you may have installed in Optional step 3) above.
+        From your browser:  http://192.168.209.31/ui  esxi vm username and password.  
+        In the navigation pane on the left side, click on VMs to see the list.
 
-    photon cluster create -n Mesos2 -k MESOS --dns 192.168.209.2 --gateway 
-192.168.209.2 --netmask 255.255.255.0 --zookeeper1 192.168.209.51  -s 2
+        List Cluster to verify the create was successful
+               photon cluster list
+ 
+     b.View Cluster Details and Find both the Master and Marathon VM IPs. Marathon is the Mesos init system and you will use it in a later step to deploy an app.  Look for the vm with the name marathon-uuid and note its IP.  For the Master VM, you can choose any of the 3 VMs with the name master-uuid.  One of them will be the leader and you will be re-directed to that when automatically.
 
-Note:  when prompted for zookeeper2, hit return.  We are only creating 1 because of the size of our environment.
+        photon cluster show “uuid of cluster”
 
-Note2: If you want to see the VMs that were created on your esxi host VM, connect to the host client you may have installed in Optional step 3) above.
-From your browser:  http://192.168.209.31/ui  esxi vm username and password.  In the navigation pane on the left side, click on VMs to see the list.
+     c. Show Cluster VM
+        
+        photon cluster list_vms “uuid of cluster”
 
-
-List Cluster to verify the create was successful
-photon cluster list
-
-b.     View Cluster Details and Find both the Master and Marathon VM IPs.  
-Marathon is the Mesos init system and you will use it in a later step to 
-deploy an app.  Look for the vm with the name marathon-uuid and 
-note its IP.   For the Master VM, you can choose any of the 3 VMs with 
-the name master-uuid.  One of them will be the leader and you will be 
-re-directed to that when automatically.
-photon cluster show “uuid of cluster”
-
-c.     Show Cluster VMs
-    photon cluster list_vms “uuid of cluster”
-
-d.    After you deploy your app on this cluster, You may need to delete it in 
+      d. After you deploy your app on this cluster, You may need to delete it in 
 order to create additional clusters in this small environment.  When you are ready to delete it, run the following command.
-photon cluster delete “uuid of cluster”
 
-13)     Deploy a simple App on your Mesos cluster Using Marathon
+        photon cluster delete “uuid of cluster”
 
-Connect to Marathon Server from browser:  http://marathonIP:8080
+13) Deploy a simple App on your Mesos cluster Using Marathon
+
+        a. Connect to Marathon Server from browser:  http://marathonIP:8080
             You should have noted this IP from the previous section
-Click New App Button
-Enter “photon”  in the ID field
-Use defaults for CPU, Mem and Disk
-Enter 5 for number of Instances
-In the Command Section, enter:
-            while [ true ] ; do echo ‘Photon Controller Rocks!!!’ ;sleep 5; done
-            
-            This command will be run in 5 separate containers across the cluster
-g.    Click create button
-h.    You will shortly see instances started one at a time on the worker 
+        b. Click New App Button
+        c. Enter “photon”  in the ID field
+        d. Use defaults for CPU, Mem and Disk
+        e. Enter 5 for number of Instances
+        f. In the Command Section, enter:
+              while [ true ] ; do echo ‘Photon Controller Rocks!!!’ ;sleep 5; done
+              This command will be run in 5 separate containers across the cluster
+        g. Click create button
+        h. You will shortly see instances started one at a time on the worker 
 node.
-i.    Expand the photon ID to see the running containers
-j.    Try the scale button to increase to 7 Instances
-k.    Connect to the Master Server from the Browser http://MasterIP:5050
-    You should have noted this IP from the previous section
-l.    See each of the active tasks
-Note:  In this NAT deployment, the VMs on the private network 
-cannot access each other via DNS, so you cannot Drill into the 
-Sandboxes of these VMs.   This would be possible if you set Static 
-DNS records or connected a DNS server to your private network.
-
+        i. Expand the photon ID to see the running containers
+        j. Try the scale button to increase to 7 Instances
+        k. Connect to the Master Server from the Browser http://MasterIP:5050
+                You should have noted this IP from the previous section
+        l. See each of the active tasks
+           Note:  In this NAT deployment, the VMs on the private network  cannot access each 
+           other via DNS, so you cannot Drill into the  Sandboxes of these VMs.   
+           This would be possible if you set Static DNS records or connected a DNS server to 
+           your private network.
 
 Swarm Cluster Deployment
 
