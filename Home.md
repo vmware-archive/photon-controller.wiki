@@ -224,7 +224,7 @@ containers within the Photon OS.
         * Verify that the images uploaded successfully : photon image list
 
 
-**Kubernetes Cluster Deployment**
+                         **Kubernetes Cluster Deployment**
 
 9. Create a 2 Node Kubernetes Cluster and Deploy the GuestBook App
 
@@ -257,48 +257,40 @@ containers within the Photon OS.
 10. Deploy Basic Web Server Application onto this Kubernetes cluster.
 
        a. Download Kubectl utility
+        
+        Fusion 8 - Download Kubectl for Linux or MacOS
+        Make it executable and put it in your path
+        chmod +x kubectl
+        mv kubectl /usr/local/bin  (Mac Only)
 
-Download Kubectl for Linux or MacOS
+        Workstation - Download kubectl Tar File for Windows 
+        Unzip and untar the downloaded zip file and use kubectl.exe from the source tree         platforms/windows/amd64/kubectl.exe
 
-Make it executable and put it in your path
-chmod +x kubectl
-mv kubectl /usr/local/bin  (Mac Only)
+       b. Download Replication Controller and Service files
 
-Download kubectl Tar File for Windows 
-Unzip and untar the downloaded zip file and use kubectl.exe from the source tree platforms/windows/amd64/kubectl.exe
+        Apache Tomcat Replication Controller mL
+        Apache Tomcat Service yml
 
-b.    Download Replication Controller and Service files
+       c. Create the application by deploying a replication controller and  corresponding service.  
+          Note: Some users have noted 7-10 min image download time on first deployment.  This has not been the case in all instances.
 
-Apache Tomcat Replication Controller yml
+        kubectl -s 192.168.209.35:8080 create -f  PathToPhoton-Controller-Tomcat-rc.yml
+        kubectl -s 192.168.209.35:8080 create -f  PathToPhoton-Controller-Tomcat-service.yml
 
-Apache Tomcat Service yml
+       d. Check if the pods are running.
+        kubectl -s 192.168.209.35:8080 get pods
+        Look for a status of “Running”.  You now have a Tomcat Server running on your cluster.
 
-c.    Create the application by deploying a replication controller and 
-corresponding service.  Note: Some users have noted 7-10 min image download time on first deployment.  This has not been the case in all instances.
+       e. View the application page in your browser http://192.168.209.35:30001 
 
-    kubectl -s 192.168.209.35:8080 create -f 
-PathToPhoton-Controller-Tomcat-rc.yml
+       f. Scale out to multiple Replication Controllers
+        kubectl -s 192.168.209.35:8080 scale --replicas=2 rc tomcat-server
 
-kubectl -s 192.168.209.35:8080 create -f 
-PathToPhoton-Controller-Tomcat-service.yml
-
-d.     Check if the pods are running.
-     kubectl -s 192.168.209.35:8080 get pods
-
-Look for a status of “Running”.  You now have a Tomcat Server 
-running on your cluster.
-
-e.     View the application page in your browser
-     http://192.168.209.35:30001 
-
-f.     Scale out to multiple Replication Controllers
-     kubectl -s 192.168.209.35:8080 scale --replicas=2 rc tomcat-server
-
-g.     Verify that you now have two copies of the Tomcat Server Pod.
-kubectl -s 192.168.209.35:8080 get pods 
+       g. Verify that you now have two copies of the Tomcat Server Pod.
+        kubectl -s 192.168.209.35:8080 get pods 
 
 
-Mesos Cluster Deployment
+         **Mesos Cluster Deployment**
 
 12)    We are going to deploy a 2 Node Mesos Cluster and create a simple app on 
 the cluster:
