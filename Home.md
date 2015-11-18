@@ -202,13 +202,12 @@ containers within the Photon OS.
           This command updates the local cloudstore with the Host metadata  and installs the Photon Controller Agent VIB on your host. 
         * Verify Host has been added is in listed as “READY” : photon host list. 
     
-We have pre-created a Photon Tenant, Resource Ticket, Project and uploaded a set of VM and Disk flavors.  You must now point your CLI to your tenant and your project.  Note: We have included a brief discussion of each of these at the bottom of this document.  See the Photon Controller Getting Started Guide for a discussion of these objects.   
+7. We have pre-created a Photon Tenant, Resource Ticket, Project and uploaded a set of VM and Disk flavors.  You must now point your CLI to your tenant and your project.  Note: We have included a brief discussion of each of these at the bottom of this document.  See the Photon Controller Getting Started Guide for a discussion of these objects.   
          
         * Set the Tenant:  photon tenant set demo
         * Set the Project:  photon project set dev-project
 
-
-7. Upload base images into Photon Controller shared image datastore.
+8. Upload base images into Photon Controller shared image datastore.
    
    In a production environment you would have a set of images that would be made available to users for VM and Persistent Disk creation.  These images might be replicated across many hosts to facilitate rapid local object creation on that host.  In our environment, we are using a single local datastore attached to our esxi host and we need to upload our images there.   
 
@@ -216,14 +215,13 @@ We have pre-created a Photon Tenant, Resource Ticket, Project and uploaded a set
         Download Mesos Image         Photon Controller Mesos Image
         Download Swarm image         Photon Controller Swarm Image
 
-Upload each of these images to Photon controller:
+    Upload each of these images to Photon controller:
 
-       photon image create KubernetesImagefilename -n photon-kubernetes-vm.vmdk -i EAGER
-       photon image create MesosImagefilename -n photon-mesos-vm.vmdk -i EAGER
-       photon image create SwarmImagefilename -n photon-swarm-vm.vmdk -i EAGER
-       Note: The images must have the names listed here in the -n clause. Also, only upload the images for the cluster types you want to deploy.  It takes a little time for the upload and consumes space on your datastore.
-       Verify that the images uploaded successfully
-               photon image list
+       * photon image create KubernetesImagefilename -n photon-kubernetes-vm.vmdk -i EAGER
+       * photon image create MesosImagefilename -n photon-mesos-vm.vmdk -i EAGER
+       * photon image create SwarmImagefilename -n photon-swarm-vm.vmdk -i EAGER
+         Note: The images must have the names listed here in the -n clause. Also, only upload the images for the cluster types you want to deploy.  It takes a little time for the upload and consumes space on your datastore.
+       * Verify that the images uploaded successfully : photon image list
 
 
 Kubernetes Cluster Deployment
