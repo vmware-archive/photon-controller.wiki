@@ -4,7 +4,7 @@
 
 Photon Controller is a distributed multi-tenant control plane that, in a production environment, would be deployed across several hosts to provide high availability and scale.  This environment provides a minimal functional deployment on a local Fusion or Workstation hypervisor. The goal is to provide a working environment to allow testing of basic controller functionality, but will be severely limited in terms of the number of Clusters and VMs that can be created. The installation itself is very opinionated.  We have seeded meta-data in the Controller to minimize the steps required for installation, so you must use names and network configurations that we have pre-defined.
 
-### Requirements: 
+## Requirements: 
 
 * Windows or Mac Desktop with 16 GB RAM and 50GB available Disk space
 ***
@@ -33,7 +33,7 @@ from a PDF.  If you do not want to type them, you might try copy/paste into word
 then copy/paste from there to your command line.  
 
 
-### Installation workflow 
+## Installation workflow 
 
 1. Install VMware Fusion or Workstation on your laptop
 
@@ -223,7 +223,7 @@ containers within the Photon OS.
           Note: The images must have the names listed here in the -n clause. Also, only upload the images for the cluster types you want to deploy.  It takes a little time for the upload and consumes space on your datastore.
         * Verify that the images uploaded successfully : photon image list
 
-### Kubernetes Cluster Deployment
+   ### Kubernetes Cluster Deployment
 
 9. Create a 2 Node Kubernetes Cluster and Deploy the GuestBook App
 
@@ -291,7 +291,7 @@ containers within the Photon OS.
          
          kubectl -s 192.168.209.35:8080 get pods 
 
-### Mesos Cluster Deployment
+  ### Mesos Cluster Deployment
 
 12)    We are going to deploy a 2 Node Mesos Cluster and create a simple app on 
 the cluster:
