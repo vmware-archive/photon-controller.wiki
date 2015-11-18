@@ -91,6 +91,7 @@ then copy/paste from there to your command line.
               * At “Specify Disk Capacity” → Store virtual disk as a single file.
               * Install will start Automatically in a few seconds
 
+
 **b.**    Now Install is Complete, Accept the Prompts with Enter
 **c. **   Accept Eula 
           Fusion: send F11 Key from Virtual Machine → Send Key Menu → F11
@@ -114,7 +115,7 @@ then copy/paste from there to your command line.
 **k. **   Select Test management Network → Enter to verify connectivity.
 **l.**    Enable SSH,  Select Troubleshooting Options → Enable SSH → Esc
 
-            Note: This VM must be configured with the following datastore name:
+ Note: This VM must be configured with the following datastore name:
             **datastore1 ** , this is the default, but it should not be changed.
             Also, A licensed Standard, Enterprise or Enterprise+ ESXi VM is 
             required for Photon Controller.  As of this moment, the Free esxi 
