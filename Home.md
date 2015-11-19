@@ -144,9 +144,7 @@ it, you can run the vSphere C# client, but the standard web client requires
 vCenter.   
 
   [Download Technology Preview of ESXi Host Client ](https://labs.vmware.com/flings/esxi-embedded-host-client)
-
-      Installation instructions are on the Instructions Tab.  That is the source 
-of truth for installation, but as of this writing, the steps were as below.
+  Installation instructions are on the Instructions Tab.  That is the source  of truth for installation, but as of this writing, the steps were as below.
        * scp “filename”.vib root@192.168.209.31:/tmp
        * ssh root@192.168.209.31 esxcli software vib install -v 
                                        /tmp/”filename”.vib --force
@@ -155,7 +153,7 @@ of truth for installation, but as of this writing, the steps were as below.
 4. Download and Deploy the Photon Controller CLI (GO CLI)    
 
         Fusion 8 CLI install : 
-           * Photon Controller CLI for Mac
+           * 
            * After downloading:  chmod +x photon
            * mv photon /usr/local/bin
 
@@ -165,8 +163,7 @@ of truth for installation, but as of this writing, the steps were as below.
                       PATH %PATH%;<path to the photon directory>
 
 5. Download and Deploy the Photon Controller Control Plane OVA
-        This VM contains all of the Photon Controller Services running in Docker 
-containers within the Photon OS.
+        This VM contains all of the Photon Controller Services running in Docker containers within the Photon OS.
        
         Download OVA File 
         Photon Controller Devbox Control Plane OVA
