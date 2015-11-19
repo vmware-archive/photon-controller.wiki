@@ -257,13 +257,14 @@ vCenter.
 10. Deploy Basic Web Server Application onto this Kubernetes cluster.
 
        a. Download Kubectl utility
-      Fusion 8 - [Download Kubectl for Linux or MacOS](https://storage.googleapis.com/kubernetes-release/release/v1.0.1/bin/darwin/amd64/kubectl)
+      
+     Fusion 8 - [Download Kubectl for Linux or MacOS](https://storage.googleapis.com/kubernetes-release/release/v1.0.1/bin/darwin/amd64/kubectl)
 
-       Make it executable and put it in your path
-       chmod +x kubectl
-       mv kubectl /usr/local/bin  (Mac Only)
+        Make it executable and put it in your path
+        chmod +x kubectl
+        mv kubectl /usr/local/bin  (Mac Only)
 
-       Workstation - [Download kubectl Tar File for Windows (https://github.com/kubernetes/kubernetes/releases/tag/v1.0.1)
+     Workstation - [Download kubectl Tar File for Windows] (https://github.com/kubernetes/kubernetes/releases/tag/v1.0.1)
      
         Unzip and untar the downloaded zip file and use kubectl.exe from the source tree         platforms/windows/amd64/kubectl.exe
 
