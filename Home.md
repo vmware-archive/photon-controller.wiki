@@ -143,7 +143,7 @@ and does not require vCenter. BTW, for the Workstation version, if you have
 it, you can run the vSphere C# client, but the standard web client requires 
 vCenter.   
 
-        Download Technology Preview of ESXi Host Client 
+  [Download Technology Preview of ESXi Host Client ](https://labs.vmware.com/flings/esxi-embedded-host-client)
 
       Installation instructions are on the Instructions Tab.  That is the source 
 of truth for installation, but as of this writing, the steps were as below.
