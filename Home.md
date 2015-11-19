@@ -152,23 +152,20 @@ vCenter.
 
 4. Download and Deploy the Photon Controller CLI (GO CLI)    
 
-      Fusion 8 CLI install : 
-         
-        * [Photon Controller CLI for Mac](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon)
+   Fusion 8 CLI install : * [Photon Controller CLI for Mac](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon)
+        
         * After downloading:  chmod +x photon
         * mv photon /usr/local/bin
-
-      Workstation 12 CLI install:
- 
-        * [Photon Controller CLI for Windows](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon.exe)
+   
+    Workstation 12 CLI install: * [Photon Controller CLI for Windows](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon.exe)
+        
         * After downloading, add .exe to the PATH -
                       PATH %PATH%;<path to the photon directory>
 
 5. Download and Deploy the Photon Controller Control Plane OVA
         This VM contains all of the Photon Controller Services running in Docker containers within the Photon OS.
        
-        Download OVA File 
-        Photon Controller Devbox Control Plane OVA
+        Download OVA File : [Photon Controller Devbox Control Plane OVA](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/PhotonControllerDevbox-11-12-15.ova)
 
         Fusion 8 Photon Controller VM Deployment Steps
            * Import the ova file into Fusion:  File → Import → Choose File
