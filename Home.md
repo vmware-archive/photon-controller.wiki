@@ -47,7 +47,7 @@ then copy/paste from there to your command line.
  
 2. Create a VM and install ESXi 6.0
         
-  [Download Evaluation of ESXi 6.0.0 (https://my.vmware.com/web/vmware/info/slug/datacenter_cloud_infrastructure/vmware_vsphere_hypervisor_esxi/6_0)  
+  [Download Evaluation of ESXi 6.0.0](https://my.vmware.com/web/vmware/info/slug/datacenter_cloud_infrastructure/vmware_vsphere_hypervisor_esxi/6_0)  
 
   **a.** Click on Download esxi 6.0, you will be taken to the MyVMware login screen.  Login and download ESXi 6.0.
             Note:  If you do not already have a MyVMware account, click on “Create An Account” to acquire one.
