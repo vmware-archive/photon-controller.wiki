@@ -50,22 +50,22 @@ then copy/paste from there to your command line.
   **a.** Click on Download esxi 6.0, you will be taken to the MyVMware login screen.  Login and download ESXi 6.0.
             Note:  If you do not already have a MyVMware account, click on “Create An Account” to acquire one.
 
-        Fusion 8 ESXi VM Creation Steps
-              * From Fusion, select File → New
-              * Select Create a Custom Virtual Machine → Vmware ESX → ESXi 6
-              * Select Create New Virtual disk
-              * Select Custom Settings  → Save
-              * You should now see the Settings Menu.  Select CD/DVD (IDE)
-              * Click Show All → Processors & Memory → set to 8192 MB 
-              * Select the dropbox and choose your downloaded ISO file
+       Fusion 8 ESXi VM Creation Steps
+             * From Fusion, select File → New
+             * Select Create a Custom Virtual Machine → Vmware ESX → ESXi 6
+             * Select Create New Virtual disk
+             * Select Custom Settings  → Save
+             * You should now see the Settings Menu.  Select CD/DVD (IDE)
+             * Click Show All → Processors & Memory → set to 8192 MB 
+             * Select the dropbox and choose your downloaded ISO file
                 Note: If you have 16GB or greater, or turned on memory overcommit,  
                 you can make this vm larger. A larger esxi host will allow the creation 
                 of more/larger clusters. 8GB is a minimal configuration. 
                 The default disk size is 40 GB, but you may be able to lower this if you
                 are short on space.
-              * Close Settings and Start the VM.  ESXi will now begin installation.      
+             * Close Settings and Start the VM.  ESXi will now begin installation.      
                 You will need to provide your OS Admin password.
-              * If you are not using Fusion8 (or are on Fusion8 through upgrade), the default 
+             * If you are not using Fusion8 (or are on Fusion8 through upgrade), the default 
                 NAT address space is different from what is required for this  deployment and 
                 must be changed.  Depending on your version of Fusion, you may be able to add 
                 a second NAT network so that existing NATd VMs can keep their same connectivity.  
@@ -82,14 +82,14 @@ then copy/paste from there to your command line.
                      netmask = 255.255.255.0
                  - Restart Fusion
 
-        Workstation 12 ESXi VM Creation Steps
-              * Adjust the NAT Network IP Select → Edit → Virtual Network Editor
-              * Select VMnet8 → change subnet IP to 192.168.209.0  → OK
-              * From Workstation, Select File →  New Virtual Machine
-              * Select Typical Install → Installer Disc Image and select your downloaded ESXi ISO.
-              * Select Defaults until  “Customize Hardware” and set VM Memory to 8192MB
-              * At “Specify Disk Capacity” → Store virtual disk as a single file.
-              * Install will start Automatically in a few seconds
+       Workstation 12 ESXi VM Creation Steps
+             * Adjust the NAT Network IP Select → Edit → Virtual Network Editor
+             * Select VMnet8 → change subnet IP to 192.168.209.0  → OK
+             * From Workstation, Select File →  New Virtual Machine
+             * Select Typical Install → Installer Disc Image and select your downloaded ESXi ISO.
+             * Select Defaults until  “Customize Hardware” and set VM Memory to 8192MB
+             * At “Specify Disk Capacity” → Store virtual disk as a single file.
+             * Install will start Automatically in a few seconds
 
 
    **b.**    Now Install is Complete, Accept the Prompts with Enter
@@ -153,13 +153,13 @@ of truth for installation, but as of this writing, the steps were as below.
 4. Download and Deploy the Photon Controller CLI (GO CLI)    
 
         Fusion 8 CLI install : 
-           Photon Controller CLI for Mac
-           After downloading:  chmod +x photon
-           mv photon /usr/local/bin
+           * Photon Controller CLI for Mac
+           * After downloading:  chmod +x photon
+           * mv photon /usr/local/bin
 
         Workstation 12 CLI install:
-           Photon Controller CLI for Windows
-           After downloading, add .exe to the PATH -
+           * Photon Controller CLI for Windows
+           * After downloading, add .exe to the PATH -
                       PATH %PATH%;<path to the photon directory>
 
 5. Download and Deploy the Photon Controller Control Plane OVA
@@ -448,30 +448,30 @@ application?
 
 ## Best Practices and Troubleshooting
 
-NAT network must use the 192.168.209.0 network.  This is because we are not doing a normal Photon Controller deployment.  We have already registered the various services in Zookeeper with this network and the expectation that the Control plane will on 192.168.209.29
+1. NAT network must use the 192.168.209.0 network. This is because we are not doing a normal Photon Controller deployment.  We have already registered the various services in Zookeeper with this network and the expectation that the Control plane will on 192.168.209.29
 
-When a host is made available to be used to place CLOUD vms, through the photon create host command, Photon Controller installs a VIB on the esxi host.  This VIB is Controller agent and will immediately try to register itself on the IP and port of the Control plane (192.168.209.29).  If you remove your Control Plane VM and deploy it, you must remove the VIB from your host.  If you are seeing random internal errors, this may be the problem.  The steps to remove the VIB and reset your environment are:
-ssh root@192.168.209.31  Enter your esxi VM password
-esxcli software vib list and look for photon-controller-agent
-esxcli software vib remove -n photon-controller-agent
-restart the VM
-Delete the ControlPlane VM and re-import.  You will need to follow all of the steps from the Download the Photon Controller Control Plane OVA section above.
+2. When a host is made available to be used to place CLOUD vms, through the photon create host command, Photon Controller installs a VIB on the esxi host.  This VIB is Controller agent and will immediately try to register itself on the IP and port of the Control plane (192.168.209.29).  If you remove your Control Plane VM and deploy it, you must remove the VIB from your host.  If you are seeing random internal errors, this may be the problem.  The steps to remove the VIB and reset your environment are:
+          ssh root@192.168.209.31  Enter your esxi VM password
+          esxcli software vib list and look for photon-controller-agent
+          esxcli software vib remove -n photon-controller-agent
+          restart the VM
+          Delete the ControlPlane VM and re-import.  
+You will need to follow all of the steps from the Download the Photon Controller Control Plane OVA section above.
 
-If you attempt to create a cluster and see messages containing a failure in “Allocate Resources” you may have used all the resources available on your esxi VM.  You can check this by logging in to the Host Client at 192.168.209.31.  Click on host in the navigator and look at the CPU, Memory and Storage consumed.   Memory will probably be the most constrained.  Each VM is configured with a flavor that allocates 1GB of memory, so if you used the 8GB esxi recommendation in this guide, you can see how many VMs you might be able to create.
+3. If you attempt to create a cluster and see messages containing a failure in “Allocate Resources” you may have used all the resources available on your esxi VM.  You can check this by logging in to the Host Client at 192.168.209.31.  Click on host in the navigator and look at the CPU, Memory and Storage consumed.   Memory will probably be the most constrained.  Each VM is configured with a flavor that allocates 1GB of memory, so if you used the 8GB esxi recommendation in this guide, you can see how many VMs you might be able to create.
 
-Where are the log files?
+4. Where are the log files?
 The logs are in /vagrant/log directory in PhotonControllerDevbox VM.
 ssh root@192.168.209.29  password is vmware
 The most useful logs to you will be management-api.log and deployer.log
 Management-api.log captures the results of API calls and is where you can look for errors that come back to your command line
 Deployer.log, among other things, handles the logging for the cluster commands.  So if you have an error in a cluster create for instance, you might start here.
 
-
-The default configuration will generally support only a single cluster running at one time.  Especially if its Mesos, because there are 3 Zookeeper, 1 Master and 1 Marathon VM in addition to the worker nodes you request.  If you want to try different cluster types, then use the following commands to delete your cluster:
+5. The default configuration will generally support only a single cluster running at one time.  Especially if its Mesos, because there are 3 Zookeeper, 1 Master and 1 Marathon VM in addition to the worker nodes you request.  If you want to try different cluster types, then use the following commands to delete your cluster:
 photon cluster list   to get the uuid of the cluster
 photon cluster delete uuid
 
-Using Flavors to change the resources used by your clusters.  First you will create a new flavor with a new CPU and Memory specification, next you will add that flavor to your Cluster Create command.  Here is how to deploy a 2 worker node Mesos cluster with 2 CPU and 512 MB of RAM for each node.(Note: that when under 1GB, the amount of RAM must be a power of 2)
+6. Using Flavors to change the resources used by your clusters.  First you will create a new flavor with a new CPU and Memory specification, next you will add that flavor to your Cluster Create command.  Here is how to deploy a 2 worker node Mesos cluster with 2 CPU and 512 MB of RAM for each node.(Note: that when under 1GB, the amount of RAM must be a power of 2)
 We will create the flavor using the CLI interactive mode:
 type:  photon flavor  create    and hit Enter
     Flavor name: small-mesos
@@ -493,7 +493,7 @@ We will make a slight modification to the mesos cluster command used in the abov
 
 Our default cluster creation flavor used 512MB for master VMs and 256MB for all other.  With this new setup, each of our Mesos VMs will take up 512 MB of memory.
 
-7)    Troubleshooting Reserve_Resource Error:
+7. Troubleshooting Reserve_Resource Error:
         If you see an error like this:2015/11/10 01:08:12 esxcloud: Task 
 '48b474d6-1773-4dca-a5cb-7a45a38e1904' is in error state. Examine task for 
 full details.API Errors: [esxcloud: { HTTP status: '0', code: 'InternalError', 
@@ -515,7 +515,7 @@ available memory in your esxi host VM.
 D.    The host client itself can use a lot of RAM.  Verify from Monitor that 
 your browser isn’t using a tremendous amount of memory.
 
-8)  Troubleshooting Cluster Failure Error
+8. Troubleshooting Cluster Failure Error
     Error Msg: "Failed to rollout SwarmMaster"
 Symptom: when creating cluster, the system hangs at step 4/5 for more than 10 minutes and then reports error.
 Cause: DHCP service was not 'on' for VNET_8.
@@ -523,7 +523,7 @@ Solution1: Set answer VNET_8_DHCP yes at /Library/Preferences/VMware\ Fusion/net
 Set VNET_8_NAT yes as well
 Solution2: Memory is very constrained in the devbox.  Sometimes this causes the Photon Controller containers to be shut down by Docker when an out of memory condition occurs.  Log in to 192.168.209.29 and execute docker ps.  If any of those containers are not running, you can restart the the VM.  If you have enough RAM, increase the memory on this VM beyond the default 3 GB.  Check for Out of Memory errors by executing dmesg.
 
-9)  Image Upload Fails
+9. Image Upload Fails
     This can happen if you have previously run the Photon Host Create command and then deployed a new PhotonControllerDevbox VM without first removing the agent VIB from your esxi VM.  If the agent process is running, it will attempt to register itself with your new PhotonControllerDevbox as soon as it comes up and you will now have old configuration in your new deployment.  This can cause an error when trying to copy the image on upload.  Follow the instructions in step 2 of Troubleshooting section to remove the agent VIB and then re-import your PhotonController Devbox VM.
         
 
