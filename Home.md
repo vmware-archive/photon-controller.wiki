@@ -152,14 +152,14 @@ vCenter.
 
 4. Download and Deploy the Photon Controller CLI (GO CLI)    
 
-        Fusion 8 CLI install : 
-           * 
-           * After downloading:  chmod +x photon
-           * mv photon /usr/local/bin
+      Fusion 8 CLI install : 
+         * [Photon Controller CLI for Mac](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon)
+         * After downloading:  chmod +x photon
+         * mv photon /usr/local/bin
 
-        Workstation 12 CLI install:
-           * Photon Controller CLI for Windows
-           * After downloading, add .exe to the PATH -
+      Workstation 12 CLI install:
+         * Photon Controller CLI for Windows
+         * After downloading, add .exe to the PATH -
                       PATH %PATH%;<path to the photon directory>
 
 5. Download and Deploy the Photon Controller Control Plane OVA
