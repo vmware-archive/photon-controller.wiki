@@ -472,51 +472,40 @@ photon cluster list   to get the uuid of the cluster
 photon cluster delete uuid
 
 6. Using Flavors to change the resources used by your clusters.  First you will create a new flavor with a new CPU and Memory specification, next you will add that flavor to your Cluster Create command.  Here is how to deploy a 2 worker node Mesos cluster with 2 CPU and 512 MB of RAM for each node.(Note: that when under 1GB, the amount of RAM must be a power of 2)
-We will create the flavor using the CLI interactive mode:
-type:  photon flavor  create    and hit Enter
-    Flavor name: small-mesos
-    Flavor kind (persistent-disk, ephemeral-disk, or vm): vm
-    Limit 1 (Enter to finish)
-    Key: vm.cpu
-    Value: 2.0
-    Unit: COUNT
-    Limit 2 (Enter to Finish)
-    Key: vm.memory
-    Value: 512
-    Unit: MB
-    Enter and then Enter
-    You now have a flavor called small_mesos 
-We will make a slight modification to the mesos cluster command used in the above Mesos section
-    photon cluster create -n Mesos2 -k MESOS --dns 192.168.209.2 --gateway 
-192.168.209.2 --netmask 255.255.255.0 --zookeeper1 192.168.209.51  -s 2 
---vm_flavor small-mesos
+        We will create the flavor using the CLI interactive mode:
+        type:  photon flavor  create    and hit Enter
+         Flavor name: small-mesos
+         Flavor kind (persistent-disk, ephemeral-disk, or vm): vm
+         Limit 1 (Enter to finish)
+         Key: vm.cpu
+         Value: 2.0
+         Unit: COUNT
+         Limit 2 (Enter to Finish)
+         Key: vm.memory
+         Value: 512
+         Unit: MB
+         Enter and then Enter
+         You now have a flavor called small_mesos 
 
-Our default cluster creation flavor used 512MB for master VMs and 256MB for all other.  With this new setup, each of our Mesos VMs will take up 512 MB of memory.
+ We will make a slight modification to the mesos cluster command used in the above Mesos section
+        photon cluster create -n Mesos2 -k MESOS --dns 192.168.209.2 --gateway 
+                192.168.209.2 --netmask 255.255.255.0 --zookeeper1 192.168.209.51  -s 2 
+                       --vm_flavor small-mesos
 
-7. Troubleshooting Reserve_Resource Error:
-        If you see an error like this:2015/11/10 01:08:12 esxcloud: Task 
-'48b474d6-1773-4dca-a5cb-7a45a38e1904' is in error state. Examine task for 
-full details.API Errors: [esxcloud: { HTTP status: '0', code: 'InternalError', 
-message: 'Failed to rollout SwarmEtcd. Error: 
-MultiException[java.lang.IllegalStateException: VmProvisionTaskService 
-failed with error [Task "CREATE_VM": step "RESERVE_RESOURCE" failed 
-with error code "InternalError", message "null"]. 
-/photon/clustermanager/vm-provision-tasks/24537ef5-5757-42ea-81ff-3b63cc
-5734b6]', data: 'map[]' }]
+ Our default cluster creation flavor used 512MB for master VMs and 256MB for all other.  With this new setup, each of our Mesos VMs will take up 512 MB of memory.
+
+7. Troubleshooting Reserve_Resource Error: If you see an error like this:
+**2015/11/10 01:08:12 esxcloud: Task '48b474d6-1773-4dca-a5cb-7a45a38e1904' is in error state. Examine task for full details.API Errors: [esxcloud: { HTTP status: '0', code: 'InternalError', message: 'Failed to rollout SwarmEtcd. Error: MultiException[java.lang.IllegalStateException: VmProvisionTaskService failed with error [Task "CREATE_VM": step "RESERVE_RESOURCE" failed with error code "InternalError", message "null"]. /photon/clustermanager/vm-provision-tasks/24537ef5-5757-42ea-81ff-3b63cc5734b6]', data: 'map[]' }]**
 
 This means that the scheduler was unable to place the Vm on your host.  There can be several causes.  You esxi host may be low on a resource, usually RAM in this environment.  Or you have not correctly added the host to Photon Controller.  It could also be because one or more of the Docker Containers in your Photon Controller have stopped.  Do these things to troubleshoot:
-A.    execute: Photon host list and verify that you have a single esxi host 
-and it is in READY status
-B.    login to 192.168.209.29 and execute docker ps.  you should see 8 
-containers all with a status of Up.  If one is not running, then reboot 
-the VM and verify that they are up
-C.     Connect to the Host Client from your browser and verify that there is 
-available memory in your esxi host VM.
-D.    The host client itself can use a lot of RAM.  Verify from Monitor that 
-your browser isn’t using a tremendous amount of memory.
+ a. execute: Photon host list and verify that you have a single esxi hostand it is in READY status
+ b. login to 192.168.209.29 and execute docker ps.  you should see 8 containers all with a status of Up.  If one 
+    is not running, then reboot the VM and verify that they are up
+ c. Connect to the Host Client from your browser and verify that there is available memory in your esxi host VM.
+ d. The host client itself can use a lot of RAM.  Verify from Monitor that your browser isn’t using a tremendous amount of memory.
 
 8. Troubleshooting Cluster Failure Error
-    Error Msg: "Failed to rollout SwarmMaster"
+    **Error Msg: "Failed to rollout SwarmMaster"**
 Symptom: when creating cluster, the system hangs at step 4/5 for more than 10 minutes and then reports error.
 Cause: DHCP service was not 'on' for VNET_8.
 Solution1: Set answer VNET_8_DHCP yes at /Library/Preferences/VMware\ Fusion/networking
