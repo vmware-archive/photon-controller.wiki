@@ -257,18 +257,22 @@ vCenter.
 10. Deploy Basic Web Server Application onto this Kubernetes cluster.
 
        a. Download Kubectl utility
-        Fusion 8 - [Download Kubectl for Linux or MacOS](https://storage.googleapis.com/kubernetes-release/release/v1.0.1/bin/darwin/amd64/kubectl)
-           Make it executable and put it in your path
-           chmod +x kubectl
-           mv kubectl /usr/local/bin  (Mac Only)
+      Fusion 8 - [Download Kubectl for Linux or MacOS](https://storage.googleapis.com/kubernetes-release/release/v1.0.1/bin/darwin/amd64/kubectl)
 
-        Workstation - [Download kubectl Tar File for Windows ](https://github.com/kubernetes/kubernetes/releases/tag/v1.0.1)
-           Unzip and untar the downloaded zip file and use kubectl.exe from the source tree         platforms/windows/amd64/kubectl.exe
+       Make it executable and put it in your path
+       chmod +x kubectl
+       mv kubectl /usr/local/bin  (Mac Only)
+
+       Workstation - [Download kubectl Tar File for Windows (https://github.com/kubernetes/kubernetes/releases/tag/v1.0.1)
+     
+        Unzip and untar the downloaded zip file and use kubectl.exe from the source tree         platforms/windows/amd64/kubectl.exe
 
        b. Download Replication Controller and Service files
 
-       [Apache Tomcat Replication Controller mL](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-Controller-Tomcat-rc.yml)
-       [Apache Tomcat Service yml](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-Controller-Tomcat-service.yml)
+       
+      [Apache Tomcat Replication Controller yml](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-Controller-Tomcat-rc.yml)
+      
+      [Apache Tomcat Service yml](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-Controller-Tomcat-service.yml)
 
        c. Create the application by deploying a replication controller and  corresponding service.  
           Note: Some users have noted 7-10 min image download time on first deployment.  This has not been the case in all instances.
