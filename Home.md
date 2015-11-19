@@ -39,9 +39,8 @@ then copy/paste from there to your command line.
 
         [Download Evaluation of VMware Fusion](https://www.vmware.com/products/fusion/fusion-evaluation.html)
         [Download Evaluation of VMware Workstation](http://www.vmware.com/products/workstation/workstation-evaluation?downloadGroup=WKST-1112-WIN)
-  
-        [test](http://www.vmware.com/products/workstation/workstation-evaluation?downloadGroup=WKST-1112-WIN)
 
+[test](http://www.vmware.com/products/workstation/workstation-evaluation?downloadGroup=WKST-1112-WIN)
     Note:  A Free Trial License is Available at this link.
     Our deployment will use a private network for your VMs and will assume that the default Fusion/Workstation private network is being used in your deployment.  That means NAT’d VMs should be deployed on the 192.168.209.x network.   If that is not your default NAT network, you must change it.  Instruction are in step 2) below. IPs between 192.168.209.3-128 are Static and 192.168.209.129-254 are in the defined DHCP scope.
  
