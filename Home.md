@@ -209,9 +209,9 @@ vCenter.
    
    In a production environment you would have a set of images that would be made available to users for VM and Persistent Disk creation.  These images might be replicated across many hosts to facilitate rapid local object creation on that host.  In our environment, we are using a single local datastore attached to our esxi host and we need to upload our images there.   
 
-        Download Kubernetes Image    Photon Controller Kubernetes Image
-        Download Mesos Image         Photon Controller Mesos Image
-        Download Swarm image         Photon Controller Swarm Image
+     Download Kubernetes Image    [Photon Controller Kubernetes Image](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-kubernetes-vm-disk1.vmdk)
+     Download Mesos Image         [Photon Controller Mesos Image](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-mesos-vm-disk1.vmdk)
+     Download Swarm image         [Photon Controller Swarm Image](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-swarm-vm-disk1.vmdk)
 
     Upload each of these images to Photon controller:
 
