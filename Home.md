@@ -497,12 +497,12 @@ photon cluster delete uuid
 7. Troubleshooting Reserve_Resource Error: If you see an error like this:
 **2015/11/10 01:08:12 esxcloud: Task '48b474d6-1773-4dca-a5cb-7a45a38e1904' is in error state. Examine task for full details.API Errors: [esxcloud: { HTTP status: '0', code: 'InternalError', message: 'Failed to rollout SwarmEtcd. Error: MultiException[java.lang.IllegalStateException: VmProvisionTaskService failed with error [Task "CREATE_VM": step "RESERVE_RESOURCE" failed with error code "InternalError", message "null"]. /photon/clustermanager/vm-provision-tasks/24537ef5-5757-42ea-81ff-3b63cc5734b6]', data: 'map[]' }]**
 
-This means that the scheduler was unable to place the Vm on your host.  There can be several causes.  You esxi host may be low on a resource, usually RAM in this environment.  Or you have not correctly added the host to Photon Controller.  It could also be because one or more of the Docker Containers in your Photon Controller have stopped.  Do these things to troubleshoot:
- a. execute: Photon host list and verify that you have a single esxi hostand it is in READY status
- b. login to 192.168.209.29 and execute docker ps.  you should see 8 containers all with a status of Up.  If one 
-    is not running, then reboot the VM and verify that they are up
- c. Connect to the Host Client from your browser and verify that there is available memory in your esxi host VM.
- d. The host client itself can use a lot of RAM.  Verify from Monitor that your browser isn’t using a tremendous amount of memory.
+ This means that the scheduler was unable to place the Vm on your host.  There can be several causes.  You esxi host may be low on a resource, usually RAM in this environment.  Or you have not correctly added the host to Photon Controller.  It could also be because one or more of the Docker Containers in your Photon Controller have stopped.  Do these things to troubleshoot:
+  a. execute: Photon host list and verify that you have a single esxi hostand it is in READY status
+  b. login to 192.168.209.29 and execute docker ps.  you should see 8 containers all with a status of Up.  If one 
+     is not running, then reboot the VM and verify that they are up
+  c. Connect to the Host Client from your browser and verify that there is available memory in your esxi host VM.
+  d. The host client itself can use a lot of RAM.  Verify from Monitor that your browser isn’t using a tremendous amount of memory.
 
 8. Troubleshooting Cluster Failure Error
     **Error Msg: "Failed to rollout SwarmMaster"**
