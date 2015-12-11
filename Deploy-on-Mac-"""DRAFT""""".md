@@ -13,22 +13,15 @@
 ## Mac Installation workflow 
 
 1. Installation Requires Ovftool to Import OVA files.
+       [Download OVFTool](https://my.vmware.com/web/vmware/details?productId=352&downloadGroup=OVFTOOL350)
+
+2. [Download Installation Script](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/PhotonControllerInstallMac.sh)
 
   
     
- Our deployment will use a private network for your VMs and will assume that the default Fusion/Workstation private network is being used in your deployment.  That means NAT’d VMs should be deployed on the 192.168.209.x network.   If that is not your default NAT network, you must change it.  Instruction are in step 2) below. IPs between 192.168.209.3-128 are Static and 192.168.209.129-254 are in the defined DHCP scope.
- 
-2. Create a VM and install ESXi 6.0
-        
-  [Download Evaluation of ESXi 6.0.0](https://my.vmware.com/web/vmware/info/slug/datacenter_cloud_infrastructure/vmware_vsphere_hypervisor_esxi/6_0)  
+  
 
-  **a.** Click on Download esxi 6.0, you will be taken to the MyVMware login screen.  Login and download ESXi 6.0.
-            Note:  If you do not already have a MyVMware account, click on “Create An Account” to acquire one.
-
-       Fusion 8 ESXi VM Creation Steps
-             * From Fusion, select File → New
-             * Select Create a Custom Virtual Machine → Vmware ESX → ESXi 6
-             * Select Create New Virtual disk
+  
              * Select Custom Settings  → Save
              * You should now see the Settings Menu.  Select CD/DVD (IDE)
              * Click Show All → Processors & Memory → set to 8192 MB 
