@@ -17,47 +17,21 @@
 
 2. [Download Installation Script](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/PhotonControllerInstallMac.sh)
 
+** a. ** Make the script Executable:
+chmod +x scriptname
+** b. ** Run the installation script
+./scriptname
+
+
   
     
   
 
   
-             * Select Custom Settings  → Save
-             * You should now see the Settings Menu.  Select CD/DVD (IDE)
-             * Click Show All → Processors & Memory → set to 8192 MB 
-             * Select the dropbox and choose your downloaded ISO file
-                Note: If you have 16GB or greater, or turned on memory overcommit,  
-                you can make this vm larger. A larger esxi host will allow the creation 
-                of more/larger clusters. 8GB is a minimal configuration. 
-                The default disk size is 40 GB, but you may be able to lower this if you
-                are short on space.
-             * Close Settings and Start the VM.  ESXi will now begin installation.      
-                You will need to provide your OS Admin password.
-             * If you are not using Fusion8 (or are on Fusion8 through upgrade), the default 
-                NAT address space is different from what is required for this  deployment and 
-                must be changed.  Depending on your version of Fusion, you may be able to add 
-                a second NAT network so that existing NATd VMs can keep their same connectivity.  
-                Setting up a second NAT network is beyond the scope of this document, but see 
-                the FAQ at the end of this document for the general steps.  
-                To change your existing NAT network:
-                 - Quit Fusion
-                 - From a terminal shell 
-                     cd /Library/Preferences/VMware\ Fusion
-                     “Yes the \ and blank space are correct”
-                 - vi networking
-                 - Modify the Netmask and subnet settings for the VNET_8 adapter as follows:
-                     subnet 192.168.209.0
-                     netmask = 255.255.255.0
-                 - Restart Fusion
+              
+                
 
-       Workstation 12 ESXi VM Creation Steps
-             * Adjust the NAT Network IP Select → Edit → Virtual Network Editor
-             * Select VMnet8 → change subnet IP to 192.168.209.0  → OK
-             * From Workstation, Select File →  New Virtual Machine
-             * Select Typical Install → Installer Disc Image and select your downloaded ESXi ISO.
-             * Select Defaults until  “Customize Hardware” and set VM Memory to 8192MB
-             * At “Specify Disk Capacity” → Store virtual disk as a single file.
-             * Install will start Automatically in a few seconds
+       
 
 
    **b.**    Now Install is Complete, Accept the Prompts with Enter
