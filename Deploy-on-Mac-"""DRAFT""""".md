@@ -19,8 +19,8 @@
 
      a.  Make the script Executable:
           *chmod +x scriptname*
-b. ** Run the installation script
-./scriptname
+     b.  Run the installation script
+          *./scriptname*
 
 
   
