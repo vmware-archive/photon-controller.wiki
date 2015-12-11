@@ -38,6 +38,9 @@
 
 * Finally, the Photon Controller CLI executable will be downloaded and installed.
 
+ [Link To Photon-Controller Open Source License](https://github.com/vmware/photon-controller/blob/develop/LICENSE.txt)
+ [Link To Photon-Controller License Notice](https://github.com/vmware/photon-controller/blob/develop/Notice.txt)
+
    
 3. New ESXi Embedded Host Client was also installed
 
