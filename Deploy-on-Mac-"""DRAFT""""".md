@@ -20,8 +20,23 @@
      a.  Make the script Executable:
           *chmod +x scriptname*
 
-     b.  Run the installation script
+     b.  Run the installation script:
           *./scriptname*
+
+
+     This script will do the following:
+          Download and install AppCatalyst
+          Download OVA file for the Photon Controller Devbox VM 
+          Download ESXi Host VM.  
+          Import both OVAs into your local Appcatalyst hypervisor.  You will be required to accept the trial license    agreement for ESXi.  
+          Configure the Private NAT network.  These VMs will run on a private network (192.168.209.0) that is NATd to your external network.  
+          Prompt you to enter a number for the network interface that will be used for this network (vmnet1-8).  Just enter the number, not the entire interface name.      If the 192.168.209.0 network is already defined on an interface in your environment, you must select that interface number in this script.  This may be the case if you are already running VMware Fusion on your laptop.
+
+           ESXi Host VM credentials:   192.168.209.31 root/VMware1!
+           Photon Controller Devbox VM credentials: 192.168.209.29 root/vmware
+
+           Finally, the Photon Controller CLI executable will be downloaded and installed.
+
 
 
   
