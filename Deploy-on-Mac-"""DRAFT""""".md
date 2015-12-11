@@ -17,9 +17,9 @@
 
 2. [Download Installation Script](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/PhotonControllerInstallMac.sh)
 
-** a. ** Make the script Executable:
-chmod +x scriptname
-** b. ** Run the installation script
+     a.  Make the script Executable:
+          *chmod +x scriptname*
+b. ** Run the installation script
 ./scriptname
 
 
