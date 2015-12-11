@@ -5,7 +5,6 @@
 
 * Mac Desktop with 16 GB RAM and 50GB available Disk space
 * OVFTool 4.1
-***
    
  
 
@@ -25,130 +24,33 @@
 
 
      This script will do the following:
-        *  Download and install AppCatalyst
 
-        * Download OVA file for the Photon Controller Devbox VM 
+*         Download and install AppCatalyst
+*         Download OVA file for the Photon Controller Devbox VM 
+*         Download ESXi Host VM.  
+* Import both OVAs into your local Appcatalyst hypervisor.  You will be required to accept the trial license    agreement for ESXi.  
+Configure the Private NAT network.  These VMs will run on a private network (192.168.209.0) that is NATd to your external network.  
 
-        * Download ESXi Host VM.  
-        * Import both OVAs into your local Appcatalyst hypervisor.  You will be required to accept the trial license    agreement for ESXi.  
-        * Configure the Private NAT network.  These VMs will run on a private network (192.168.209.0) that is NATd to your external network.  
-        * Prompt you to enter a number for the network interface that will be used for this network (vmnet1-8).  Just enter the number, not the entire interface name.      If the 192.168.209.0 network is already defined on an interface in your environment, you must select that interface number in this script.  This may be the case if you are already running VMware Fusion on your laptop.
+* Prompt you to enter a number for the network interface that will be used for this network (vmnet1-8).  Just enter the number, not the entire interface name.      If the 192.168.209.0 network is already defined on an interface in your environment, you must select that interface number in this script.  This may be the case if you are already running VMware Fusion on your laptop.
 
-           ESXi Host VM credentials:   192.168.209.31 root/VMware1!
-           Photon Controller Devbox VM credentials: 192.168.209.29 root/vmware
+             ESXi Host VM credentials:   192.168.209.31 root/VMware1!
+             Photon Controller Devbox VM credentials: 192.168.209.29 root/vmware
 
-           Finally, the Photon Controller CLI executable will be downloaded and installed.
+* Finally, the Photon Controller CLI executable will be downloaded and installed.
 
 
-
-  
-    
-  
 
   
-              
-                
-
-       
-
-
-   **b.**    Now Install is Complete, Accept the Prompts with Enter
-
-   **c.**    Accept Eula 
-             Fusion: send F11 Key from Virtual Machine → Send Key Menu → F11
-             Workstation: If F11 doesn’t work, try CTRL-F11 or fn-CTRL-F11
-
-   **d.**    Accept Default Disk and Language
-
-   **e.**    Create ESXi Root Password  
-
-   **f.**    Confirm Install by again sending the F11 key.  
-             Note: you may have to hit the Control and Command keys together to 
-             get the cursor out of the VM console Window.
-
-   **g.**    After Install Completes, disconnect the CD and hit Enter to Reboot.
-
-   **h.**    The ESXi Host VM must be configured with the following Static 
-              Network:
-                IP: 192.168.209.31
-                Gateway: 192.168.209.2
-                DNS: 192.168.209.2
-                Netmask: 255.255.255.0
-                Select Configure Management Network → Enter → IPv4 Configuration 
-
-   **i.**    Select Set static IPv4 Address and network configuration using the 
-               space bar and change IP address to 192.168.209.31 → Enter
-
-   **j.**    Select <Esc> and Yes to restart Management Network
-
-   **k.**    Select Test management Network → Enter to verify connectivity.
-
-   **l.**    Enable SSH,  Select Troubleshooting Options → Enable SSH → Esc
-
- Note: This VM must be configured with the following datastore name:**datastore1 ** , 
-this is the default, but it should not be changed
-            Also, A licensed Standard, Enterprise or Enterprise+ ESXi VM is 
-            required for Photon Controller.  As of this moment, the Free esxi 
-            hypervisor is not supported.  If you used the link above to download 
-            Esxi, you have a 60 day free trial license.  After the evaluation period, 
-            you must register for a VMware product license.
-
-3. Install New ESXi Embedded Host Client onto your ESXi host.  (Optional)
+   
+3. New ESXi Embedded Host Client was also installed
 
      This is not required to run Photon Controller, but If you haven’t seen this, it 
 rocks!!   It’s a new web client tech preview that runs against an individual host 
-and does not require vCenter. BTW, for the Workstation version, if you have 
-it, you can run the vSphere C# client, but the standard web client requires 
-vCenter.   
+and does not require vCenter. 
 
-  [Download Technology Preview of ESXi Host Client ](https://labs.vmware.com/flings/esxi-embedded-host-client)
-  Installation instructions are on the Instructions Tab.  That is the source  of truth for installation, but as of this writing, the steps were as below.
-       * scp “filename”.vib root@192.168.209.31:/tmp
-       * ssh root@192.168.209.31 esxcli software vib install -v 
-                                       /tmp/”filename”.vib --force
-       * From Browser:  http://192.168.209.31/ui   root/YourESXiVMPassword
+         From Browser: [http://192.168.209.31/ui](http://192.168.209.31/ui)   root/VMware1!
 
-4. Download and Deploy the Photon Controller CLI (GO CLI)    
-
-   Fusion 8 CLI install : [Photon Controller CLI for Mac](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon)
-        
-        * After downloading:  chmod +x photon
-        * mv photon /usr/local/bin
-   
-    Workstation 12 CLI install: [Photon Controller CLI for Windows](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon.exe)
-        
-        * After downloading, add .exe to the PATH -
-                      PATH %PATH%;<path to the photon directory>
-
-5. Download and Deploy the Photon Controller Control Plane OVA
-     This VM contains all of the Photon Controller Services running in Docker containers within the Photon OS.
-       
-     Download OVA File : [Photon Controller Devbox Control Plane OVA](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/PhotonControllerDevbox-11-12-15.ova)
-
-        Fusion 8 Photon Controller VM Deployment Steps
-           * Import the ova file into Fusion:  File → Import → Choose File
-           * Select Open → Continue → Save → Finish
-             Verify that the API server is available.   From your browser: https://192.168.209.29:443/api    
-             You should see a webpage with a green title bar that reads “apife” and a browseable list of URLs 
-             exposed by the API, generated by swagger.  If you get a browser timeout or see a “503 service
-             unavailable” error, this is normal.  Wait a few minutes, refreshing the browser periodically.  
-             If after a few minutes the page does not come up, restart the VM, and try again.
-
-        Workstation 12 Photon Controller VM Deployment Steps
-           * Click on “open a new virtual machine” in workstation window.
-           * In the pop window, give the path of the ova file downloaded.
-             workstation will create the VM. 
-           * Verify that the API server is available.   
-             From your browser: https://192.168.209.29:443/api You should see the swagger 
-             interface.  If you do not see this in a minute or so, then restart the VM.
-           * This VM is configured with the following Static Network:
-             IP: 192.168.209.29
-             Gateway: 192.168.209.2
-             DNS: 192.168.209.2
-             Netmask: 255.255.255.0
-             The root password is vmware
-
-6. Add Host to your Photon Controller Deployment. 
+4. Add Host to your Photon Controller Deployment. 
    
    You have created the esxi VM, but the Photon Controller does not know about it. We are telling Photon Controller that this host can be used to place “CLOUD” resources.  Think of a Cloud host as the place for Tenant/User VMs, disks or Clusters.  The first command is to point your CLI to the Photon Controller Endpoint.       
           
@@ -158,12 +60,12 @@ vCenter.
           This command updates the local cloudstore with the Host metadata  and installs the Photon Controller Agent VIB on your host. 
         * Verify Host has been added is in listed as “READY” : photon host list. 
     
-7. We have pre-created a Photon Tenant, Resource Ticket, Project and uploaded a set of VM and Disk flavors.  You must now point your CLI to your tenant and your project.  Note: We have included a brief discussion of each of these at the bottom of this document.  See the Photon Controller Getting Started Guide for a discussion of these objects.   
+5. We have pre-created a Photon Tenant, Resource Ticket, Project and uploaded a set of VM and Disk flavors.  You must now point your CLI to your tenant and your project.  Note: We have included a brief discussion of each of these at the bottom of this document.  See the Photon Controller Getting Started Guide for a discussion of these objects.   
          
         * Set the Tenant:  photon tenant set demo
         * Set the Project:  photon project set dev-project
 
-8. Upload base images into Photon Controller shared image datastore.
+6. Upload base images into Photon Controller shared image datastore.
    
    In a production environment you would have a set of images that would be made available to users for VM and Persistent Disk creation.  These images might be replicated across many hosts to facilitate rapid local object creation on that host.  In our environment, we are using a single local datastore attached to our esxi host and we need to upload our images there.   
 
@@ -183,7 +85,7 @@ vCenter.
 
    ### Kubernetes Cluster Deployment
 
-9. Create a 2 Node Kubernetes Cluster and Deploy the GuestBook App
+7. Create a 2 Node Kubernetes Cluster and Deploy the GuestBook App
 
         a. Execute
         photon cluster create -n Kube2 -k KUBERNETES --dns 192.168.209.2
@@ -212,7 +114,7 @@ vCenter.
           clusters in this small environment.  When you are ready to delete it, run the following command.
             photon cluster delete “uuid of cluster”
 
-10. Deploy Basic Web Server Application onto this Kubernetes cluster.
+8. Deploy Basic Web Server Application onto this Kubernetes cluster.
 
        a. Download Kubectl utility
       
@@ -256,7 +158,7 @@ vCenter.
 
   ### Mesos Cluster Deployment
 
-11. We are going to deploy a 2 Node Mesos Cluster and create a simple app on 
+9. We are going to deploy a 2 Node Mesos Cluster and create a simple app on 
 the cluster:
 Note:  This will create 7 VMs.  Master VMs will have 512MB of RAM and Workers will have 256MB.  So, depending on the amount of RAM you gave your ESXi VM, you may need to delete other clusters in order for this to create successfully and remove this cluster in order to create a Kubernetes or Swarm cluster.
         
@@ -292,7 +194,7 @@ Note:  This will create 7 VMs.  Master VMs will have 512MB of RAM and Workers wi
 
           photon cluster delete “uuid of cluster”
 
-12. Deploy a simple App on your Mesos cluster Using Marathon
+10. Deploy a simple App on your Mesos cluster Using Marathon
 
         a. Connect to Marathon Server from browser:  http://marathonIP:8080
             You should have noted this IP from the previous section
@@ -318,7 +220,7 @@ node.
 
   ### Swarm Cluster Deployment
 
-13. We are going to deploy a 2 Node Swarm Cluster:
+11. We are going to deploy a 2 Node Swarm Cluster:
 
         a. Execute:
 
@@ -338,7 +240,7 @@ node.
         c. View Cluster Details and Find Master VM IP
              photon cluster show “uuid of cluster
 
-14. Deploy a simple application on your Swarm Cluster
+12. Deploy a simple application on your Swarm Cluster
 
         a. If you do not have a Docker Client, get it here:
             https://www.docker.com/docker-toolbox
