@@ -20,7 +20,7 @@
           *chmod +x PhotonControllerInstallMac.sh*
 
      b.  Run the installation script:
-          *./PhotonControllerInstallMac*
+          *./PhotonControllerInstallMac.sh*
 
 
      This script will do the following:
