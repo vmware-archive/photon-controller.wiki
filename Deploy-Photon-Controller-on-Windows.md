@@ -2,44 +2,34 @@
 
 
 
-Photon Controller is a distributed multi-tenant control plane that, in a production environment, would be deployed across several hosts to provide high availability and scale.  This environment provides a minimal functional deployment on a local Fusion or Workstation hypervisor. The goal is to provide a working environment to allow testing of basic controller functionality, but will be severely limited in terms of the number of Clusters and VMs that can be created. The installation itself is very opinionated.  We have seeded meta-data in the Controller to minimize the steps required for installation, so you must use names and network configurations that we have pre-defined.
+Photon Controller is a distributed multi-tenant control plane that, in a production environment, would be deployed across several hosts to provide high availability and scale.  This environment provides a minimal functional deployment on a local Appcatalyst or Workstation hypervisor. The goal is to provide a working environment to allow testing of basic controller functionality, but will be severely limited in terms of the number of Clusters and VMs that can be created. The installation itself is very opinionated.  We have seeded meta-data in the Controller to minimize the steps required for installation, so you must use names and network configurations that we have pre-defined.
 
 ## Requirements: 
 
-* Windows or Mac Desktop with 16 GB RAM and 50GB available Disk space
+* Windows Desktop with 16 GB RAM and 50GB available Disk space
 ***
-  Note: if your machine has less than 16GB RAM, you may still be able to run this by enabling memory overcommit for Fusion or Workstation.  This configuration has not been completely tested.  
+  Note: if your machine has less than 16GB RAM, you may still be able to run this by enabling memory overcommit for Workstation.  This configuration has not been completely tested.  
 To enable overcommit, add the following line to your config file: prefvmx.minVmMemPct = 25 
          The config file is located as follows:
 
          C:\ProgramData\VMware\VMware Workstation\config.ini for Workstation
-         /Library/Preferences/VMware\ Fusion/config          for Fusion
+        
 
    Note:  This file may not exist by default and you will have to create it
-* VMWare Fusion 8
+
 * VMware Workstation 12
-* ESXi 6.0 installed in local Workstation or Fusion VM
-* ESXi VM must be configured with IP 192.168.209.31
-* ESXi VM must be configured with datastore named datastore1
-* ESXi VM must have root password that meets esxi v6 complexity rules.  Make sure it 
-has at least 8 characters not counting an uppercase first character, at least 1 upper 
-case, at least 1 lowercase and at least one special character.
-
-Note1:  Other versions of the required software may work, but these are the versions 
-we have tested.
-
-Note2: Some of these commands are long and unfortunately do not copy/paste well 
-from a PDF.  If you do not want to type them, you might try copy/paste into word and 
-then copy/paste from there to your command line.  
+ 
+ 
 
 
-## Installation workflow 
+## Windows Installation workflow 
 
-1. Install VMware Fusion or Workstation on your laptop
+Note: This installation contains many more steps than the installation for Mac.  We are working on similar automation for Windows and it should be available shortly.
+
+1. Install VMware Workstation on your laptop
 
  Note:  A Free Trial License is Available at this link.
 
- [Download Evaluation of VMware Fusion](https://www.vmware.com/products/fusion/fusion-evaluation.html)
  
  [Download Evaluation of VMware Workstation](http://www.vmware.com/products/workstation/workstation-evaluation?  downloadGroup=WKST-1112-WIN)
     
@@ -52,37 +42,6 @@ then copy/paste from there to your command line.
   **a.** Click on Download esxi 6.0, you will be taken to the MyVMware login screen.  Login and download ESXi 6.0.
             Note:  If you do not already have a MyVMware account, click on “Create An Account” to acquire one.
 
-       Fusion 8 ESXi VM Creation Steps
-             * From Fusion, select File → New
-             * Select Create a Custom Virtual Machine → Vmware ESX → ESXi 6
-             * Select Create New Virtual disk
-             * Select Custom Settings  → Save
-             * You should now see the Settings Menu.  Select CD/DVD (IDE)
-             * Click Show All → Processors & Memory → set to 8192 MB 
-             * Select the dropbox and choose your downloaded ISO file
-                Note: If you have 16GB or greater, or turned on memory overcommit,  
-                you can make this vm larger. A larger esxi host will allow the creation 
-                of more/larger clusters. 8GB is a minimal configuration. 
-                The default disk size is 40 GB, but you may be able to lower this if you
-                are short on space.
-             * Close Settings and Start the VM.  ESXi will now begin installation.      
-                You will need to provide your OS Admin password.
-             * If you are not using Fusion8 (or are on Fusion8 through upgrade), the default 
-                NAT address space is different from what is required for this  deployment and 
-                must be changed.  Depending on your version of Fusion, you may be able to add 
-                a second NAT network so that existing NATd VMs can keep their same connectivity.  
-                Setting up a second NAT network is beyond the scope of this document, but see 
-                the FAQ at the end of this document for the general steps.  
-                To change your existing NAT network:
-                 - Quit Fusion
-                 - From a terminal shell 
-                     cd /Library/Preferences/VMware\ Fusion
-                     “Yes the \ and blank space are correct”
-                 - vi networking
-                 - Modify the Netmask and subnet settings for the VNET_8 adapter as follows:
-                     subnet 192.168.209.0
-                     netmask = 255.255.255.0
-                 - Restart Fusion
 
        Workstation 12 ESXi VM Creation Steps
              * Adjust the NAT Network IP Select → Edit → Virtual Network Editor
@@ -97,8 +56,7 @@ then copy/paste from there to your command line.
    **b.**    Now Install is Complete, Accept the Prompts with Enter
 
    **c.**    Accept Eula 
-             Fusion: send F11 Key from Virtual Machine → Send Key Menu → F11
-             Workstation: If F11 doesn’t work, try CTRL-F11 or fn-CTRL-F11
+             If F11 doesn’t work, try CTRL-F11 or fn-CTRL-F11
 
    **d.**    Accept Default Disk and Language
 
@@ -152,12 +110,7 @@ vCenter.
 
 4. Download and Deploy the Photon Controller CLI (GO CLI)    
 
-   Fusion 8 CLI install : [Photon Controller CLI for Mac](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon)
-        
-        * After downloading:  chmod +x photon
-        * mv photon /usr/local/bin
-   
-    Workstation 12 CLI install: [Photon Controller CLI for Windows](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon.exe)
+    [Photon Controller CLI for Windows](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon.exe)
         
         * After downloading, add .exe to the PATH -
                       PATH %PATH%;<path to the photon directory>
@@ -167,16 +120,7 @@ vCenter.
        
      Download OVA File : [Photon Controller Devbox Control Plane OVA](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/PhotonControllerDevbox-11-12-15.ova)
 
-        Fusion 8 Photon Controller VM Deployment Steps
-           * Import the ova file into Fusion:  File → Import → Choose File
-           * Select Open → Continue → Save → Finish
-             Verify that the API server is available.   From your browser: https://192.168.209.29:443/api    
-             You should see a webpage with a green title bar that reads “apife” and a browseable list of URLs 
-             exposed by the API, generated by swagger.  If you get a browser timeout or see a “503 service
-             unavailable” error, this is normal.  Wait a few minutes, refreshing the browser periodically.  
-             If after a few minutes the page does not come up, restart the VM, and try again.
-
-        Workstation 12 Photon Controller VM Deployment Steps
+         
            * Click on “open a new virtual machine” in workstation window.
            * In the pop window, give the path of the ova file downloaded.
              workstation will create the VM. 
