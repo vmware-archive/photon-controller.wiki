@@ -56,7 +56,7 @@ and does not require vCenter.
    You have created the esxi VM, but the Photon Controller does not know about it. We are telling Photon Controller that this host can be used to place “CLOUD” resources.  Think of a Cloud host as the place for Tenant/User VMs, disks or Clusters.  The first command is to point your CLI to the Photon Controller Endpoint.       
           
         * Set the target: photon target set https://192.168.209.29:443
-        * Set the host : photon host create --username root --password YourESXiVmPassword --tag CLOUD --address 192.168.209.31
+        * Set the host : photon host create --username root --password VMware1! --tag CLOUD --address 192.168.209.31
         * Hit Enter when prompted for MetaData 
           This command updates the local cloudstore with the Host metadata  and installs the Photon Controller Agent VIB on your host. 
         * Verify Host has been added is in listed as “READY” : photon host list. 
