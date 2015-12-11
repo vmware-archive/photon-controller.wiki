@@ -38,9 +38,6 @@
 
 * Finally, the Photon Controller CLI executable will be downloaded and installed.
 
-
-
-  
    
 3. New ESXi Embedded Host Client was also installed
 
@@ -48,7 +45,7 @@
 rocks!!   It’s a new web client tech preview that runs against an individual host 
 and does not require vCenter. 
 
-         From Browser: [http://192.168.209.31/ui](http://192.168.209.31/ui)   root/VMware1!
+         From Browser: <http://192.168.209.31/ui>  root/VMware1!
 
 4. Add Host to your Photon Controller Deployment. 
    
