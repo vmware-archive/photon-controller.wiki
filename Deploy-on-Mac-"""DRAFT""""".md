@@ -26,7 +26,9 @@
 
      This script will do the following:
         *  Download and install AppCatalyst
+
         * Download OVA file for the Photon Controller Devbox VM 
+
         * Download ESXi Host VM.  
         * Import both OVAs into your local Appcatalyst hypervisor.  You will be required to accept the trial license    agreement for ESXi.  
         * Configure the Private NAT network.  These VMs will run on a private network (192.168.209.0) that is NATd to your external network.  
