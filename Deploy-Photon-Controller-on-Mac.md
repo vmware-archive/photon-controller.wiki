@@ -13,10 +13,7 @@ Photon Controller is a distributed multi-tenant control plane that, in a product
 
 ## Mac Installation workflow 
 
-1. Installation Requires Ovftool to Import OVA files.
-       [Download OVFTool](https://my.vmware.com/web/vmware/details?productId=352&downloadGroup=OVFTOOL350)
-
-2. [Download Installation Script](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/PhotonControllerInstallMac.sh)
+1.  [Download Installation Script](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/PhotonControllerInstallMac.sh)
 
      a.  Make the script Executable:
           *chmod +x PhotonControllerInstallMac.sh*
@@ -27,6 +24,7 @@ Photon Controller is a distributed multi-tenant control plane that, in a product
 
      This script will do the following:
 
+*         Download and install OVFTool         
 *         Download and install AppCatalyst
 *         Download OVA file for the Photon Controller Devbox VM 
 *         Download ESXi Host VM.  
