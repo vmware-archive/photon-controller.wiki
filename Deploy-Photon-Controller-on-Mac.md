@@ -71,7 +71,7 @@ and does not require vCenter.
 
 6. Upload base images into Photon Controller shared image datastore.
    
-   In a production environment you would have a set of images that would be made available to users for VM and Persistent Disk creation.  These images might be replicated across many hosts to facilitate rapid local object creation on that host.  In our environment, we are using a single local datastore attached to our esxi host and we need to upload our images there.   
+   In a production environment you would have a set of images that would be made available to users for VM and Persistent Disk creation.  These images might be replicated across many hosts to facilitate rapid local object creation on that host.  In our environment, we are using a single local datastore attached to our esxi host and we need to upload our images there.   These images were downloaded to your working directory by the setup script.  Direct links are available here:
 
      Download Kubernetes Image    [Photon Controller Kubernetes Image](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-kubernetes-vm-disk1.vmdk)
      
