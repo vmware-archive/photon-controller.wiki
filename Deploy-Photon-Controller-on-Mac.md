@@ -5,9 +5,7 @@ Photon Controller is a distributed multi-tenant control plane that, in a product
 
 ## Requirements: 
 
-* Mac Desktop with 16 GB RAM and 50GB available Disk space
-* OVFTool 4.1
-   
+* Mac Desktop with 16 GB RAM and 50GB available Disk space   
  
 
 
@@ -19,7 +17,7 @@ Photon Controller is a distributed multi-tenant control plane that, in a product
           *chmod +x PhotonControllerInstallMac.sh*
 
      b.  Run the installation script:
-          *./PhotonControllerInstallMac.sh*
+          * sudo ./PhotonControllerInstallMac.sh*
 
 
      This script will do the following:
@@ -27,21 +25,26 @@ Photon Controller is a distributed multi-tenant control plane that, in a product
 *         Download and install OVFTool         
 *         Download and install AppCatalyst
 *         Download OVA file for the Photon Controller Devbox VM 
-*         Download ESXi Host VM.  
+*         Download OVA file for the ESXi Host VM.  
 * Import both OVAs into your local Appcatalyst hypervisor.  You will be required to accept the trial license agreement for ESXi.  
-* Configure the Private NAT network.  These VMs will run on a private network (192.168.209.0) that is NATd to your external network.  
+* Configure the Private NAT network.  These VMs will run on a private network (192.168.209.0) that is NATd to your external network. If AppCatalyst is already installed and this network has already been created, the script will not try to re-create it.  
+* Download the Photon CLI.
+* Download the Kubernetes, Mesos and Swarm base images.
+
 
  
 
              ESXi Host VM credentials:   192.168.209.31 root/VMware1!
              Photon Controller Devbox VM credentials: 192.168.209.29 root/vmware
 
-* Finally, the Photon Controller CLI executable will be downloaded and installed.
+* The Photon Controller CLI executable will be downloaded and installed.
 
  [Link To Photon-Controller Open Source License](https://github.com/vmware/photon-controller/blob/develop/LICENSE.txt)
 
  [Link To Photon-Controller License Notice](https://github.com/vmware/photon-controller/blob/develop/Notice.txt)
 
+
+* Finally, as a courtesy, the Kubernetes, Mesos and Swarm base images will be downloaded in the directory where you ran the script so that you have them ready to import into Photon Controller. 
    
 3. New ESXi Embedded Host Client was also installed
 
