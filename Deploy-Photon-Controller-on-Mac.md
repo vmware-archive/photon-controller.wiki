@@ -367,7 +367,7 @@ photon cluster delete uuid
 
  This means that the scheduler was unable to place the Vm on your host.  There can be several causes.  You esxi host may be low on a resource, usually RAM in this environment.  Or you have not correctly added the host to Photon Controller.  It could also be because one or more of the Docker Containers in your Photon Controller have stopped.  Do these things to troubleshoot:
   a. execute: Photon host list and verify that you have a single esxi hostand it is in READY status
-  b. login to 192.168.209.29 and execute docker ps.  you should see 8 containers all with a status of Up.  If one 
+  b. login to 192.168.209.29 and execute docker ps.  you should see **8** containers all with a status of Up.  If one 
      is not running, then reboot the VM and verify that they are up
   c. Connect to the Host Client from your browser and verify that there is available memory in your esxi host VM.
   d. The host client itself can use a lot of RAM.  Verify from Monitor that your browser isn’t using a tremendous amount of memory.
