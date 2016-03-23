@@ -1,13 +1,13 @@
 # Installation Requirements
 If you've ever gone through the process of installing other distributed
-IaaS-like systems, installing Photon Controller should be a pleasureable
+IaaS-like systems, installing Photon Controller should be a pleasurable
 experience. Our aim is to make the process as simple as possible.
 
 ## Choosing Installation Method
 The installation method you choose will be strongly influenced by how much RAM
 you have available. Because most laptops currently do not support more than
 16GB of RAM you must install on [Fusion](fusion-installation) or
-[Workstaion](workstation-installation).
+[Workstation](workstation-installation).
 
 Both of these installation methods are prescriptive: in many way it's like
 a pre-baked pie that you throw into your oven only a few minutes. You'll still
@@ -33,7 +33,7 @@ start.
 
 Machines with more than 16GB of RAM (say, a desktop system with 32GB of RAM or
 more) can use either the [Fusion](fusion-installation)
-/ [Workstaion](workstation-installation) installation method *or* the
+/ [Workstation](workstation-installation) installation method *or* the
 [ESXi](esxi-installation) installation method.
 
 You can enable [overcommit](#enabling-overcommit-in-workstation) in
@@ -78,9 +78,8 @@ You've picked which installation method you're going to use? Great!
 To start kicking the tires, head over to the appropriate page:
 
 * I love my Mac; let's install on [Fusion](fusion-installation)
-* [Workstaion](workstation-installation) is my tool of choice
+* [Workstation](workstation-installation) is my tool of choice
 
 ## I want to install on ESXi; what's next?
 You're going to love it. Head over to the [ESXi
 installation](esxi-installation) page to peruse the details.
-
