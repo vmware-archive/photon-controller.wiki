@@ -19,7 +19,7 @@ Workstation, or even in your data center on existing ESXi hosts.
 Be certain to read the [installation requirements](installation-requirements)
 document before starting. Once you're sure you meet the minimum requirements,
 you can begin the installation process on [Fusion](fusion-installation),
-[Workstaion](workstation-installation) or [ESXi](esxi-installation).
+[Workstation](workstation-installation) or [ESXi](esxi-installation).
 
 # Is it production ready?
 Not quite yet. As with most other open source projects, our current release
