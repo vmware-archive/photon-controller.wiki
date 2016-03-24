@@ -12,6 +12,9 @@ for *cloud-native* applications. While capable of running other workloads, it
 is purposefully architected and designed for modern workloads, including
 container-based applications.
 
+# Where do I download Photon Controller?
+Take a look at the [download](download) page.
+
 # How do I install Photon Controller?
 Photon Controller can be installed on your laptop on VMware Fusion /
 Workstation, or even in your data center on existing ESXi hosts.
