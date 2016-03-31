@@ -153,9 +153,17 @@ The installer will then work its magic. Voilà!
 
 # Confirm Deployment
 Once the deployment has been completed, change the target to the production
-system: `photon target set https://<production_system_ip>:443`.
+system. The URI changes based on whether or not your enabled Authentication in the install.
+
+Authentication enabled, set target as follows:
+
+`photon target set https://<production_system_ip>:443`.
 
 Carefully note the **https://** and explicitly-defined **:443** in the URI.
+
+Authentication Not Enabled, set target as follows:
+
+`photon target set http://<production_system_ip>:28080`.
 
 A simple `photon system status` can be used to ensure everything is up and
 running after the deployment:
