@@ -41,18 +41,20 @@ As expected, this process will take a bit of time and some disk space.
 
 Get the image IDs for your uploaded Cluster Images
 
+```
 photon image list
+```
 
 Get the Deployment ID
-
+```
 Photon Deployment list
-
+```
 Enable each Cluster type with the specific Image ID
-
+```
 photon deployment enable_cluster_type "deployment_ID" - k KUBERNETES -i "Kubernetes Image ID"
-photon deployment enable_cluster_type "deployment_ID" - k MESOS -i "Kubernetes Image ID"
-photon deployment enable_cluster_type "deployment_ID" - k SWARM -i "Kubernetes Image ID"
-
+photon deployment enable_cluster_type "deployment_ID" - k MESOS -i "MESOS Image ID"
+photon deployment enable_cluster_type "deployment_ID" - k SWARM -i "SWARM Image ID"
+```
 
 
 
