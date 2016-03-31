@@ -59,9 +59,7 @@ photon deployment enable_cluster_type "deployment_ID" - k SWARM -i "SWARM Image 
 
 
 # Working with Orchestration Frameworks
-Once you've the base images you can begin working directly with the cluster
-framework of your choice. Follow the links below for instructions on how to
-work with the framework.
+Once you've uploaded the base images and enabled the Cluster types for your images, you can begin working directly with the cluster framework of your choice. Follow the links below for instructions on how to work with the framework.
 
 * [Kubernetes](deploy-kubernetes)
 * [Mesos](deploy-mesos)
