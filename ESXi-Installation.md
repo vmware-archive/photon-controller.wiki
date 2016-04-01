@@ -156,11 +156,10 @@ Once the deployment has been completed, change the target to the production
 system. If you chose to deploy our internal load balancer, the production system IP is the IP of that Load Balancer.
 To find the Load Balancer IP:
 
-``
-photon deployment list
+`photon deployment list`
 
-photon deployment show "Deployment_ID"
-``
+`photon deployment show <Deployment_ID>`
+
 
 The URI changes based on whether or not you enabled Authentication in the install.
 
