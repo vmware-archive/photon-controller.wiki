@@ -23,6 +23,7 @@ Be certain to read the [installation requirements](installation-requirements)
 document before starting. Once you're sure you meet the minimum requirements,
 you can begin the installation process on [Fusion](fusion-installation),
 [Workstation](workstation-installation) or [ESXi](esxi-installation).  
+
 Also note that the Fusion and Workstation deployments are laptop demo environments
 and restrict how you can configure the installation or add hosts.  If you want to 
 see what this will look like in a true POC or production environment, use the ESXi 
