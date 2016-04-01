@@ -51,9 +51,9 @@ Photon Deployment list
 ```
 Enable each Cluster type with the specific Image ID
 ```
-photon deployment enable_cluster_type "deployment_ID" - k KUBERNETES -i "Kubernetes Image ID"
-photon deployment enable_cluster_type "deployment_ID" - k MESOS -i "MESOS Image ID"
-photon deployment enable_cluster_type "deployment_ID" - k SWARM -i "SWARM Image ID"
+photon deployment enable-cluster-type "deployment_ID" - k KUBERNETES -i "Kubernetes Image ID"
+photon deployment enable-cluster-type "deployment_ID" - k MESOS -i "MESOS Image ID"
+photon deployment enable-cluster-type "deployment_ID" - k SWARM -i "SWARM Image ID"
 ```
 
 
