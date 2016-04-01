@@ -158,6 +158,7 @@ To find the Load Balancer IP:
 
 ``
 photon deployment list
+
 photon deployment show "Deployment_ID"
 ``
 
