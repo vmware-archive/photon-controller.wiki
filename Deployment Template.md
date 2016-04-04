@@ -25,6 +25,7 @@ hosts:
     usage_tags:
       - CLOUD
 deployment:
+  resume_system: false
   image_datastores:
     - nfs
   auth_enabled: false
@@ -32,6 +33,14 @@ deployment:
   ntp_endpoint: <ntp_server_ip>
   use_image_datastore_for_vms: true
   loadbalancer_enabled: true
+```
+**Important**: If you are using the deployment config for a brand new standalone deployment (i.e. not doing an upgrade)
+set the **"resume_system"** parameter above to **"true"**.
+
+If you forgot then the same can be achieved by executing the following CLI command:
+
+```
+photon deployment resume_system {id}
 ```
 
 Below is a table that describes the various parameters that you can define in
@@ -133,4 +142,3 @@ hosts:
     usage_tags:
       - MGMT
 ```
-

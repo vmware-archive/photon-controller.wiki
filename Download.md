@@ -12,16 +12,16 @@ installer-vm.ova release (below)
 releases. We also support upgrading from beta1 and beta1-refresh
 * **Scalability** - Photon Controller has been scale tested to to thousands of
 * hosts and hundreds of thousands of objects
-* **Multi-image Datastore** - Shared datastore is no longer required for
-functionality; Photon Controller will automatically handle image replication
-amongst the nodes
+* **Multi-image Datastore** - Singled shared datastore available on all hosts
+is no longer required for functionality; Photon Controller will automatically
+handle image replication amongst the nodes
 * **Statistics** - Built-in statistics / metrics using Graphite / Grafana
 
 ## Files & Hashes
 binary              | hash
 ------------------- | ----
-[install-vm.ova](https://bintray.com/artifact/download/photon-controller/esxcloud-archives/v0.8.0/9/installer-vm.ova) | <ul><li>md5 = 806ba302ad18424366db5c66edf96d3f</li><li>sha1 = 179e37adeb2d25c44166a4ebcc498ec6151aefaf</li></ul>
-[os x cli tools](https://bintray.com/artifact/download/photon-controller/esxcloud-archives/v0.8.0/33.manual/cli/bin/darwinamd64/photon) | <ul><li>md5 = ef12eebbf6886d99b7de45d1bc4e86b7</li><li>sha1 = 0ef2ee45cff9f84801f10c937edcc495c5b25e7a</li></ul>
-[linux cli tools](https://bintray.com/artifact/download/photon-controller/esxcloud-archives/v0.8.0/33.manual/cli/bin/linuxamd64/photon) | <ul><li>md5 = c670c7da8e3482d1916805f23a46ac3f</li><li>sha1 = 6e1e2bc44bb3f4622946febdb1af9ac6f90b635d</li></ul>
-[windows cli tools](https://bintray.com/artifact/download/photon-controller/esxcloud-archives/v0.8.0/33.manual/cli/bin/windowsamd64/photon.exe) | <ul><li>md5 = 3cb6c160bd4171863a88ec075bce1727</li><li>sha1 = 88077678e87d86de82450a87f0971c8c1dc1d065</li></ul>
+[install-vm.ova](https://bintray.com/artifact/download/photon-controller/esxcloud-archives/v0.8.0/38/installer-vm.ova) | <ul><li>md5 = c8686a94fc203aab5850a9b1bb727c9f</li><li>sha1 = 99207f0fed97a0caa48bb09acbf0586f9e83685f</li></ul>
+[os x cli tools](https://bintray.com/artifact/download/photon-controller/esxcloud-archives/v0.8.0/38/cli/bin/darwinamd64/photon) | <ul><li>md5 = 1a74513e4851bbc9447088a9bd220ae3</li><li>sha1 = b42c816d49f7255abba192a2d26a3a2cc9f70bf2</li></ul>
+[linux cli tools](https://bintray.com/artifact/download/photon-controller/esxcloud-archives/v0.8.0/38/cli/bin/linuxamd64/photon) | <ul><li>md5 = 5e6c144474263e28cc8bc433b5e3d63c</li><li>sha1 = 753f4855b5daea57fad7b68c305703cb2584b541</li></ul>
+[windows cli tools](https://bintray.com/artifact/download/photon-controller/esxcloud-archives/v0.8.0/38/cli/bin/windowsamd64/photon.exe) | <ul><li>md5 = fbb808f603f8de01814808cba2e735d2</li><li>sha1 = 7f676eb4542127f312b39d1342b7cf4ced93112f</li></ul>
 
