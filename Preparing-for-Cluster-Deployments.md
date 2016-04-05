@@ -24,7 +24,7 @@ Once you've download the images you can upload them to Photon Controller, as
 described in the [Images and Flavors](images-and-flavors).
 
 The Mesos, Swarm and K8s cluster base images must be uploaded to Photon
-Controller *exactly* as listed below:
+Controller as listed below:
 
 ```
 photon image create <kubernetes_image_filename> -n photon-kubernetes-vm.vmdk -i EAGER
@@ -32,16 +32,34 @@ photon image create <mesos_image_filename> -n photon-mesos-vm.vmdk -i EAGER
 photon image create <swarm_image_filename> -n photon-swarm-vm.vmdk -i EAGER
 ```
 
-Note that these images **must** have the exact names that are listed in the
-argument provided to `-n` above. To save space you may want to only upload the
+To save space you may want to only upload the
 images for the orchestration framework you're interested in working with.
 
 As expected, this process will take a bit of time and some disk space.
 
+##Enable The Cluster Type for your Uploaded Images
+
+Get the image IDs for your uploaded Cluster Images
+
+```
+photon image list
+```
+
+Get the Deployment ID
+```
+photon deployment list
+```
+Enable each Cluster type with the specific Image ID
+```
+photon deployment enable-cluster-type "deployment_ID" -k KUBERNETES -i "Kubernetes Image ID"
+photon deployment enable-cluster-type "deployment_ID" -k MESOS -i "MESOS Image ID"
+photon deployment enable-cluster-type "deployment_ID" -k SWARM -i "SWARM Image ID"
+```
+
+
+
 # Working with Orchestration Frameworks
-Once you've the base images you can begin working directly with the cluster
-framework of your choice. Follow the links below for instructions on how to
-work with the framework.
+Once you've uploaded the base images and enabled the Cluster types for your images, you can begin working directly with the cluster framework of your choice. Follow the links below for instructions on how to work with the framework.
 
 * [Kubernetes](deploy-kubernetes)
 * [Mesos](deploy-mesos)
