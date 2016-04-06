@@ -22,6 +22,6 @@ At this point Lightwave is configured and Photon Controller should know how to a
 
 You may then authenticate against Photon Controller as follows:
 
-`photon auth login --username pc-admin@<system_ip_address>`
+`photon target login --username pc-admin@oauth_tenant`
 
 You can now use this System Administrator to create [tenants, projects and users](creating-tenants-projects-and-users).
