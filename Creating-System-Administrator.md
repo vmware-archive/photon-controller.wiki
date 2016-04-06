@@ -15,6 +15,8 @@ For each of the commands above you’ll be prompted for an admin password: use t
 
 Note that the `photonControllerAdmins` group is defined in the [deployment.yml](deployment-template).
 
+Type `exit` to get out of the container and then `exit` again to get out of the ssh session.
+
 # Authenticate with Photon Controller
 At this point Lightwave is configured and Photon Controller should know how to authenticate against Lightwave.
 
