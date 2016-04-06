@@ -9,7 +9,7 @@ Let's create our [System Administrator](authentication#system-administrator):
 
 * Create the System Admin group: `./dir-cli ssogroup create --name "photonControllerAdmins"`
 * Create user: `./dir-cli user create --account pc-admin --user-password Passw0rd! --first-name pc --last-name admin`
-* Add user to group: `./dir-cli group modify --name photonControllerAdmins --add pc-admin`
+* Add user to group: `./dir-cli group modify --name photonControllerAdmins --add pc-admin --password YourPassword`
 
 For each of the commands above you’ll be prompted for an admin password: use the one you provided in the [deployment yml](deployment-template) file (specifically `oauth_password`).
 
