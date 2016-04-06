@@ -4,13 +4,10 @@ determine where the container resides.
 
 Detailed deployment information is available through execution of the following commands:
 
-``
+`photon deployment list`
 
-photon deployment list
+`photon deployment show`
 
-photon deployment show
-
-``
 Under the Auth section, the endpoint IP address is where the Lightwave container is running.
 
 Management of the Lightwave host is described in greater detail in the
