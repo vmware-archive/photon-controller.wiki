@@ -9,7 +9,7 @@ Let's create our [System Administrator](authentication#system-administrator):
 
 * Create the System Admin group: `./dir-cli ssogroup create --name "photonControllerAdmins"`
 * Create user: `./dir-cli user create --account pc-admin --user-password Passw0rd! --first-name pc --last-name admin`
-* Add user to group: `./dir-cli group modify --name photonControllerAdmins --add pc-admin --password YourPassword`
+* Add user to group: `./dir-cli group modify --name photonControllerAdmins --add pc-admin`
 
 For each of the commands above you’ll be prompted for an admin password: use the one you provided in the [deployment yml](deployment-template) file (specifically `oauth_password`).
 
@@ -22,6 +22,6 @@ At this point Lightwave is configured and Photon Controller should know how to a
 
 You may then authenticate against Photon Controller as follows:
 
-`photon target login --username pc-admin@oauth_tenant`
+`photon target login --username pc-admin@oauth_tenant --password YourPassword`
 
 You can now use this System Administrator to create [tenants, projects and users](creating-tenants-projects-and-users).
