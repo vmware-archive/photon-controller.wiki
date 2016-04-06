@@ -84,7 +84,7 @@ rely on this tool to create both System Administrator or other non-admin users
 The `dir-cli` tool must be executed from the Lightwave container.  
 To enter the Lightwave container, ssh into the management VM
 
- `ssh esxcloud@IPFromFindOutLinkAbove`
+ `ssh esxcloud@IPFromFindOutLinkAbove`   Password is vmware
 
 Open a Bash shell into the Lightwave container
 
