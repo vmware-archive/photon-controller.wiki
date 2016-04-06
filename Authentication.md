@@ -81,6 +81,17 @@ You can use the `dir-cli` tool to administer the Lightwave directory. You'll
 rely on this tool to create both System Administrator or other non-admin users
 / groups.
 
+The `dir-cli` tool must be executed from the Lightwave container.  
+To enter the Lightwave container, ssh into the management VM
+
+ `ssh esxcloud@IPFromFindOutLinkAbove`
+
+Open a Bash shell into the Lightwave container
+
+`docker exec -it Lightwave bash`
+
+You are now in the container and can issue `dir-cli` commands.
+
 # Creating Users and Groups
 Once we successfully entered the Lightwave container (and are able to
 execute the `dir-cli` tool), we can proceed in creating users and groups.
