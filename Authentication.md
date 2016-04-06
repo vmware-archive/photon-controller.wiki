@@ -91,6 +91,8 @@ Open a Bash shell into the Lightwave container
 `docker exec -it Lightwave bash`
 
 You are now in the container and can issue `dir-cli` commands.
+Navigate to the Lightwave tools directory: `cd /opt/vmware/bin`
+
 
 # Creating Users and Groups
 Once we successfully entered the Lightwave container (and are able to
