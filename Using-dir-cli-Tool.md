@@ -9,7 +9,7 @@ tool:
 
 * SSH into your management VM running Lightwave: `ssh
 root@<mgmt_vm_with_lightwave>`
-    * the root password is `vmware`
+    * the username is esxcloud, password is `vmware`
 * Attach a shell to your container: `docker exec -ti Lightwave /bin/bash`
 * Navigate to the Lightwave tools directory: `cd /opt/vmware/bin`
 
