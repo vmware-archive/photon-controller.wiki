@@ -8,7 +8,7 @@ involve downloading a base Mesos image from our mirrors and pushing the image
 to Photon Controller. The rest is cake.
 
 ### Note on Sizing / Space
-The steps below will create 7 VMs. The master VM will have 512MB of RAM, and
+The steps below will create 7 VMs. The sizes will vary based on whether this is an ESXi or Fusion/Workstation deployment.  In the Fusion/Workstation deployments, The master VM will have 512MB of RAM, and
 workers will each have 256MB. If you're deploying this in
 [Fusion](fusion-installation) or [Workstation](workstation-installation), you
 may need to delete other clusters in order for this to function properly.
