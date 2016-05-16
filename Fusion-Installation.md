@@ -64,7 +64,7 @@ you have them ready to import into Photon Controller.
 At this point your environment has progressed to the point where you can start
 interacting directly with Photon.
 
-## Add ESXi Host to Envrionment
+## Add ESXi Host to Environment
 Although we have an ESXi host and a Photon Controller deployment, the
 Controller does not know about the ESXi host. Let's remedy this.
 
