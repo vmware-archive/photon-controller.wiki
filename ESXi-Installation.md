@@ -151,7 +151,7 @@ http://<installer_appliance_ip>`
 
 The installer will then work its magic. Voilà!
 
-# Confirm Deployment
+# Confirm Deployment and Resume System Services
 Once the deployment has been completed, change the target to the production
 system. If you chose to deploy our internal load balancer, the production system IP is the IP of that Load Balancer.
 To find the Load Balancer IP:
@@ -172,6 +172,10 @@ Carefully note the **https://** and explicitly-defined **:443** in the URI.
 Authentication Not Enabled, set target as follows:
 
 `photon target set http://<production_system_ip>:28080`.
+
+To Resume System Services (0.9 release and above):
+`photon deployment resume <Deployment_ID>`
+
 
 A simple `photon system status` can be used to ensure everything is up and
 running after the deployment:
