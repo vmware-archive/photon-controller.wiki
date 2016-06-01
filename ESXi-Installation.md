@@ -41,6 +41,11 @@ host, you're good to go.
 The CLI tools are written in Go and hosted on GitHub
 [repository](https://github.com/vmware/photon-controller/releases).
 
+There are three versions of the CLI: 
+photon.exe for Windows
+photon-darwin for Mac
+photon-linux64 for Linux 
+
 The easiest way to get started using the CLI tools is to download the pre-build
 binaries. If, however, you want to manually compile the CLI, give the
 [instructions](compile-photon-controller-cli) a go.
