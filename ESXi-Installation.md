@@ -43,9 +43,9 @@ The CLI tools are written in Go and hosted on GitHub
 
 There are three versions of the CLI: 
 
-* **photon-windows.exe * for Windows
+* photon-windows.exe  for Windows
 
-* **photon-darwin64 * for Mac 
+* photon-darwin64  for Mac 
 
 * **photon-linux64 * for Linux 
 
