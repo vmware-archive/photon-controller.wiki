@@ -47,7 +47,7 @@ There are three versions of the CLI:
 
 * photon-darwin64  for Mac 
 
-* **photon-linux64 * for Linux 
+* photon-linux64 for Linux 
 
 The easiest way to get started using the CLI tools is to download the pre-build
 binaries. If, however, you want to manually compile the CLI, give the
