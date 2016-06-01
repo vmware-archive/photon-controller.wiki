@@ -42,6 +42,7 @@ The CLI tools are written in Go and hosted on GitHub
 [repository](https://github.com/vmware/photon-controller/releases).
 
 There are three versions of the CLI: 
+
 photon-windows.exe for Windows
 
 photon-darwin64 for Mac
