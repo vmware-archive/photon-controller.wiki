@@ -38,8 +38,8 @@ All methods listed above are equal in as long as you deploy the OVA to an ESXi
 host, you're good to go.
 
 ## CLI Installation
-The CLI tools are written in Go and are hosted in a separate GitHub
-[repository](https://www.github.com/vmware/photon-controller-cli).
+The CLI tools are written in Go and hosted on GitHub
+[repository](https://github.com/vmware/photon-controller/releases).
 
 The easiest way to get started using the CLI tools is to download the pre-build
 binaries. If, however, you want to manually compile the CLI, give the
