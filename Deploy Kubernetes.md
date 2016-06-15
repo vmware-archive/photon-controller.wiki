@@ -65,9 +65,9 @@ tree `platforms/windows/amd64/kubectl.exe`
 Grab the files below:
 
 * Apache Tomcat [Replication Controller
-yml](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-Controller-Tomcat-rc.yml)
+yml](https://s3.amazonaws.com/photon-platform/artifacts/user-workflow/photon-Controller-Tomcat-rc.yml)
 * Apache Tomcat [Service
-yml](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-Controller-Tomcat-service.yml)
+yml](https://s3.amazonaws.com/photon-platform/artifacts/user-workflow/photon-Controller-Tomcat-service.yml)
 
 Now we can create an application by deploying a replication controller and the
 corresponding service. There may be a several minute delay when the image

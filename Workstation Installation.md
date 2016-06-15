@@ -80,7 +80,7 @@ credentials you defined during the installation process of ESXi.
 ## Install CLI Tools
 The CLI tools provide a method by which you can interact with Photon Controller
 via the command line. You can grab them
-[here](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon.exe).
+[here](https://github.com/vmware/photon-controller-cli/releases/download/v0.8.0/photon-windows.exe).
 
 You may want to modify the `PATH` so that you can execute a `photon <...>` from
 any directory. This can be done in the system preferences by editing your
@@ -88,7 +88,7 @@ any directory. This can be done in the system preferences by editing your
 
 ## Deploy Photon Controller OVA
 We can finally download the Photon Controller OVA
-[here](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/PhotonControllerDevbox-11-12-15.ova).
+[here](https://s3.amazonaws.com/photon-platform/artifacts/user-workflow/PhotonControllerDevbox-11-12-15.ova).
 
 Once the file has been downloaded, you can import the bits into Workstation:
 
@@ -140,4 +140,3 @@ can spin up a cluster in short order:
 * [Kubernetes](deploy-kubernetes)
 * [Mesos](deploy-mesos)
 * [Docker Swarm](deploy-swarm)
-

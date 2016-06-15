@@ -20,8 +20,7 @@ handle image replication amongst the nodes
 ## Files & Hashes
 binary              | hash
 ------------------- | ----
-[install-vm.ova](https://bintray.com/artifact/download/photon-controller/esxcloud-archives/v0.8.0/38/installer-vm.ova) | <ul><li>md5 = c8686a94fc203aab5850a9b1bb727c9f</li><li>sha1 = 99207f0fed97a0caa48bb09acbf0586f9e83685f</li></ul>
+[install-vm.ova](https://s3.amazonaws.com/photon-platform/artifacts/installer/v0.8.0/installer-vm.ova) | <ul><li>md5 = c8686a94fc203aab5850a9b1bb727c9f</li><li>sha1 = 99207f0fed97a0caa48bb09acbf0586f9e83685f</li></ul>
 [os x cli tools](https://github.com/vmware/photon-controller-cli/releases/download/v0.8.0/photon-darwinamd64) | <ul><li>md5 = ab557b59bb05552144708bc0c570c03e</li><li>sha1 = f56219e7f20f30cb3160ba98787d8531846f9ccf</li></ul>
 [linux cli tools](https://github.com/vmware/photon-controller-cli/releases/download/v0.8.0/photon-linuxamd64) | <ul><li>md5 = 872fc50d6620fdd692d6349699bd402d</li><li>sha1 = 7dd98377238dc5887690c3757ebda29c36e01a89</li></ul>
 [windows cli tools](https://github.com/vmware/photon-controller-cli/releases/download/v0.8.0/photon-windows.exe) | <ul><li>md5 = c7eb6bf7194ce77e3ba5f13f73a47559</li><li>sha1 = a17452e40bb673eab161d06e4ffe60fe0068eb52</li></ul>
-

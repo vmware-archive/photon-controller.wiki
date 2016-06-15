@@ -5,7 +5,7 @@ installation process listed below.
 # Scripted Install
 
 We'll start by downloading the installation script, found
-[here](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/PhotonControllerInstallMac.sh).
+[here](https://s3.amazonaws.com/photon-platform/artifacts/user-workflow/PhotonControllerInstallMac.sh).
 
 Make the script executable and then run it: `chmod +x
 PhotonControllerInstallMac.sh; sudo ./PhotonControllerInstallMac.sh`
@@ -96,4 +96,3 @@ can spin up a cluster in short order:
 * [Kubernetes](deploy-kubernetes)
 * [Mesos](deploy-mesos)
 * [Docker Swarm](deploy-swarm)
-

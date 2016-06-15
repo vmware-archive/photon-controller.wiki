@@ -15,9 +15,9 @@ download the images.
 ## Downloading Base Images
 Base images are available here:
 
-* [Kubernetes](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-kubernetes-vm-disk1.vmdk)
-* [Mesos](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-mesos-vm-disk1.vmdk)
-* [Swarm](https://bintray.com/artifact/download/photon-controller/public/UserWorkflow/photon-swarm-vm-disk1.vmdk)
+* [Kubernetes](https://s3.amazonaws.com/photon-platform/artifacts/cluster/photon-kubernetes-vm-disk1.vmdk)
+* [Mesos](https://s3.amazonaws.com/photon-platform/artifacts/cluster/photon-mesos-vm-disk1.vmdk)
+* [Swarm](https://s3.amazonaws.com/photon-platform/artifacts/cluster/photon-swarm-vm-disk1.vmdk)
 
 ## Uploading Images to Photon Controller
 Once you've download the images you can upload them to Photon Controller, as
@@ -64,4 +64,3 @@ Once you've uploaded the base images and enabled the Cluster types for your imag
 * [Kubernetes](deploy-kubernetes)
 * [Mesos](deploy-mesos)
 * [Docker Swarm](deploy-swarm)
-
