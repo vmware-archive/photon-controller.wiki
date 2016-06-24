@@ -18,13 +18,12 @@ Still want to compile? Keep reading.
 # Compiling CLI from source
 It's best to follow the instructions on the
 [photon-controller-cli](https://www.github.com/vmware/photon-controller-cli)
-repo. In fact, any directions on this page strictly take precendence over the
+repo. In fact, any directions on this page strictly take precedence over the
 instructions here. But here's a quick rundown of how to build the CLI tools:
 
 * Ensure you have Go [installed](https://golang.org/doc/install)
 * Download and build the Photon CLI:
-`go get github.com/vmware/photon-controller-cli/photon/cli`
-* (optional) Rename the binary: `mv $GOPATH/bin/cli $GOPATH/bin/photon`
+`go get github.com/vmware/photon-controller-cli/photon`
 
 If you need to build the CLI against a specific commit you'll have to follow
 the instructions on the photon-controller-cli
@@ -45,37 +44,38 @@ You should then see the `photon help` output:
 
 ```
 NAME:
-   photon - Command line interface for Photon Controller
+    - Command line interface for Photon Controller
 
 USAGE:
    photon [global options] command [command options] [arguments...]
 
 VERSION:
-   Git commit hash: 7ddc90d <- this will change
+   Git commit hash:
 
 COMMANDS:
-   auth                 options for auth
-   system               options for system operations
-   target               options for target
-   tenant               options for tenant
-   host                 options for host
-   deployment           options for deployment
-   resource-ticket      options for resource-ticket
-   image                options for image
-   task                 options for task
-   flavor               options for flavor
-   project              options for project
-   disk                 options for disk
-   vm                   options for vm
-   network              options for network
-   cluster              Options for clusters
-   availability-zone    options for availability-zone
-   help, h              Shows a list of commands or help for one command
+   auth			options for auth
+   system		options for system operations
+   target		options for target
+   tenant		options for tenant
+   host			options for host
+   deployment		options for deployment
+   resource-ticket	options for resource-ticket
+   image		options for image
+   task			options for task
+   flavor		options for flavor
+   project		options for project
+   disk			options for disk
+   vm			options for vm
+   network		options for network
+   cluster		Options for clusters
+   availability-zone	options for availability-zone
+   help, h		Shows a list of commands or help for one command
 
 GLOBAL OPTIONS:
-   --non-interactive, -n        trigger for non-interactive mode (scripting)
-   --help, -h                   show help
-   --version, -v                print the version
+   --non-interactive, -n	trigger for non-interactive mode (scripting)
+   --log-file, -l 		writes logging information into a logfile at the specified path
+   --help, -h			show help
+   --version, -v		print the version
 ```
 
 # Hitting a problem?
