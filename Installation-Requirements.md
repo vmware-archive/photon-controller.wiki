@@ -49,7 +49,7 @@ The following is a list of requirements for installation of Photon Controller
 in an ESXi environment:
 
 ### Requirements
-* ESXi v5.5u2 (or greater), including v6.0
+* ESXi v6.0
 * 1+ ESXi host
     * 4 CPU Cores
     * 8GB of RAM
