@@ -49,8 +49,10 @@ Now we want to deploy a basic web server application onto the K8s cluster we
 created.
 
 ## *nix / Mac Users
-* Download the `kubectl` utility for *nix / Mac from Google
+* Download the `kubectl` utility for Mac from Google
 [here](https://storage.googleapis.com/kubernetes-release/release/v1.0.1/bin/darwin/amd64/kubectl)
+* Download the `kubectl` utility for Linux from Google
+[here](https://storage.googleapis.com/kubernetes-release/release/v1.0.1/bin/linux/amd64/kubectl)
 * Ensure the utilitiy is executable: `chmod u+x kubectl`
 * Put `kubectl` in your path (optional for Mac users):
 `mv kubectl /usr/local/bin`
