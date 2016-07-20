@@ -1,6 +1,3 @@
-As of the v0.8 release, Photon Controller provides a more robust
-authentication and authorization framework than previously available.
-
 # Authorization Model
 The authorization model provides separation between system administrators,
 tenant administrators and project users.
@@ -25,36 +22,46 @@ API Call              | Description
 
 ### Sysadmin R/W; Others R/O - API Calls
 Only a system administrator can write to these API endpoints; all other users
-may read them.
+may only read them. By "write", we mean create, modify, and delete ("manage"
+in the table below.)
 
-API Call              | Description
---------------------- | ---------------------
-**/flavors**          | List flavors
-**/networks**         | List networks
-**/tenants**          | List tenants
-**/resource-tickets** | List resource tickets
+API Call              | Sysadmin Actions      | Actions for others
+--------------------- | ------------------------------------------
+**/flavors**          | Manage flavors        | List/show flavors
+**/images**           | Manage images         | List/show images
+**/networks**         | Manage networks       | List/show networks
+**/tenants**          | Manage tenants        | List/show tenants
+**/resource-tickets** | Manage tickets        | List/show tickets
 
 ## Tenant Administrator
 Tenant Administrators are assigned on a per-tenant basis and have capabilities
 of:
 
 * Creating and deleting projects under the tenant they are assigned
-* Create and delete resource tickets
+* Managing the security groups associated with tenant
 * Fully manipulating any object(s) scoped under the tenant and project
-Administrator Only* list
 
 ### Tenant Administrator - API Calls
-Only a tenant administrator can write to these API endpoints.
+A tenant administrator can manage the the projects within the tenant.
 
-API Call              | Description
---------------------- | ---------------------
-**/tenants**          | <ul><li>Get, delete, list or create tenants</li><li>Get tenant tasks</li><li>Find or create resource tickets</li><li>Change security gropus of tenant</li></ul>
+API Call                                   | Description
+------------------------------------------ | ---------------------
+**/tenants/MY-TENANT/set_security_groups** | Manage security groups for MY-TENANT
+**/tenants/MY-TENANT/projects**            | Manage projects for MY-TENANT
 
 ## Project Users
 Project users can view and modify project resources, including VMs and disks.
 After a Photon Controller tenant administrator or system administrator binds
 a security group to a project, all members of that group are granted project
 user rights.
+
+### Project Users - API Calls
+API Call                                     | Description
+---------------------------------------------| ---------------------
+**/projects/MY-PROJECT/clusters**            | Manage container clusters for MY-TENANT
+**/projects/MY-PROJECT/disks**               | Manage disks for MY-TENANT
+**/projects/MY-PROJECT/vms**                 | Manage VMs for MY-TENANT
+**/projects/MY-PROJECT/set_security_groups** | Manage security groups for MY-TENANT
 
 # Tenants, Resources and Resource Tickets
 Understanding tenants and resources is important. See the [Understanding
@@ -102,4 +109,3 @@ execute the `dir-cli` tool), we can proceed in creating users and groups.
 Administrator](creating-system-administrator)
 * Once we've created the System Administrator group we can create
 [tenant and project groups](creating-multitenant-objects)
-
