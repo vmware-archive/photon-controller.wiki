@@ -21,17 +21,11 @@ Workstation, or even in your data center on existing ESXi hosts.
 
 Be certain to read the [installation requirements](installation-requirements)
 document before starting. Once you're sure you meet the minimum requirements,
-you can begin the installation process on [Fusion](fusion-installation),
-[Workstation](workstation-installation) or [ESXi](esxi-installation).  
-
-Also note that the Fusion and Workstation deployments are laptop demo environments
-and restrict how you can configure the installation or add hosts.  If you want to 
-see what this will look like in a true POC or production environment, use the ESXi 
-deployment.
+you can begin the installation process on [ESXi](esxi-installation).  
 
 # Is it production ready?
 Not quite yet. As with most other open source projects, our current release
-(v0.8) indicates our confidence in how "production ready" the code is. When
+(v0.9.1) indicates our confidence in how "production ready" the code is. When
 v1.0 lands, we'll be completely confident in your ability to run Photon
 Controller in a production-grade environment.
 
