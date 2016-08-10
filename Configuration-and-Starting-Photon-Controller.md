@@ -8,6 +8,6 @@ or on systems without systemd, you can run following command to start the Photon
 
 `run.sh`
 
-You can make the service auto start at boot by enabling the its service file.
+You can make the service auto start at boot by enabling its service file.
 
 `systemctl enable photon-controller`
