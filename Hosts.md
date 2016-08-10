@@ -46,10 +46,10 @@ state, and you can enter maintenance mode for a host if it's in the
 suspended state and there are no VMs on the host. 
 
 ## Host States
-1. ```CREATING```
-2. ```NOT_PROVISIONED```
-3. ```READY```
-4. ```MAINTENANCE```
-5. ```SUSPENDED```
-6. ```ERROR```
-7. ```DELETED```
+1. ```CREATING``` Host is being created
+2. ```NOT_PROVISIONED``` Host added, but no agent installed yet
+3. ```READY``` Host is ready
+4. ```MAINTENANCE``` Host is in maintenance. No VM is running on the host.
+5. ```SUSPENDED``` Host suspended. Existing VMs are still running but won't allow to add new VMs.
+6. ```ERROR``` Host Error states. Such as provisioning failed, etc.
+7. ```DELETED``` Infrastructure use only
