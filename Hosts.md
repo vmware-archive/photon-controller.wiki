@@ -44,3 +44,12 @@ Examples are shown with the photon command-line interface.
 Please note that you can only suspend a host if it's in the READY
 state, and you can enter maintenance mode for a host if it's in the
 suspended state and there are no VMs on the host. 
+
+## Host States
+1. ```CREATING```
+2. ```NOT_PROVISIONED```
+3. ```READY```
+4. ```MAINTENANCE```
+5. ```SUSPENDED```
+6. ```ERROR```
+7. ```DELETED```
