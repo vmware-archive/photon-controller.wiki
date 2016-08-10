@@ -18,7 +18,7 @@ And now you can install Photon Controller core services using following command.
 
 `tdnf install photon-controller`
 
-## Trying cutting edge development bits
+## Trying bleeding edge development bits
 
 If you want to try out latest code from develop branch then you need to replace baseurl in above repo file with either one of the following.
 
