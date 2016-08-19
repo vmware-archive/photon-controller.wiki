@@ -33,6 +33,5 @@ respective IDs) on the system.
 You can delete an image with `photon image delete <image_id>`.
 
 # Flavors
-More information on flavors can be found in the [Images and
-Flavors](images-and-flavors) page.
+More information on flavors can be found in the [Flavors](flavors) page.
 
