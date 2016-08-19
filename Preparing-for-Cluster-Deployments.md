@@ -21,7 +21,7 @@ Base images are available here:
 
 ## Uploading Images to Photon Controller
 Once you've download the images you can upload them to Photon Controller, as
-described in the [Images and Flavors](images-and-flavors).
+described in the [Images](Images).
 
 The Mesos, Swarm and K8s cluster base images must be uploaded to Photon
 Controller as listed below:
