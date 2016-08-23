@@ -15,6 +15,9 @@ container-based applications.
 # Where do I download Photon Controller?
 Take a look at the [download](https://github.com/vmware/photon-controller/releases) page.
 
+# How do I Download and Install the Free ESXi Hypervisor?
+Take a look at the [download](http://www.vmware.com/products/vsphere-hypervisor.html) page.
+
 # How do I install Photon Controller?
 Photon Controller can be installed on your laptop on VMware Fusion /
 Workstation, or even in your data center on existing ESXi hosts.
