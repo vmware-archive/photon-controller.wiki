@@ -1,7 +1,7 @@
 ![Photon](http://storage.googleapis.com/project-photon/vmw-logo-photon.svg
 "VMware Photon")
 # Photon Platform
-Photon Platform has been architected as a highly scalable multi-tenant control plane designed for cloud native applications. The platform includes the Photon Controller and ESXi.  It provides an IaaS-style API to create, manage and destroy Virtual Machines and related resources. The design favors scale, high
+Photon Platform has been architected as a highly scalable multi-tenant control plane designed for cloud native applications. The platform includes the Photon Controller and ESXi.  It provides an IaaS-style API to create, manage and destroy virtual machines and related resources. The design favors scale, high
 churn and self-healing of the infrastructure over a rich feature set for compatibility with existing systems.
 
 Photon Controller is built
