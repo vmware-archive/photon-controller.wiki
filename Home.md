@@ -10,10 +10,10 @@ is purposefully architected and designed for modern workloads, including
 container-based applications.
 
 # Download Photon Controller?
-[download](https://github.com/vmware/photon-controller/releases) page.
+[Download](https://github.com/vmware/photon-controller/releases) page.
 
 # Download and install the free ESXi hypervisor?
-[download](http://www.vmware.com/products/vsphere-hypervisor.html) page.
+[Download](http://www.vmware.com/products/vsphere-hypervisor.html) page.
 
 # Install Photon Controller?
 
