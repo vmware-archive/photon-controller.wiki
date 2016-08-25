@@ -14,11 +14,9 @@ If you do not already have access to licensed ESXi hosts, you can download and i
 
 Photon Controller is available at [Download](https://github.com/vmware/photon-controller/releases) .  Select the Installer.ova and the CLI for your particular client machine (Mac, Windows or Linux)
 
-# Install Photon Controller
-
 Be certain to read the [installation requirements](installation-requirements)
 document before starting. Once you're sure you meet the minimum requirements,
-you can begin the installation process on [ESXi](esxi-installation).  
+you can begin the [Installation](esxi-installation) process on your ESXi hosts.  
 
 # Is it production ready?
 Yes.  Photon Platform has been released as a bundle with Pivotal Cloud Foundry to provide an integrated Platform as a Service solution for Cloud Native applications.  Photon Platform as a standalone solution will be available in Q4 2016.
