@@ -31,5 +31,4 @@ While you can install Photon Controller on one node (see
   * 64GB RAM
 
 ## I want to install on ESXi; what's next?
-You're going to love it. Head over to the [ESXi
-installation](esxi-installation) page to peruse the details.
+ Head over to the [ESXi installation](esxi-installation) page to peruse the details.
