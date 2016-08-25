@@ -22,7 +22,7 @@ document before starting. Once you're sure you meet the minimum requirements,
 you can begin the installation process on [ESXi](esxi-installation).  
 
 # Is it production ready?
-Yes.  Photon Platform has been released as a bundle with Pivot Cloud Foundry to provide an integrated Platform as a Service solution for Cloud Native applications.  Photon Platform as a standalone solution will be available in Q4 2016.
+Yes.  Photon Platform has been released as a bundle with Pivotal Cloud Foundry to provide an integrated Platform as a Service solution for Cloud Native applications.  Photon Platform as a standalone solution will be available in Q4 2016.
 
 # How do I give feedback?
 We love feedback!
