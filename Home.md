@@ -1,36 +1,28 @@
 ![Photon](http://storage.googleapis.com/project-photon/vmw-logo-photon.svg
 "VMware Photon")
-# Photon Controller
-Photon Platform is a Cloud Management Platform (CMP) built for large scale
-multi tenant deployments. It provides an IaaS-style API to create, manage and
-destroy Virtual Machines and related resources. The design favors scale, high
-churn and self-healing of the infrastructure over a rich feature set or
-compatibility with existing systems.
+# Photon Platform
+Photon Platform has been architected as a highly scalable multi-tenant control plane designed cloud native applications. The platform includes the Photon Controller and ESXi.  It provides an IaaS-style API to create, manage and destroy Virtual Machines and related resources. The design favors scale, high
+churn and self-healing of the infrastructure over a rich feature set for compatibility with existing systems.
 
-Photon Controller, colloquially referred to at **Photon Platform**, is built
+Photon Controller is built
 for *cloud-native* applications. While capable of running other workloads, it
 is purposefully architected and designed for modern workloads, including
 container-based applications.
 
-# Where do I download Photon Controller?
-Take a look at the [download](https://github.com/vmware/photon-controller/releases) page.
+# Download Photon Controller?
+[download](https://github.com/vmware/photon-controller/releases) page.
 
-# How do I Download and Install the Free ESXi Hypervisor?
-Take a look at the [download](http://www.vmware.com/products/vsphere-hypervisor.html) page.
+# Download and Install the Free ESXi Hypervisor?
+[download](http://www.vmware.com/products/vsphere-hypervisor.html) page.
 
-# How do I install Photon Controller?
-Photon Controller can be installed on your laptop on VMware Fusion /
-Workstation, or even in your data center on existing ESXi hosts.
+# Install Photon Controller?
 
 Be certain to read the [installation requirements](installation-requirements)
 document before starting. Once you're sure you meet the minimum requirements,
 you can begin the installation process on [ESXi](esxi-installation).  
 
 # Is it production ready?
-Not quite yet. As with most other open source projects, our current release
-(v0.9.1) indicates our confidence in how "production ready" the code is. When
-v1.0 lands, we'll be completely confident in your ability to run Photon
-Controller in a production-grade environment.
+Yes.  Photon Platform has been released as a bundle with Pivot Cloud Foundry to provide an integrated Platform as a Service solution for Cloud Native applications.  Photon Platform as a standalone solution will be available in Q4 2016.
 
 # How do I give feedback?
 We love feedback!
@@ -42,13 +34,3 @@ We love feedback!
 group](http://groups.google.com/group/photon-controller) on Google Groups
 * Ask questions using the "photon-controller" tag on [Stack
 Overflow](http://stackoverflow.com/)
-
-# Great! Where's the project headed?
-In the next few weeks we'll be adding documentation addressing the future of
-the project.
-
-# Will Photon Controller always be Open Source?
-Photon Controller, in its current form, will always remain open source. Like
-any other open source project on GitHub, feel free to fork the repo and tinker
-to your heart's content. There may be additional functionality added in the
-future, such as hooking into VMware NSX or VSAN, that may not be open source.
