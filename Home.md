@@ -13,7 +13,7 @@ container-based applications.
 [Download](https://github.com/vmware/photon-controller/releases) page.
 
 # Download and install the free ESXi hypervisor?
-If you do not already have access to licensed ESXi hosts, you can download and install the free version.” with the link in [Download](http://www.vmware.com/products/vsphere-hypervisor.html) page.
+If you do not already have access to licensed ESXi hosts, you can download and install the free version with the link in [Download](http://www.vmware.com/products/vsphere-hypervisor.html).
 
 # Install Photon Controller?
 
