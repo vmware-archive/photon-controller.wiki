@@ -12,7 +12,8 @@ Both the fully licensed vSphere version and the free ESXi hypervisor are support
 
 If you do not already have access to licensed ESXi hosts, you can download and install the free version with the link in [Download](http://www.vmware.com/products/vsphere-hypervisor.html). 
 
-Photon Controller is available at [Download](https://github.com/vmware/photon-controller/releases) .  Select the installer-vm.ova and the CLI for your particular client machine.
+Photon Controller is available at [Download](https://github.com/vmware/photon-controller/releases) .  Select the Photon Controller installer and the CLI for your specific client machine.
+* Photon Controller Installer: installer-vm.ova
 * Mac CLI: photon-darwin64 
 * Windows CLI: photon-windows.exe
 * Linux CLI: photon-linux64
