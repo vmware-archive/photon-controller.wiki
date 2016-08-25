@@ -1,21 +1,20 @@
 ![Photon](http://storage.googleapis.com/project-photon/vmw-logo-photon.svg
 "VMware Photon")
 # Photon Platform
-Photon Platform has been architected as a highly scalable multi-tenant control plane designed for cloud native applications. The platform includes the Photon Controller and ESXi.  It provides an IaaS-style API to create, manage and destroy virtual machines and related resources. The design favors scale, high
-churn and self-healing of the infrastructure over a rich feature set for compatibility with existing systems.
+Photon Platform has been architected as a highly scalable multi-tenant control plane designed for cloud native applications. The platform includes the Photon Controller and ESXi.  It provides an IaaS-style API to create, manage and destroy virtual machines and container cluster frameworks like Kubernetes. Photon Platform is also available as a bundle with Pivotal Cloud Foundry.  The design favors scale, high churn and self-healing of the infrastructure over a rich feature set for compatibility with existing systems.
 
-Photon Controller is built
-for *cloud-native* applications. While capable of running other workloads, it
-is purposefully architected and designed for modern workloads, including
-container-based applications.
+Photon Controller is built for *cloud-native* applications. While capable of running other workloads, it
+is purposefully architected and designed for modern workloads, including container-based applications.
 
-# Download Photon Controller?
+# Download and Install Photon Platform
+A complete installation of Photon Platform requires two components - Photon Controller and ESXi.
+Both the fully licensed vSphere version and the free ESXi hypervisor are supported.
+
+If you do not already have access to licensed ESXi hosts, you can download and install the free version with the link in [Download](http://www.vmware.com/products/vsphere-hypervisor.html). 
+
 Photon Controller is available at [Download](https://github.com/vmware/photon-controller/releases) .  Select the Installer.ova and the CLI for your particular client machine (Mac, Windows or Linux)
 
-# Download and install the free ESXi hypervisor?
-If you do not already have access to licensed ESXi hosts, you can download and install the free version with the link in [Download](http://www.vmware.com/products/vsphere-hypervisor.html).
-
-# Install Photon Controller?
+# Install Photon Controller
 
 Be certain to read the [installation requirements](installation-requirements)
 document before starting. Once you're sure you meet the minimum requirements,
