@@ -118,7 +118,7 @@ ALLOWED_SERVICES                      | Whitelist of the permitted services on t
 ALLOWED_DATASTORES                    | Whitelist of permitted datastores
 ALLOWED_NETWORKS                      | Whitelist of allowed networks
 MANAGEMENT\_VM\_CPU\_COUNT\_OVERWRITE | Number of CPUs for deployed management hosts
-MANAGEMENT\_VM\_MEMORY\_GB\_OVERWRITE | Management VM memory **(in MB)**; must be a power of two
+MANAGEMENT\_VM\_MEMORY\_MB\_OVERWRITE | Management VM memory **(in MB)**; must be a power of two
 MANAGEMENT\_VM\_DISK\_GB\_OVERWRITE   | Management VM disk size
 
 See below for an example of how to use these parameters. One difference to note here is that when you enable authentication, you have to specifically add the ALLOWED_SERVICES metadata value and set it to 'Lightwave' for one of the mgmt_hypervisors. This is why you can see there are two sections of hosts in the yml file below. One section with only one mgmt_hypervisor on which lightwave will run and the other section with the rest of the mgmt_hypervisors which would run the other Photon Controller services.
