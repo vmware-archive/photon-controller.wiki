@@ -1,4 +1,4 @@
-The natural progression after having creating a [System
+The natural progression after creating a [System
 Administrator](creating-system-administrator) is to create multitenant objects
 — tenants, projects and users.
 
@@ -17,16 +17,15 @@ A Lightwave administrator can create or modify groups at any point during the
 tenant or project lifecycle.
 
 # Prerequisites
-## Lightwave & Photon Administrator
+## Lightwave and Photon Administrator
 You do not need to be a Photon Controller administrator to create groups in
 Lightwave. The Lightwave administrator credentials are defined in the Photon
-Controller deployment configuration file, so it's not uncommon for disparate
-individuals to adminster both systems.
+Controller deployment configuration file, so it's not uncommon for different people to administer both systems.
 
 ## Managing Lightwave
-Similarly to the process of creating a [System
+Similar to the process of creating a [System
 Administrator](creating-system-administrator), we must
-[find](determine-lightwave-host) our Lightwave container and can access the
+[find](determine-lightwave-host) our Lightwave container and  access the
 [dir-cli tool](using-dir-cli-tool) before we can proceed.
 
 # Tenant Admins
@@ -34,7 +33,7 @@ As described in the [tenant admin](authentication#tenant-administrator) page,
 the *tenant admin* is assigned per-tenant and is capable of creating and
 deleting projects.
 
-## Create Tenant Admin & User
+## Create Tenant Admin and User
 * Create a tenant admin group: `./dir-cli ssogroup create --name tenant-admins`
 * Create a [tenant admin user](#tenant-admin): `./dir-cli user create
 --account demo-tenant-admin --user-password Passw0rd! --first-name demo
@@ -46,7 +45,7 @@ The **demo-tenant-admin** user (and any subsequent user we add to the
 *tenant-admins* group can now create projects.
 
 # Project Users and Groups
-## Creating Users & Groups
+## Creating Users and Groups
 * Create a group: `./dir-cli ssogroup create --name dev-project-users`
 * Create [project user](authentication#project-users): `./dir-cli user
 create --account dev-project-user1 --user-password Passw0rd!
@@ -59,18 +58,17 @@ By default when creating the project it will inherit the security groups from
 the tenant the project is under, including the groups the tenant inherited.
 
 To enabled the **dev-project-users** group on an existing project called
-*dev-project*, use the command:
+*dev-project*, use the following command:
 
 `photon project set_security_groups dev-project -t demo -g
-photon\\dev-project-users`.
+photon\\dev-project-users`
 
 Note that group names are specified as `%domain%\\%group_name%`.
 
 Users in these groups can now fully manipulate all objects scoped under the
 project (VMs, disks, clusters, etc.) as well as images (create, delete, list,
 show). These users can also perform **GET** (read-only) operations against all
-non-admin-only APIs (see table in the [system
-administrator](#system-administrator) section.
+non-admin-only APIs.
 
 # Note on set\_security\_groups
 The parameters passed into `photon tenant set_security_groups` are strictly
