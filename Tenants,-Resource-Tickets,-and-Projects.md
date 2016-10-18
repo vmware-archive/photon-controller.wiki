@@ -1,8 +1,6 @@
 The basic elements of Photon Controller's multi-tenancy model are tenants,
 resource tickets, and projects. We'll discuss how they fit together here.
 
-**Note this page is a stub tracking work in progress**
-
 # Tenants
 The top-level tenancy element in Photon Controller is called a tenant. A tenant
 has resource tickets and projects. 
