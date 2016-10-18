@@ -1,5 +1,5 @@
 The easiest way to get started with the Photon Controller CLI client is to
-simply [download the pre-compiled](https://github.com/vmware/photon-controller/releases) version.
+[download the pre-compiled](https://github.com/vmware/photon-controller/releases) version.
 
 # Should I compile?
 There are a limited number of reasons you'd want to go about compiling
