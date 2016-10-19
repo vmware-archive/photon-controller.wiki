@@ -1,9 +1,8 @@
 # Installation Requirements
 If you've ever gone through the process of installing other distributed
-IaaS-like systems, installing Photon Controller should be a pleasurable
-experience. Our aim is to make the process as simple as possible.
+IaaS-like systems, installing Photon Controller should be similar.
 
-## ESXi Installation
+## Installation on ESXi
 The following is a list of requirements for installation of Photon Controller
 in an ESXi environment:
 
