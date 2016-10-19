@@ -1,34 +1,28 @@
 Please ensure you meet the requirements listed in the [installation
 requirements](installation-requirements) document before proceeding with the
-installation process listed below.
+installation.
 
 # Overview
-Photon Controller was built as a distributed control plane for management of
-ESXi hosts, thus it stands to reason that this installation method is the most
-production-ready and robust.
+Photon Controller was built as a distributed control plane for the management of
+ESXi hosts. There are two ways to install Photon Controller on ESXi: 
 
-Significant work has been done in the area of mangeability, including the
-ability to install via the CLI (which makes API calls on your behalf to kick
-off the installation), or via the installation UI. The choice is purely
-a decision of preference as both methods result in the same outcome.
+* The Photon Controller command-line interface (CLI), which you install on a workstation to connect to the installer virtual appliance and run commands that set up Photon Controller on ESXi. You also use the CLI to work with Photon Controller after the installation is complete.
+* A  graphical user interface that appears as pages in a web browser connected to the deployer VM. 
 
 # Preparing for Install
-We need to do two things to prepare for the installation of Photon Controller:
+You need to do two things to prepare for the installation of Photon Controller:
 
-* **Deploy Install Appliance / OVA** - The install virtual appliance
+* **Deploy the OVA Installation Appliance.** The install virtual appliance
 bootstraps the Photon Controller cluster and installs a full-fledged control
-plane on your management nodes
-* **Install Photon CLI Tools** - Even if you use the installation UI to deploy
-the platform, you'll definitely need the CLI tools to interact with the
-platform
+plane on your management nodes.
+* **Install Photon CLI Tools.** Even if you use the installation UI to deploy
+the platform, you'll need the CLI tools to interact with the
+platform later.
 
 ## Deploy Installation Appliance
 The installation appliance will bootstrap a full-blown Photon Controller
-cluster. Fortunately deploying an OVA is simple. There are multiple options
-here:
+cluster. There are two ways to deploy the OVA: 
 
-* **C# client** - You can then log into the host and deploy the OVA (note: the
-C# client is deprecated)
 * **ESXi Embedded Host Client** - The web interface has a mechanism by which
 you can deploy the virtual appliance
 * **ovftool** - You can deploy the virtual appliance using ovftool, freely
@@ -38,7 +32,7 @@ All methods listed above are equal in as long as you deploy the OVA to an ESXi
 host, you're good to go.
 
 ## CLI Installation
-The CLI tools are written in Go and hosted on GitHub
+The CLI tools are written in Go and hosted on the GitHub
 [repository](https://github.com/vmware/photon-controller/releases).
 
 There are three versions of the CLI: 
@@ -49,19 +43,15 @@ There are three versions of the CLI:
 
 * photon-linux64 for Linux 
 
-The easiest way to get started using the CLI tools is to download the pre-build
-binaries. If, however, you want to manually compile the CLI, give the
-[instructions](compile-photon-controller-cli) a go.
 
 # A networking refresher
 Take heed of the networking requirements listed
-[here](installation-requirements). It bears worth repeating, though, as this
+[here](installation-requirements). It's worth repeating, though, as this
 will likely stave off issues you may encouter otherwise.
 
 * **You must have a management network.** This network is where the control
 plane — your Photon Controller VMs — will live.
-    * You must not have DHCP enabled on the management network. [Here's
-why](faq#why-cant-i-use-dhcp-on-my-management-network).
+* You must not have DHCP enabled on the management network. 
 * **You must have tenant networks.** Your VMs, containers, etc. will live on
 this network.
 * **Your installation appliance can live on any network**, but it must have
@@ -71,18 +61,17 @@ access to both the management hypervisors and CLOUD ESXi hosts.
 Installation via the web interface is quick and easy.
 
 Because the appliance has VMware Tools installed, you can glean the IP address
-of the installer via the C# or ESXi Embedded Host Client. Armed with this
+of the installer via the ESXi Embedded Host Client. Armed with this
 information, browse to `http://<installer_ip>`.
 
-Once you begin the installation wizard you'll appreciate the simplicity of the
-process, summarized below:
+Once you begin the installation wizard, the process goes like this:
 
 * Accept the EULA to proceed
 * Configure your **management** hosts
 * Configure your **cloud** hosts
 * Wrap up by tweaking the **global** settings
 
-More details about the various steps below.
+There are details about the various steps below.
 
 ## Management Configuration
 The management configuration tab allows you to configure a variety of different
@@ -125,16 +114,15 @@ You can now deploy the platform by clicking the *deploy* button.
 Deployment via the CLI is a relatively straight-forward process, summaried
 below:
 
-* Install CLI tools (see
-[above](esxi-installation#preparing-for-install_cli-installation))
+* Install the CLI tool
 * Create a [YAML](https://en.wikipedia.org/wiki/YAML) (.yml) configuration file
-(either manually or using the UI and then exporting)
-* Use the `photon` CLI tool to deploy the system
+(either manually or using the UI and then exporting it)
+* Use the CLI tool to deploy the system
 
 ## YAML Configuration File
 The YAML file we feed into the installer includes information about the
-management hosts, cloud hosts, credentails, network configuration(s),
-datastores we wish to use, etc.
+management hosts, cloud hosts, credentails, network configuration,
+datastores, etc.
 
 ### Manually create config
 A template configuration file can be found [here](deployment-template). Tweak
@@ -157,7 +145,6 @@ of the system.
 http://<installer_appliance_ip>`
 * Execute system deploy: `photon system deploy config.yml`
 
-The installer will then work its magic. Voilà!
 
 # Confirm Deployment and Resume System Services
 Once the deployment has been completed, change the target to the production
@@ -203,7 +190,7 @@ CLOUD_STORE  READY
 Alternatively you can manually check the control plane containers are running
 via a `docker ps` on each management VM.
 
-## Swagger Interface
+## Web Browser Interface
 Once the system is fully operational, you can browse to `http://<mgmt_ip>/api`
 to see all of the API endpoints.
 
