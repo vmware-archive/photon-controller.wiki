@@ -22,8 +22,7 @@ network.* You can find more information on why
 * NTP synchronizations on all ESXi hosts
 
 ### Recommended
-While you can install Photon Controller on one node (see
-[requirements](#requirements-1) above), the following is recommended:
+While you can install Photon Controller on one node, the following is recommended:
 
 * Eight or more hosts, each with:
   * 8 CPU cores
