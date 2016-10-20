@@ -4,7 +4,7 @@ important when deploying Photon Controller.
 # Basic Concepts
 ## What is a tenant?
 Photon Controller is a multi-user system that abstracts physical resources and
-allocates them across on behalf of users of the platform.
+allocates them across the platform on behalf of users.
 
 The tenant is allocated a pool of resources that can be consumed by users of
 this tenant. This pool is created through [resource
