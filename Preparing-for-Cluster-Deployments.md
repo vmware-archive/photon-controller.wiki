@@ -7,8 +7,8 @@ Perhaps you're wondering why we need these images. If so, take a look at our
 
 # Cluster Images
 ## A Note on Fusion Deployments
-These images are autoamtically downloaded for you if you're performing a
-[Fusion](fusion-installation) installation via the installation script. If
+These images are automatically downloaded for you if you're performing a
+Fusion installation via the installation script. If
 you're working with Photon Controller in Workstation or on ESXi you'll manually
 download the images.
 
