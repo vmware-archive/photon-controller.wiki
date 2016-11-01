@@ -1,4 +1,4 @@
-In a production cloud environment, a set of base images that are generally
+In a production cloud environment, a set of base images are generally
 made available to users. These base images are then used to create VMs by the
 end-user of the platform.
 
