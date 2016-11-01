@@ -1,1 +1,0 @@
-New instructions coming up soon. Keep checking back... :)
