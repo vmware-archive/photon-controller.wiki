@@ -1,4 +1,4 @@
-Photon Controller core services can be installed using RPMs on PhotonOS. To pull latest RPMs and install using TDNF command line tool on PhotonOS, you need to create a file `/etc/yum.repos.d/photon-controller.repo` and add following content into it.
+Photon Controller core services can be installed using RPMs on Photon OS. To pull latest RPMs and install using TDNF command line tool on Photon OS, you need to create a file `/etc/yum.repos.d/photon-controller.repo` and add following content into it.
 
 ```
 [photon-controller]
