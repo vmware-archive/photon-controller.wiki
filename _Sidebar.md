@@ -14,7 +14,7 @@
     -   [Uploading Images](/vmware/photon-controller/wiki/Interacting-with-Photon-Controller)
     -   [Creating a Kubernetes Cluster](/vmware/photon-controller/wiki/Deploy-Kubernetes)
     -   [Creating a Mesos Cluster](/vmware/photon-controller/wiki/Deploy-Mesos)
-    -   [Creating a Docker Swarm Cluster](/vmware/photon-controller/wiki/Deploy-Swarm))
+    -   [Creating a Docker Swarm Cluster](/vmware/photon-controller/wiki/Deploy-Swarm)
     -   [Commands for Managing Clusters](/vmware/photon-controller/wiki/Interacting-with-Clusters)
 -   Administration and Operations
     -   [Understanding Authentication](/vmware/photon-controller/wiki/Authentication)
