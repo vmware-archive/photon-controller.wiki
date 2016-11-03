@@ -48,16 +48,16 @@ the *metadata* leaf:
 
 Metadata                        | Description
 ------------------------------- | -----------
-MANAGEMENT_DATASTORE            | Datastore where your management VMs should live
-MANAGEMENT_PORTGROUP            | Portgroup your management VMs should utilize
-MANAGEMENT\_NETWORK\_NETMASK    | Netmask on your management VMs
-MANAGEMENT\_NETWORK\_DNS_SERVER | DNS server configured on your management VMs
-MANAGEMENT\_NETWORK\_GATEWAY    | Network gateway for management VMs
-MANAGEMENT\_VM\_IPS             | IP addresses for management VMs
+MANAGEMENT_DATASTORE            | Datastore where your management VMs will be stored
+MANAGEMENT_PORTGROUP            | Port group your management VMs should utilize
+MANAGEMENT\_NETWORK\_NETMASK    | Netmask on your ESXi network
+MANAGEMENT\_NETWORK\_DNS_SERVER | DNS server configured on your ESXi network
+MANAGEMENT\_NETWORK\_GATEWAY    | Network gateway for your ESXi network
+MANAGEMENT\_VM\_IPS             | IP addresses for the management VMs
 
 # Hosts on Disparate Networks
-If your management hosts are located on different networks, you must create
-multiple hosts entry in your deployment yml file. An example is provided
+If your management VMs are located on different networks, you must create
+multiple host entries in your deployment yml file. An example is provided
 below.
 
 ```
