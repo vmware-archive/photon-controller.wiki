@@ -1,5 +1,5 @@
-This page includes several YAML templates which can be tweaked to deploy
-Photon Controller in your environment.
+This page includes several YAML templates that you can modify to deploy
+Photon Controller in your environment. Additional templates appear in the [Photon Controller Quick Start Guide](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf).
 
 
 # Base Template
