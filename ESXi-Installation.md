@@ -1,6 +1,8 @@
 Please ensure you meet the requirements listed in the [installation
 requirements](installation-requirements) document before proceeding with the
-installation.
+installation. 
+
+For instructions on how to install Photon Controller for demonstration or trial purposes, see the [Photon Controller Quick Start Guide](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf). The quick start guide focuses on a minimal configuration to set up Photon Controller with authentication in a controlled environment.
 
 # Overview
 Photon Controller was built as a distributed control plane for the management of
