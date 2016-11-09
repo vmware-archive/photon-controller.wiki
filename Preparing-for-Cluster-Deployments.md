@@ -1,7 +1,5 @@
 In a production cloud environment, a set of base images are 
-made available for creating virtual machines.
-
-If you're wondering why you need base images, take a look at the
+made available for creating virtual machines. If you're wondering why you need base images, take a look at the
 [FAQ](faq#why-do-i-need-base-images).
 
 # Cluster Images
@@ -31,7 +29,7 @@ images for the orchestration framework you're interested in working with.
 
 The upload takes some time, and each image consumes some disk space.
 
-##Enable The Cluster Type for Your Uploaded Images
+##Enabling The Cluster Type for Your Uploaded Images
 
 Get the image IDs for your uploaded cluster images: 
 
