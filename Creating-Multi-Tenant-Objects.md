@@ -1,5 +1,4 @@
-The natural progression after creating a [System
-Administrator](creating-system-administrator) is to create multitenant objects
+The natural progression after creating a system administrator is to create multitenant objects
 — tenants, projects and users.
 
 # Understanding Groups
@@ -23,8 +22,7 @@ Lightwave. The Lightwave administrator credentials are defined in the Photon
 Controller deployment configuration file, so it's not uncommon for different people to administer both systems.
 
 ## Managing Lightwave
-Similar to the process of creating a [System
-Administrator](creating-system-administrator), we must
+Similar to the process of creating a system administrator, we must
 [find](determine-lightwave-host) our Lightwave container and  access the
 [dir-cli tool](using-dir-cli-tool) before we can proceed.
 

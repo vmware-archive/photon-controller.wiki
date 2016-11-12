@@ -1,4 +1,4 @@
-The basic elements of Photon Controller's multi-tenancy model are tenants,
+The basic elements of Photon Controller's multitenancy model are tenants,
 resource tickets, and projects. 
 
 # Tenants
@@ -25,7 +25,7 @@ because VM flavors must specify the vm.cpu and vm.memory costs.) For example, a 
 specify the following limits: 
 
 * vm.cpu COUNT 100: The user may have up to 100 virtual CPUs
-* vm.calories COUNT 3000: The user may use up to 3000 calories. Calories are the local accounting metric. 
+* vm.calories COUNT 3000: The user may use up to 3000 calories. This example uses calories as a user-defined accounting metric. 
 
 A VM flavor may specify the following:
 
