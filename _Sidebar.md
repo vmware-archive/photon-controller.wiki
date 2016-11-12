@@ -6,8 +6,6 @@
     -   [Installing on ESXi](/vmware/photon-controller/wiki/esxi-installation)
     -   [Deployment Template](/vmware/photon-controller/wiki/Deployment-Template)
     -   [Setting Up Authentication](/vmware/photon-controller/wiki/Authentication#configuring-authentication)
-    -   [Creating a Sys Admin](/vmware/photon-controller/wiki/Creating-System-Administrator)
-    -   [Creating Users and Groups](/vmware/photon-controller/wiki/Creating-Multi-Tenant-Objects)
     -   [Installing on VMware Workstation](/vmware/photon-controller/wiki/Workstation-Installation)
 -   Deploying Clusters
     -   [Preparing to Deploy Clusters](/vmware/photon-controller/wiki/Preparing-for-Cluster-Deployments)
@@ -20,6 +18,7 @@
     -   [Understanding Authentication](/vmware/photon-controller/wiki/Authentication)
     -   [Finding the Lightwave Container](/vmware/photon-controller/wiki/Determine-Lightwave-Host)
     -   [Using the Lightwave dir-cli Tool](/vmware/photon-controller/wiki/Using-dir-cli-Tool)
+    -   [Creating an Admin Group](/vmware/photon-controller/wiki/Creating-System-Administrator)
     -   [Configuring Users and Groups](/vmware/photon-controller/wiki/Creating-Multi-Tenant-Objects)
     -   [Understanding Multitenancy](/vmware/photon-controller/wiki/Understanding-Multitenancy)
     -   [Working with Tenants, Resource Tickets, and Projects](/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects)
