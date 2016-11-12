@@ -1,6 +1,6 @@
 There are multiple steps involved in tying Photon Controller into Lightwave authentication. See [Authentication](authentication).
 
-Here's how to create a system administrator, which is the precursor to creating [tenants, projects and users](creating-tenants-projects-and-users).
+Here's how to create a system administrator, which is the precursor to creating [tenants, projects and users](Creating-Multi-Tenant-Objects).
 
 # Creating an Admin Group
 After you [locate](determine-lightwave-host) your Lightwave container VM and can access the [dir-cli tool](using-dir-cli-tool), you can create a [system administrator](authentication#system-administrator) by running the following commands:
