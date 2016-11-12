@@ -16,6 +16,7 @@
     -   [Commands for Managing Clusters](/vmware/photon-controller/wiki/Interacting-with-Clusters)
 -   Administration and Operations
     -   [Understanding Authentication](/vmware/photon-controller/wiki/Authentication)
+    -   [Authorization Model](Authorization-Model)
     -   [Finding the Lightwave Container](/vmware/photon-controller/wiki/Determine-Lightwave-Host)
     -   [Using the Lightwave dir-cli Tool](/vmware/photon-controller/wiki/Using-dir-cli-Tool)
     -   [Creating an Admin Group](/vmware/photon-controller/wiki/Creating-System-Administrator)

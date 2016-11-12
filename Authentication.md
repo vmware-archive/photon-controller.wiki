@@ -59,17 +59,14 @@ The `photonControllerAdmins` group is defined in the [deployment.yml](deployment
 
 Type `exit` to get out of the container and then `exit` again to get out of the ssh session.
 
+You can now use the system administrator account to create tenants, projects and users.
+
 # Logging on as an Authenticated User
 At this point, Lightwave is configured, and Photon Controller should know how to authenticate users and groups with Lightwave.
 
 You log in to Photon Controller as follows:
 
 `photon target login --username pc-admin@oauth_tenant --password YourPassword`
-
-You can now use the system administrator account to create [tenants, projects and users](creating-tenants-projects-and-users).
-
-
-The natural progression after creating a system administrator is to create multitenant objects--tenants, projects and users.
 
 # Understanding Groups
 Photon Controller uses Lightwave groups as generic collections of user
@@ -113,7 +110,7 @@ The **demo-tenant-admin** user (and any subsequent user we add to the
 # Project Users and Groups
 ## Creating Users and Groups
 * Create a group: `./dir-cli ssogroup create --name dev-project-users`
-* Create [project user](authentication#project-users): `./dir-cli user
+* Create project user: `./dir-cli user
 create --account dev-project-user1 --user-password Passw0rd!
 --first-name Project --last-name User1`
 * Add **dev-project-user1** to *dev-project-users* group: `./dir-cli group
