@@ -1,5 +1,3 @@
-# Connecting to the Load Balancer and Logging In
-
 You can log in to Photon Controller by connecting to the load balancer. First, find the load balancer's IP address by running the following commands with the Photon command-line utility on your workstation: 
 
 	photon deployment show
@@ -7,6 +5,9 @@ You can log in to Photon Controller by connecting to the load balancer. First, f
 If you deployed Photon Controller with authentication, you must connect to the IP address of the load balancer by appending Port `443`: 
 
 	photon target set https://<production_system_ip>:443
+
+
+## Logging In to Photon Controller
 
 And then you can log in by using an account that you created in the Lightwave directory. Lightwave authenticates the user. Here's an example with a user named pc-admin: 
 
