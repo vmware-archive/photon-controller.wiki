@@ -21,7 +21,7 @@
     -   [Using the Lightwave dir-cli Tool](/vmware/photon-controller/wiki/Using-dir-cli-Tool)
     -   [Creating an Admin Group](/vmware/photon-controller/wiki/Creating-System-Administrator)
     -   [Configuring Users and Groups](/vmware/photon-controller/wiki/Creating-Multi-Tenant-Objects)
-    -   [Connecting to the Load Balancer and Logging In](/vmware/photon-controller/wiki/Connecting-to-the-Load-Balancer.md)
+    -   [Connecting to the Load Balancer and Logging In](/vmware/photon-controller/wiki/Connecting-to-the-Load-Balancer)
     -   [Understanding Multitenancy](/vmware/photon-controller/wiki/Understanding-Multitenancy)
     -   [Tenants, Resource Tickets, and Projects](/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects)
     -   [Working with Tenants](/vmware/photon-controller/wiki/Working-with-Tenants)
