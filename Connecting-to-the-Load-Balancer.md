@@ -21,3 +21,5 @@ After you log in, check the system's status:
 
 As the status says, you're now ready to work with the system by creating tenants, resource tickets, and projects. 
 
+
+
