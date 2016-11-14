@@ -12,11 +12,48 @@ a system administrator must create one or more flavors of the right
 kind.
 
 ## Creating Images
-As described in the [preparing for cluster
+As described in [preparing for cluster
 deployments](preparing-for-cluster-deployments), here's how to create an image:
 
-`photon image create <image_filename> -n <image_name> -i <image_type>`
+	photon image create <image_filename> -n <image_name> -i <image_type>
 
 ## Verifying Upload
 You can verify the image was uploaded properly by examining the output of
-`photon image list`.
+
+	photon image list
+
+
+## Uploading an OVA File to Create an Image 
+
+One way to create a new image is by uploading an OVA file. In the following command, replace replicationType with `ON_DEMAND` or `EAGER`. 
+
+	photon image upload path-to-OVA -n name -i replicationType 
+
+Here's an example: 
+
+	photon image upload /tmp/ubuntu14-04.ova -n ubuntu1404 -i ON_DEMAND 
+
+When Photon Controller uploads an image, it returns an ID for it. You can append it to the `photon image show` command to display information about the image; example: 
+
+	photon image show 96cd7af4-f1d0-45ea-8ed1-e18bef6c05ca
+
+## Creating an Image from a VM
+
+Here's an example of how you can create an image from a powered-off VM. First, stop the VM from which you want to create an image: 
+
+	photon vm stop 96cd7af4-f1d0-45ea-8ed1-e18bef6c05ca
+	photon vm create_image bac117cb-fc32-46e0-abcd-999199c6b6d5 -n image-1 -r ON_DEMAND
+
+## Deleting an Image
+
+You can delete an image if you belong to a security group that gives you permission to do so.
+
+Here's the command:  
+
+	photon image delete ID
+
+Example: 
+
+	photon image delete 96cd7af4-f1d0-45ea-8ed1-e18bef6c05ca
+
+

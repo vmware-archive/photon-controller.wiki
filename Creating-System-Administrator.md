@@ -1,4 +1,4 @@
-There are multiple steps involved in tying Photon Controller into Lightwave authentication. See [Authentication](authentication).
+There are multiple steps involved in tying Photon Controller into Lightwave authentication. For more information, see [Authentication](authentication).
 
 Here's how to create a system administrator, which is the precursor to creating [tenants, projects and users](Creating-Multi-Tenant-Objects).
 
@@ -9,17 +9,21 @@ After you [locate](determine-lightwave-host) your Lightwave container VM and can
 * Create user: `./dir-cli user create --account pc-admin --user-password Passw0rd! --first-name pc --last-name admin`
 * Add user to group: `./dir-cli group modify --name photonControllerAdmins --add pc-admin`
 
-For each of the commands above you’ll be prompted for an admin password: use the one you provided in the [deployment yml](deployment-template) file as the value of `oauth_password`. 
+Each command prompts you for an admin password: Use the one you provided in the [deployment YAML](deployment-template) file as the value of `oauth_password`. 
 
 The `photonControllerAdmins` group is defined in the [deployment.yml](deployment-template).
 
 Type `exit` to get out of the container and then `exit` again to get out of the ssh session.
 
 # Logging on as an Authenticated User
-At this point, Lightwave is configured, and Photon Controller should know how to authenticate users and groups with Lightwave.
+At this point, Lightwave is configured, and Photon Controller is ready to authenticate users and groups with Lightwave.
 
 You log in to Photon Controller as follows:
 
-`photon target login --username pc-admin@oauth_tenant --password YourPassword`
+`photon target login --username pc-admin@<oauth_tenant> --password YourPassword`
+
+In the command, `oauth_tenant` is the Photon Controller security domain; it must be replaced with `esxcloud` in the command: 
+
+	photon target login --username pc-admin@esxcloud --password 'Your$ecret1!'
 
 You can now use the system administrator account to create [tenants, projects and users](creating-tenants-projects-and-users).
