@@ -4,27 +4,26 @@ You create a virtual machine by specifying an image, a name, a flavor, and an ep
 
 When you create a VM, you combine an image and a flavor (CPU and memory resource limits) with an ephemeral boot disk. You can attach other disks to the VM during or after creation. 
 
-
 To create a VM in interactive mode, use the `photon vm create` command with no options. The command prompts you for the VM name, flavor, and source image ID. Example: 
 
-photon vm create 
-VM name: vm-1 VM 
-flavor: core-100 
-Image id: 5889ea6b-20ca-4706-99e8-f87096d2c274 
-Disk 1 (ENTER to finish): 
-Name: disk-1 
-Flavor: core-100 
-Boot disk? [y/n]: y 
+	photon vm create 
+	VM name: vm-1 VM 
+	flavor: core-100 
+	Image id: 5889ea6b-20ca-4706-99e8-f87096d2c274 
+	Disk 1 (ENTER to finish): 
+	Name: disk-1 
+	Flavor: core-100 
+	Boot disk? [y/n]: y 
 
-Disk 2 (ENTER to finish): 
-Name: 
-Creating VM: vm-1 (core-100) 
-Source image id: 5889ea6b-20ca-4706-99e8-f87096d2c274 
-Disks: 1: disk-1, core-100, boot 
-Are you sure? y 
-VM 'bac117cb-fc32-46e0-abcd-999199c6b6d5' created 
+	Disk 2 (ENTER to finish): 
+	Name: 
+	Creating VM: vm-1 (core-100) 
+	Source image id: 5889ea6b-20ca-4706-99e8-f87096d2c274 
+	Disks: 1: disk-1, core-100, boot 
+	Are you sure? y 
+	VM 'bac117cb-fc32-46e0-abcd-999199c6b6d5' created 
 
-You can also supply all this information when you run the `photon vm create` command in non-interactive mode (`-n`). Example:
+You can also supply this information when you run the `photon vm create` command in the non-interactive option, `-n`. Example:
 
 	photon vm create -n vm-1 -f core-100 -d "disk-1 core-100 boot=true" 
 	-i 5889ea6b-20ca-4706-99e8-87096d2c274
@@ -34,7 +33,7 @@ You can also supply all this information when you run the `photon vm create` com
 	Disks: 1: disk-1, core-100, boot
 
 
-## Get Information about VMs
+## Getting Information about VMs
 
 Get a list of all the VMs in your project: 
 
@@ -42,10 +41,74 @@ Get a list of all the VMs in your project:
 
 Get information about a VM: 
 
-	photon vm show ID
+	photon vm show <ID>
 	photon vm show bac117cb-fc32-46e0-abcd-999199c6b6d5
 
 You can use the `photon vm networks` command to get more information about a VM's network connections:
 
 	photon vm networks 3db6bd84-4fe2-413f-b502-f60f75f74f2d
+
+## Attaching Persistent Disks to VMs
+
+Persistent disks endow virtual machines with resources for a project. You can attach a persistent disk to a VM, but after you discard the VM, the disk persists. The disks stick with a project, and they cannot be used by other projects. 
+
+Photon Controller categorizes persistent disks as a type of [flavor](Flavors), subtracting each persistent disk from the resources allocated to a project. 
+
+The following example commands assume you have set the default project. 
+
+Here are the commands to create persistent disks. The commands assume you have set the default project. 
+
+	photon disk create
+
+The command prompts you for the disk name, flavor, and capacity. Example: 
+
+	DISK name: disk-2
+	DISK flavor: core-100
+	DISK capacity in GB: 10
+
+
+The following command creates the same persistent disk by specifying the disk's properties in the command: 
+
+	photon disk create -n disk-2 -f core-100 -g 10
+
+Here's how to delete a disk: 
+
+	photon disk delete <disk-ID>
+
+Example: 
+
+	photon disk delete dab22828-8cfe-441d-b837-b197adbc651e
+
+
+A persistent disk can be attached to a powered-off VM:
+
+	photon vm stop <VM-ID>
+	photon vm attach_disk <VM-ID <disk-ID>
+	photon vm detach_disk <VM-ID <disk-ID>
+
+Examples: 
+
+	photon vm attach_disk bac117cb-fc32-46e0-abcd-999199c6b6d5 -d dab22828-8cfe-441d-b837-
+
+	photon vm detach_disk bac117cb-fc32-46e0-abcd-999199c6b6d5 -d dab22828-8cfe-441d-b837-b197adbc651e
+
+
+## Attaching an ISO to a VM
+
+You can upload and attach an ISO to a powered-off VM: 
+
+	photon vm attach_iso <VM-ID> -p path -n name
+
+Example:
+
+	photon vm attach_iso bac117cb-fc32-46e0-abcd-999199c6b6d5 -p /tmp/db.iso -n test-db
+
+## Operating a Virtual Machine
+
+You can start, stop, restart, suspend, and resume a virtual machine by citing its ID. Examples: 
+
+	photon vm start bac117cb-fc32-46e0-abcd-999199c6b6d5
+	photon vm stop bac117cb-fc32-46e0-abcd-999199c6b6d5
+	photon vm suspend bac117cb-fc32-46e0-abcd-999199c6b6d5
+	photon vm resume bac117cb-fc32-46e0-abcd-999199c6b6d5
 
