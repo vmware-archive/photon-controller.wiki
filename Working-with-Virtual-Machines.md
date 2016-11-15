@@ -23,7 +23,7 @@ To create a VM in interactive mode, use the `photon vm create` command with no o
 	Are you sure? y 
 	VM 'bac117cb-fc32-46e0-abcd-999199c6b6d5' created 
 
-You can also supply this information when you run the `photon vm create` command in the non-interactive option, `-n`. Example:
+You can also supply this information when you run the `photon vm create` command with the non-interactive option, `-n`. Example:
 
 	photon vm create -n vm-1 -f core-100 -d "disk-1 core-100 boot=true" 
 	-i 5889ea6b-20ca-4706-99e8-87096d2c274
@@ -50,7 +50,7 @@ You can use the `photon vm networks` command to get more information about a VM'
 
 ## Attaching Persistent Disks to VMs
 
-Persistent disks endow virtual machines with resources for a project. You can attach a persistent disk to a VM, but after you discard the VM, the disk persists. The disks stick with a project, and they cannot be used by other projects. 
+Persistent disks endow virtual machines with resources for a project. You can attach a persistent disk to a VM, but after you discard the VM, the disk persists. Disks stick with a project, and they cannot be used by other projects. 
 
 Photon Controller categorizes persistent disks as a type of [flavor](Flavors), subtracting each persistent disk from the resources allocated to a project. 
 
