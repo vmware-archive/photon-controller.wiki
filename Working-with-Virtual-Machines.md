@@ -95,7 +95,7 @@ Examples:
 
 ## Attaching an ISO to a VM
 
-You can upload and attach an ISO to a powered-off VM: 
+Here's how to upload and attach an ISO to a powered-off VM: 
 
 	photon vm attach_iso <VM-ID> -p path -n name
 
@@ -111,4 +111,6 @@ You can start, stop, restart, suspend, and resume a virtual machine by citing it
 	photon vm stop bac117cb-fc32-46e0-abcd-999199c6b6d5
 	photon vm suspend bac117cb-fc32-46e0-abcd-999199c6b6d5
 	photon vm resume bac117cb-fc32-46e0-abcd-999199c6b6d5
+
+
 
