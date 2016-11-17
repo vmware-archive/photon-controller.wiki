@@ -6,7 +6,7 @@ This cheat sheet lists common Photon Controller commands. The commands assume th
 	photon resource-ticket create --help
 	photon cluster create -h
 
-<!-- Here's the output of `photon -h`: 
+Here's the output of `photon -h`: 
 
 	NAME:
 	   photon - Command line interface for Photon Controller
@@ -37,7 +37,7 @@ This cheat sheet lists common Photon Controller commands. The commands assume th
 	   --log-file, -l 		writes logging information into a logfile at the specified path
 	   --output, -o 		Select output format
 	   --help, -h			show help
-	   --version, -v		print the version -->
+	   --version, -v		print the version
 
 **Non-interactive mode:** The `-n` option suppresses prompting but assumes that the command contains all the information required to execute successfully.
 
