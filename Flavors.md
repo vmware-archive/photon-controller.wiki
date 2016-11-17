@@ -1,7 +1,7 @@
 # Flavors
 A flavor is a named collection of _costs_ for a VM or disk image. 
-Flavors are closely related to =[resource tickets](Tenants,-Resource-Tickets,-and-Projects):
-the costs they specified are subtracted from the total allocation in 
+Flavors are closely related to [resource tickets](Tenants,-Resource-Tickets,-and-Projects):
+The costs that a flavor specifies are subtracted from the total allocation in 
 the resource ticket you are using.
 
 To create VM or disk, you must specify both an image and a flavor.
@@ -16,7 +16,7 @@ There are three types of flavors:
 
 ## Flavor Costs
 
-You can make any set of costs for a flavor you want to, as long as you follow some rules:
+You can make any set of costs for a flavor that you want to, as long as you follow some rules:
  
 * A single cost is a number (fractional numbers are allowed) and a unit. Units can be B, KB, MB, GB (for size) or COUNT (for totals).
  
@@ -33,8 +33,9 @@ You can make any set of costs for a flavor you want to, as long as you follow so
 * Disk flavors must not specify the capacity: this is calculated from the size of the boot disk image or the size of the disk that is created.
 
 ## Creating Flavors
-Creating flavors can be performed via a `photon flavor create`. You'll be
-prompted for a few details and then the flavor will be created, as seen below.
+
+You create flavors by using the `photon flavor create` command.  You'll be
+prompted for a few details.
 
 ```
 ~ % photon flavor create
@@ -64,23 +65,19 @@ Created flavor ID: d168da40-71d2-4ccf-ac94-eda8fa3b081c
 ```
 
 ## List All Flavors
-We can list all flavors configured on the system, as follows:
+You can list all flavors configured on the system; abridged example: 
 
 ```
-<snip>
-~ % photon flavor list
+photon flavor list
 Using target 'https://10.18.155.101:443'
-ID                                    Name                                    Kind            Cost
-d168da40-71d2-4ccf-ac94-eda8fa3b081c  tiny                                    vm              vm.cpu 1 COUNT
-                                                                                              vm.memory 512 MB
+ID                                    Name        Kind            Cost
+d168da40-71d2-4ccf-ac94-eda8fa3b081c  tiny        vm              vm.cpu 1 COUNT
+                                                                  vm.memory 512 MB
 Total: 6
-<snip>
 ```
-
-We removed several results for brevity.
 
 ## Show Flavor Details
-To see details about the flavor, we can use a `photon flavor show <id>` command:
+To see details about the flavor, run the `photon flavor show <id>` command:
 
 ```
 ~ % photon flavor show d168da40-71d2-4ccf-ac94-eda8fa3b081c
@@ -93,9 +90,9 @@ Flavor ID: d168da40-71d2-4ccf-ac94-eda8fa3b081c
 ```
 
 ## Create Cluster with New Flavor
-Let's say you wish to shrink the instances that comprise your Mesos cluster.
+If you want to shrink the instances that make up your Mesos cluster.
 After going through the process of [creating](#creating-flavors) your new
-flavor, re-create the cluster utilizing the new sizing.
+flavor, re-create the cluster using the new sizing.
 
 `photon cluster create -n Mesos2 -k MESOS <...> --vm_flavor tiny`
 
