@@ -5,8 +5,11 @@ IaaS-like systems, installing Photon Controller should be similar.
 For instructions on how to install Photon Controller for demonstration or trial purposes, see the [Photon Controller Quick Start Guide](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf). The quick start guide focuses on a minimal configuration to set up Photon Controller with authentication in a controlled environment.
 
 ## Installation on ESXi
-The following is a list of requirements for installation of Photon Controller
-in an ESXi environment:
+The following is a general list of requirements for installation of Photon Controller
+in an ESXi environment.
+
+>See additional requirements for Photon Controller 1.1 in the [release notes](https://github.com/vmware/photon-controller/releases/download/untagged-98cbf8bf14742f795d8f/release-notes-for-pc-1.1.pdf).
+
 
 ### Requirements
 * ESXi v6.0
