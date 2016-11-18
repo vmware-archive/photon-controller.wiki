@@ -144,7 +144,7 @@ You can now use the configuration file you created to kick off an installation
 of the system.
 
 * Set the target for your CLI client: `photon target set
-http://<installer_appliance_ip>`
+http://<installer_appliance_ip:9000>`
 * Execute system deploy: `photon system deploy config.yml`
 
 
