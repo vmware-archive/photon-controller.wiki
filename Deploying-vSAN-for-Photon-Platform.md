@@ -8,8 +8,6 @@ Combining VMware [vSAN](http://www.vmware.com/products/virtual-san.html) with Ph
 * The ESXi hosts must have ESXi 6.0 P04 installed.
 * OVFTool version 4.0 or later. To download the OVF Tool or to read its guide, see the [OVF Tool documentation](https://www.vmware.com/support/developer/ovf/). 
 
-
- 
 ### Installing the vSAN Management Service
 
 To download the vSAN OVA, see [VMware.com](http://www.vmware.com/products/virtual-san.html).
@@ -23,17 +21,17 @@ You deploy vSAN by using the OVF Tool to install the vSAN OVA on an ESXi host. F
 	--net:"NAT"=<network name, e.g. "VM VLAN"> \
 	--datastore=<datastore name, e.g. datastore1> \
 	--name=VSAN-Management-VM \
-	--prop:ip0=<VM IP address, e.g. 10.146.64.200> \
+	--prop:ip0=<VM IP address, e.g. 198.51.100.200> \
 	--prop:netmask0=<netmask, e.g. 255.255.248.0> \
-	--prop:gateway=<gateway address, e.g. 10.146.71.253> \
+	--prop:gateway=<gateway address, e.g. 198.51.100.253> \
 	--prop:hostname=<host name, e.g. vsan-mgmt-srv-vm> \
 	--prop:root_password=<password for “root” user, default: "changeme". Change after login)> \
-	--prop:lw_hostname=<ip address of the Lightwave server, e.g. 10.146.17.124> \
+	--prop:lw_hostname=<ip address of the Lightwave server, e.g. 198.51.100.124> \
 	--prop:lw_domain=<Lightwave domain to join this VM to> \
 	--prop:lw_password=<Lightwave administrator password> \
 	--prop:lw_admingroup=<An Administrator group that is pre-created in Lightwave that has access to lw_domain above. Default:ESXCloudAdmins > \
 	  <path to OVA>/vsan.ova \
-	vi://root:<host password here>@<host ip, e.g. 10.146.38.98>
+	vi://root:<host password here>@<host ip, e.g. 198.51.100.98>
 
 ### Enabling SSL for vSAN
 To secure the vSAN Management Service and enable SSL and authentication, you must provide these values:
