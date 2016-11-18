@@ -34,6 +34,8 @@
     -   [Configuring Your Own Load Balancer](/vmware/photon-controller/wiki/Load-Balancer)
     -   [Using the API](/vmware/photon-controller/wiki/API)
     -   [Troubleshooting](/vmware/photon-controller/wiki/Troubleshooting)
+-   Integration
+    -   [Deploying vSAN for Photon Platform](Deploying-vSAN-for-Photon-Platform)
 -   Information for Developers
     -   [Compiling the CLI Tool](/vmware/photon-controller/wiki/Compile-Photon-Controller-CLI)
     -   [Installing on Photon OS](/vmware/photon-controller/wiki/RPM-Installation-on-Photon-OS)
