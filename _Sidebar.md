@@ -1,6 +1,7 @@
 -   [Home](/vmware/photon-controller/wiki)
 -   [Quick Start Guide](/vmware/photon-controller/wiki/Quick-Start-Guide)
 -   [Download Photon Controller](https://github.com/vmware/photon-controller/releases)
+-   [Release Notes](vmware/photon-controller/wiki/Release-Notes)
 -   Installation and Setup
     -   [Requirements](/vmware/photon-controller/wiki/Installation-Requirements)
     -   [Installing on ESXi](/vmware/photon-controller/wiki/esxi-installation)
