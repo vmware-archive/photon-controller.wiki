@@ -36,7 +36,8 @@
     -   [Using the API](/vmware/photon-controller/wiki/API)
     -   [Troubleshooting](/vmware/photon-controller/wiki/Troubleshooting)
 -   Integration
-    -   [Deploying vSAN for Photon Platform](/vmware/photon-controller/wiki/Deploying-vSAN-for-Photon-Platform)
+    -   [vSAN](/vmware/photon-controller/wiki/Deploying-vSAN-for-Photon-Platform)
+    -   [NSX](/vmware/photon-controller/wiki/Setting-Up-NSX)
 -   Information for Developers
     -   [Compiling the CLI Tool](/vmware/photon-controller/wiki/Compile-Photon-Controller-CLI)
     -   [Installing on Photon OS](/vmware/photon-controller/wiki/RPM-Installation-on-Photon-OS)
