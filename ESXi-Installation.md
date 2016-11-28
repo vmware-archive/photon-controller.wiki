@@ -79,7 +79,7 @@ There are details about the various steps below.
 The management configuration tab allows you to configure a variety of different
 parameters, most of which are required to proceed with the deployment:
 
-Paramter          | Description
+Parameter         | Description
 ----------------- | -----------
 **Username**      | The hypervisor username
 **Password**      | Password to authenticate to hypervisor
