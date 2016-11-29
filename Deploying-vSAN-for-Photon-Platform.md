@@ -4,7 +4,7 @@ Combining VMware [vSAN](http://www.vmware.com/products/virtual-san.html) with Ph
 
 ### Prerequisites
 
-* Before deploying the vSAN OVA, make sure that Lightwave is up and running and that you have created a domain and administrator group on the Lightwave server.
+* Before deploying the vSAN OVA, make sure that Lightwave is set up for Photon Controller and that you have created a domain and administrator group on the Lightwave server. See [Setting Up Authentication](https://github.com/vmware/photon-controller/wiki/Authentication#configuring-authentication). 
 * The ESXi hosts must have ESXi 6.0 P04 installed.
 * OVFTool version 4.0 or later. To download the OVF Tool or to read its guide, see the [OVF Tool documentation](https://www.vmware.com/support/developer/ovf/). 
 

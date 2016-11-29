@@ -8,18 +8,17 @@ For instructions on how to install Photon Controller for demonstration or trial 
 The following is a general list of requirements for installation of Photon Controller
 in an ESXi environment.
 
->See additional requirements for Photon Controller 1.1 in the [release notes](https://github.com/vmware/photon-controller/releases/download/untagged-98cbf8bf14742f795d8f/release-notes-for-pc-1.1.pdf).
+>See additional requirements for Photon Controller 1.1 in the [release notes](https://github.com/vmware/photon-controller/wiki/Release-Notes).
 
 
 ### Requirements
 * ESXi v6.0
-* 1+ ESXi host
+* One or more ESXi hosts, each with
     * 4 CPU Cores
-    * 8GB of RAM
+    * 8 GB of RAM
 * SSH must be enabled on ESXi hosts
 * Two VLANs
-    * **Management VLAN** with eight (8) available **static** IPs for Photon
-Controller management VMs. *Note: DHCP must be disabled on the management
+    * **Management VLAN** with 8 available **static** IPs for Photon Controller management VMs. *Note: DHCP must be disabled on the management
 network.* You can find more information on why
 [here](faq#why-cant-i-use-dhcp-on-my-management-network).
         * Mesos and Kubernetes clusters will require additional static IPs
@@ -33,5 +32,5 @@ While you can install Photon Controller on one node, the following is recommende
   * 8 CPU cores
   * 64GB RAM
 
-## I want to install on ESXi; what's next?
+## What's Next?
  Head over to the [ESXi installation](esxi-installation) page or see the [Photon Controller Quick Start Guide](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf).
