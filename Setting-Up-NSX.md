@@ -170,7 +170,7 @@ Create a port on the Tier-0 router that connects the VLAN logical switch:
 
 Note that the IP address of the port needs to be an IP address that is accessible on the physical network.
 
-
+Create a static route for the IP assigned to the port. Click the Tier-0 router, then click Routing -> Static Routes -> Add. Use 0.0.0.0/0 in the network field, and click Insert Row to add the gateway for the next hop.
 
 
 ## DHCP Configuration
