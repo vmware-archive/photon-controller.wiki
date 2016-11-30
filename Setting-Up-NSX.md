@@ -57,7 +57,7 @@ Below is an example of a three virtual networks setup:
 A single Tier-0 router is created and sits between the physical network and the virtual networks. For each virtual network created by Photon Controller, a single Tier-1 router and a single logical switch are created, as shown on the left side of the diagram. The Tier-1 router is configured with a private gateway IP address that is facing the VMs. A DHCP relay service is also attached to the gateway port, which points to the public IP address of the DHCP server.
 
 
-The user sets up the dedicated DHCP network manually prior to deploying Photon Controller, which is shown on the right side of the diagram. The DHCP server has a static private IP address, such as 198.51.100.1. This IP address is only accessible inside the DHCP network, which is gated by the DHCP Tier-1 router. On the DHCP Tier-1 router the gateway IP address is 198.51.100.253 on the gateway port. NAT rules are configured on the DHCP Tier-1 router to translate the public IP address assigned to the DHCP server to its private IP address.
+The user sets up the dedicated DHCP network manually prior to deploying Photon Controller, which is shown on the right side of the diagram. The DHCP server has a static private IP address, such as 192.168.1.1. This IP address is only accessible inside the DHCP network, which is gated by the DHCP Tier-1 router. On the DHCP Tier-1 router the gateway IP address is 192.168.1.253 on the gateway port. NAT rules are configured on the DHCP Tier-1 router to translate the public IP address assigned to the DHCP server to its private IP address.
 
 ## NSX Configuration
 
@@ -181,10 +181,12 @@ To configure the DHCP server, you will need to create a dedicated virtual networ
 
 ### Deploy DHCP Server
 
-Download the dhcp-ova image file from Photon Controller git repository. Deploy the OVA file to a ESXi host. We recommend that you deploy the DHCP server on a separate host, though you can share the same host that has NSX Manager installed.
+Download the `dhcp-ova.ova` image file from the Photon Controller GitHub [downloads page](https://github.com/vmware/photon-controller/releases). Deploy the OVA file to a ESXi host. VMware recommends that you deploy the DHCP server on a separate host, though you can share the same host that has NSX Manager installed.
 
 
-Once deployed, before powering on the DHCP server you need to attach the seed-dhcp-ova.iso file to the VM. The seed iso will automatically configure the VM’s network settings as well as starting daemon services. By default the private IP address of the DHCP server is set to 198.51.100.1. If you want a different private IP, you can log into the DHCP server VM, modify `/etc/systemd/network/10-static-<interface>.network`, and restart the network interface.
+Once deployed, before powering on the DHCP server, you need to attach the `seed-dhcp-vm.iso` file to the VM. You can obtain the seed ISO on the Photon Controller [downloads page](https://github.com/vmware/photon-controller/releases).
+
+The seed ISO automatically configures the VM’s network settings and starts the daemon services. By default the private IP address of the DHCP server is set to 192.168.1.1. If you want a different private IP, you can log into the DHCP server VM, modify `/etc/systemd/network/10-static-<interface>.network`, and restart the network interface.
 
 
 
@@ -212,7 +214,14 @@ After creating the logical switch, create a Tier-1 router that connects the swit
 ![image](images/nsx-image09.png)
 
 
-Create a logical router port that connects the Tier-1 router with the logical switch. Note that we choose 198.51.100.253/24 as the gateway IP address because the default private IP address of the DHCP server is 198.51.100.1. Change the IP address to match your environment.
+Create a logical router port that connects the Tier-1 router with the logical switch. Note that we chose 192.168.1.253/24 as the gateway IP address because the default private IP address of the DHCP server is 192.168.1.1. Change the IP address to match your environment.
+
+
+![image](images/nsx-image18.png)
+
+
+
+
 
 
 You will need to enable route advertisement so that other Tier-1 routers can reach the DHCP server. Click Routing -> Route Advertisement -> Edit, and enable all settings.
