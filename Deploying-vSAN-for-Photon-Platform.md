@@ -1,6 +1,6 @@
 ## Setting Up VMware vSAN
 
-Combining VMware [vSAN](http://www.vmware.com/products/virtual-san.html) with Photon Controller, Lightwave, and ESXi creates a powerful platform for cloud-native applications. vSAN creates a software-defined storage cluster that transforms the local physical resources of ESXi hosts into a virtual pool of storage for Photon Controller. 
+Combining VMware [vSAN](http://www.vmware.com/products/virtual-san.html) with Photon Controller, Lightwave, and ESXi creates a powerful platform for cloud-native applications. vSAN establishes a software-defined storage cluster that transforms the local physical resources of ESXi hosts into a virtual pool of storage for Photon Controller. 
 
 After vSAN is installed and connected to Lightwave, Photon Controller can store images and other resources on the virtual storage cluster. And the virtual machines, Kubernetes clusters, and containerized applications running in Photon Controller can be assigned storage resources from the virtual storage cluster.
 
@@ -10,12 +10,12 @@ To set up vSAN for Photon Controller, you install the vSAN OVF on an ESXi host t
 
 * Photon Controller and Lightwave are installed.
 * Lightwave is set up for Photon Controller, and you have created a domain and administrator group on the Lightwave server. See [Setting Up Authentication](https://github.com/vmware/photon-controller/wiki/Authentication#configuring-authentication). 
-* The ESXi hosts must have Patch 201611001 (ESXi600-201611001), which is available by searching for patches for ESXi 6.0.0 on the [My VMware Product Patches web site](https://my.vmware.com/group/vmware/patch) at [https://my.vmware.com/group/vmware/patch](https://my.vmware.com/group/vmware/patch).
+* The ESXi hosts must have Patch 201611001 (ESXi600-201611001), which you can find by searching for patches for ESXi 6.0.0 on the [My VMware Product Patches web site](https://my.vmware.com/group/vmware/patch) at [https://my.vmware.com/group/vmware/patch](https://my.vmware.com/group/vmware/patch).
 * You are using OVF Tool version 4.0 or later. To download the OVF Tool or to read its guide, see the [OVF Tool documentation](https://www.vmware.com/support/developer/ovf/). 
 
 ### Requirements
 
-Before you set up vSAN for Photon Controller, make sure that your environment meets the vSAN requirements. In general, vSAN requires at least three ESXi hosts, all with SSDs. See [vSAN Requirements](vsan reqs: https://pubs.vmware.com/vsphere-60/topic/com.vmware.vsphere.virtualsan.doc/GUID-CE88B700-26F8-420A-87D5-38636EBF1767.html). 
+Before you set up vSAN for Photon Controller, make sure that your environment meets the vSAN requirements. In general, vSAN requires at least three ESXi hosts, all with SSDs. See [vSAN Requirements](https://pubs.vmware.com/vsphere-60/topic/com.vmware.vsphere.virtualsan.doc/GUID-CE88B700-26F8-420A-87D5-38636EBF1767.html). 
 
 All capacity devices, drivers, and firmware versions in your Virtual SAN configuration must be certified and
 listed in the Virtual SAN section of the VMware Compatibility Guide the following URL: 
