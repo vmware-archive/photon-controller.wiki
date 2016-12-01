@@ -2,7 +2,7 @@
 
 ## Supported Platforms
 
-* ESXi 6.0 P4
+* VMware ESXi 6.0.0 Patch 201611001 (ESXi600-201611001), which is available by searching for patches for ESXi 6.0.0 on the [My VMware Product Patches web site](https://my.vmware.com/group/vmware/patch) at [https://my.vmware.com/group/vmware/patch](https://my.vmware.com/group/vmware/patch).
 * Lightwave version 1.0.1
 * NSX-T version 1.0.1
 * vSAN for Photon Platform version 1.1
