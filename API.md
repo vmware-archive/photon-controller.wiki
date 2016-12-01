@@ -5,8 +5,8 @@ API.
 
 We present examples using the cURL command-line tool, but you can use your
 favorite REST client. Our examples also use the [jq](https://stedolan.github.io/jq/)
-command-line tool to neatly format the responses from cURL: this is not required,
-but aids in understanding the response.
+command-line tool to neatly format the responses from cURL: The tool is not required,
+but it aids in understanding the response.
 
 ## 1 The API
 You can find the full documentation for the API from a running Photon Controller. Point
@@ -21,7 +21,7 @@ Here are a couple of tips to help you navigate the API:
 Two APIs are unauthenticated:
 
 1. /auth: This allows you to get information about how to contact Lightwave to get tokens (See below.)
-2. /available: This is meant for use by a load-balancer to determine if the API is available.
+2. /available: This is meant for use by a load-balancer to determine whether the API is available.
 
 ### 1.2 Authorization
 Not all users can use all APIs. See our [authentication](Authentication)

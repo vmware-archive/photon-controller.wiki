@@ -5,7 +5,7 @@
 -   Installation and Setup
     -   [Requirements](/vmware/photon-controller/wiki/Installation-Requirements)
     -   [Installing on ESXi](/vmware/photon-controller/wiki/esxi-installation)
-    -   [Deployment Template](/vmware/photon-controller/wiki/Deployment-Template)
+    -   [YAML Deployment Template](/vmware/photon-controller/wiki/Deployment-Template)
     -   [Setting Up Authentication](/vmware/photon-controller/wiki/Authentication#configuring-authentication)
     -   [Installing on VMware Workstation](/vmware/photon-controller/wiki/Workstation-Installation)
 -   Deploying Clusters
@@ -33,11 +33,13 @@
     -   [Working with Virtual Machines](/vmware/photon-controller/wiki/Working-with-Virtual-Machines)
     -   [Performing Host Maintenance](/vmware/photon-controller/wiki/Hosts)
     -   [Configuring Your Own Load Balancer](/vmware/photon-controller/wiki/Load-Balancer)
-    -   [Using the API](/vmware/photon-controller/wiki/API)
     -   [Troubleshooting](/vmware/photon-controller/wiki/Troubleshooting)
 -   Integration
     -   [vSAN](/vmware/photon-controller/wiki/Deploying-vSAN-for-Photon-Platform)
     -   [NSX](/vmware/photon-controller/wiki/Setting-Up-NSX)
+-   API
+    -   [API Documentation](/vmware/photon-controller/wiki/API-Documentation)
+    -   [Using the API](/vmware/photon-controller/wiki/API)
 -   Information for Developers
     -   [Compiling the CLI Tool](/vmware/photon-controller/wiki/Compile-Photon-Controller-CLI)
     -   [Installing on Photon OS](/vmware/photon-controller/wiki/RPM-Installation-on-Photon-OS)

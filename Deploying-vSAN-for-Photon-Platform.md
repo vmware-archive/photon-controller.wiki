@@ -132,7 +132,7 @@ In the RVC console, run this command:
 
 For each ESXi host that you want to add to the virtual storage network, run the following commands, replacing the user name and password with the user name and password of the ESXi host that you are adding by its IP address.  
 
-	cd 127.0.0.1/Global/computers/vsan-cluster
+	cd 127.0.0.1/Global/computers/
 	ls
 	cluster.add_host 0 <ip_address-of-esxi-host> -u "root" -p "secretpw$01"
 
