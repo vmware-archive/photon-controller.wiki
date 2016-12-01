@@ -10,7 +10,7 @@ To set up vSAN for Photon Controller, you install the vSAN OVF on an ESXi host t
 
 * Photon Controller and Lightwave are installed.
 * Lightwave is set up for Photon Controller, and you have created a domain and administrator group on the Lightwave server. See [Setting Up Authentication](https://github.com/vmware/photon-controller/wiki/Authentication#configuring-authentication). 
-* The ESXi hosts must have ESXi 6.0 Patch 4 installed.
+* The ESXi hosts must have Patch 201611001 (ESXi600-201611001), which is available by searching for patches for ESXi 6.0.0 on the [My VMware Product Patches web site](https://my.vmware.com/group/vmware/patch) at [https://my.vmware.com/group/vmware/patch](https://my.vmware.com/group/vmware/patch).
 * You are using OVF Tool version 4.0 or later. To download the OVF Tool or to read its guide, see the [OVF Tool documentation](https://www.vmware.com/support/developer/ovf/). 
 
 ### Requirements
@@ -193,7 +193,7 @@ For more information, see the vSAN documentation.
 
 ## Scripting the Deployment
 
-This article hints that you could create a shell script that when you run it with the sshpass utility, it could install vSAN for you. Here's an example. You would, of course, have set the some of the values as environmental variables and change other values set in the script to match those of your environment. The script assumes that the user name and password of all the ESXi hosts in the cluster are the exactly the same. 
+This article hints that you could create a shell script that when you run it with the sshpass utility, it could install vSAN for you. Here's an example. You would, of course, have to set the some of the values as environmental variables and change other values set in the script to match those of your environment. The script assumes that the user name and password of all the ESXi hosts in the cluster are exactly the same. 
 
 
 	#!/bin/bash -xe
