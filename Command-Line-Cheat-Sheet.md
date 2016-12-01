@@ -203,3 +203,18 @@ Create an availability zone, set it as the default, and create a VM in it:
 
 
 
+#### Authentication
+
+View your token: 
+
+	photon auth show-login-token
+
+Example output: 
+	
+		Login Access Token:
+	    Subject: faulkner@esxcloud
+	    Groups: esxcloud\group11, esxcloud\Everyone
+	    Issued: 2016-11-30 04:02:15.00
+	    Expires: 2016-11-30 04:07:15.00
+	    Token: ...
+
