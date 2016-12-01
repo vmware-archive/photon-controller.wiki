@@ -40,6 +40,7 @@
 -   API
     -   [API Documentation](/vmware/photon-controller/wiki/API-Documentation)
     -   [Using the API](/vmware/photon-controller/wiki/API)
+    -   [Rest API Methods](https://vmware.github.io/photon-controller/assets/files/api-methods.html)
 -   Information for Developers
     -   [Compiling the CLI Tool](/vmware/photon-controller/wiki/Compile-Photon-Controller-CLI)
     -   [Installing on Photon OS](/vmware/photon-controller/wiki/RPM-Installation-on-Photon-OS)
