@@ -10,6 +10,7 @@
 * Follow chapter 6 of the NSX Installation Guide to deploy NSX Controller onto an ESXi host.
 * Follow chapter 7 of the NSX Installation Guide to deploy NSX Edge onto an ESXi host.
 
+
 ## References
 
 * [NSX Release Notes](https://my.vmware.com/group/vmware/details?downloadGroup=NSX-T-101&productId=580&download=true&fileId=7849692e156c3f8c03fe1026fcdf71f0&secureParam=d31f270f22ca35a8e07f57f12f7044ec&uuId=855982f2-4ea7-4528-a9d3-d33e73a36558&downloadType=)
@@ -56,8 +57,9 @@ Below is an example of a three virtual networks setup:
 
 A single Tier-0 router is created and sits between the physical network and the virtual networks. For each virtual network created by Photon Controller, a single Tier-1 router and a single logical switch are created, as shown on the left side of the diagram. The Tier-1 router is configured with a private gateway IP address that is facing the VMs. A DHCP relay service is also attached to the gateway port, which points to the public IP address of the DHCP server.
 
+**Note:** For more than one virtual network, you must set a unique SNAP IP address on each T1 router; otherwise, the connectivity between the T1 and the T0 router will be lost and the VMs on the additional network will be unable to communicate with the DHCP server. 
 
-The user sets up the dedicated DHCP network manually prior to deploying Photon Controller, which is shown on the right side of the diagram. The DHCP server has a static private IP address, such as 192.168.1.1. This IP address is only accessible inside the DHCP network, which is gated by the DHCP Tier-1 router. On the DHCP Tier-1 router the gateway IP address is 192.168.1.253 on the gateway port. NAT rules are configured on the DHCP Tier-1 router to translate the public IP address assigned to the DHCP server to its private IP address.
+The user sets up the dedicated DHCP network manually before deploying Photon Controller, which is shown on the right side of the diagram. The DHCP server has a static private IP address, such as 192.168.1.1. This IP address is only accessible inside the DHCP network, which is gated by the DHCP Tier-1 router. On the DHCP Tier-1 router the gateway IP address is 192.168.1.253 on the gateway port. NAT rules are configured on the DHCP Tier-1 router to translate the public IP address assigned to the DHCP server to its private IP address.
 
 ## NSX Configuration
 
@@ -269,7 +271,7 @@ Here is an example YAML deployment file that includes settings for NSX:
       network_top_router_id: 42e77601-f722-6f9b-yyy9-8st2b7b872rw
       network_zone_id: rb18633z-5t92-9jj0-2k42-f3d44bv39g1g
       network_edge_ip_pool_id: a077her2-054k-233f-8027-651v21f8q08w
-      network_host_uplink_pnic: tsnic1
+      network_host_uplink_pnic: vmnic1
       network_ip_range: 192.168.3.0/24
       network_external_ip_range: 198.51.100.129-198.51.100.234
       network_dhcp_servers:
