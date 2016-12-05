@@ -181,10 +181,10 @@ To configure the DHCP server, you will need to create a dedicated virtual networ
 
 ### Deploy DHCP Server
 
-Download the `dhcp-ova.ova` image file from the Photon Controller GitHub [downloads page](https://github.com/vmware/photon-controller/releases). Deploy the OVA file to a ESXi host. VMware recommends that you deploy the DHCP server on a separate host, though you can share the same host that has NSX Manager installed.
+Download the `dhcp-ova.ova` image file from the Photon Controller GitHub [downloads page](https://github.com/vmware/photon-controller/releases) to deploy the DHCP server. Deploy the OVA file to an ESXi host. VMware recommends that you deploy the DHCP server on a separate host, though you can share the same host on which NSX Manager is installed.
 
 
-Once deployed, before powering on the DHCP server, you need to attach the `seed-dhcp-vm.iso` file to the VM. You can obtain the seed ISO on the Photon Controller [downloads page](https://github.com/vmware/photon-controller/releases).
+Once deployed, before powering on the DHCP server, you need to add a CD-ROM to the VM and attach the `seed-dhcp-vm.iso` file to the CD-ROM. You can obtain the seed ISO on the Photon Controller [downloads page](https://github.com/vmware/photon-controller/releases). If you did not add a CD-ROM and attach the seed ISO when you deployed the OVA, you can power off the DHCP server, add a CD-ROM drive to the VM, attach the seed ISO to it, and then power on the VM again. 
 
 The seed ISO automatically configures the VM’s network settings and starts the daemon services. By default the private IP address of the DHCP server is set to 192.168.1.1. If you want a different private IP, you can log into the DHCP server VM, modify `/etc/systemd/network/10-static-<interface>.network`, and restart the network interface.
 
