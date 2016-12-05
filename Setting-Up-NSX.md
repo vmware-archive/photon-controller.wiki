@@ -1,4 +1,4 @@
-﻿Here's how to set up VMware NSX-T to work with Photon Controller. After NSX-T is installed and configured to work with Photon Controller, you add the information about the NSX network to Photon Controller's YAML deployment file before you install Photon Controller.  
+﻿Here's how to set up VMware NSX-T to work with Photon Controller. You must set up NSX-T before installing Photon Controller. After NSX-T is installed and configured to work with Photon Controller, you add the information about the NSX network to Photon Controller's YAML deployment file.  
 
 ## Prerequisites
 
