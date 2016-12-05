@@ -55,9 +55,7 @@ Below is an example of a three virtual networks setup:
 
 
 
-A single Tier-0 router is created and sits between the physical network and the virtual networks. For each virtual network created by Photon Controller, a single Tier-1 router and a single logical switch are created, as shown on the left side of the diagram. The Tier-1 router is configured with a private gateway IP address that is facing the VMs. A DHCP relay service is also attached to the gateway port, which points to the public IP address of the DHCP server.
-
-**Note:** For more than one virtual network, you must set a unique SNAP IP address on each T1 router; otherwise, the connectivity between the T1 and the T0 router will be lost and the VMs on the additional network will be unable to communicate with the DHCP server. 
+A single Tier-0 router is created and sits between the physical network and the virtual networks. For each virtual network created by Photon Controller, a single Tier-1 router and a single logical switch are created, as shown on the left side of the diagram. The Tier-1 router is configured with a private gateway IP address that is facing the VMs. A DHCP relay service is also attached to the gateway port, which points to the public IP address of the DHCP server. 
 
 The user sets up the dedicated DHCP network manually before deploying Photon Controller, which is shown on the right side of the diagram. The DHCP server has a static private IP address, such as 192.168.1.1. This IP address is only accessible inside the DHCP network, which is gated by the DHCP Tier-1 router. On the DHCP Tier-1 router the gateway IP address is 192.168.1.253 on the gateway port. NAT rules are configured on the DHCP Tier-1 router to translate the public IP address assigned to the DHCP server to its private IP address.
 
