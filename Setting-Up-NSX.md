@@ -238,7 +238,7 @@ Finally, create the NAT rules to map the public IP address to the private IP add
 
 ## Deploy Photon Controller
 
-You need to supply NSX metadata to Photon Controller deployment when virtual network is enabled. The following fields need to be specified under the “deployment” section in the yml file:
+You need to supply the NSX metadata to the Photon Controller deployment when virtual network is enabled. The following fields need to be specified under the `deployment` section of Photon Controller's YAML file used for deployment:
 
 
 	sdn_enabled: true
@@ -253,6 +253,46 @@ You need to supply NSX metadata to Photon Controller deployment when virtual net
 	network_external_ip_range: The global floating IP address range.
 	network_dhcp_servers: List of DHCP server IP addresses. Currently a single entry of the DHCP server’s public IP address should be specified.
 
+Here is an example YAML deployment file that includes settings for NSX:
+
+'''---
+deployment:
+  resume_system: true
+  image_datastores: dc-test-rgb-1
+  auth_enabled: false
+  use_image_datastore_for_vms: true
+  loadbalancer_enabled: true
+  sdn_enabled: true
+  network_manager_address: 203.0.113.155
+  network_manager_username: admin
+  network_manager_password: somesecret
+  network_top_router_id: 42e77601-f722-6f9b-yyy9-8st2b7b872rw
+  network_zone_id: rb18633z-5t92-9jj0-2k42-f3d44bv39g1g
+  network_edge_ip_pool_id: a077her2-054k-233f-8027-651v21f8q08w
+  network_host_uplink_pnic: tsnic1
+  network_ip_range: 192.168.3.0/24
+  network_external_ip_range: 198.51.100.129-198.51.100.234
+  network_dhcp_servers:
+  - 198.51.100.236
+hosts:
+- address_ranges: 203.0.113.55
+  username: root
+  password: yoursecret
+  usage_tags:
+  - MGMT
+  metadata:
+    ALLOWED_DATASTORES: datastore1
+    MANAGEMENT_DATASTORE: datastore1
+    MANAGEMENT_PORTGROUP: Management VLAN
+    MANAGEMENT_NETWORK_NETMASK: 255.255.254.0
+    MANAGEMENT_NETWORK_DNS_SERVER: 203.0.113.1
+    MANAGEMENT_NETWORK_GATEWAY: 203.0.113.253
+    MANAGEMENT_VM_IPS: 203.0.113.120-203.0.113.122
+- address_ranges: 203.0.113.57-203.0.113.58
+  username: root
+  password: yrsecret2
+  usage_tags:
+  - CLOUD``` 
 
 After NXS is installed, see the [NSX Admin Guide](https://my.vmware.com/group/vmware/details?downloadGroup=NSX-T-101&productId=580&download=true&fileId=6bc7faad4d0419fe9523ba2b80080534&secureParam=740747d3f1afc6f1f69b37ba411d5a0b&uuId=7351cb11-70ca-4009-a1db-926fe745caf1&downloadType=) for instructions on how to manage the virtual network. 
 
