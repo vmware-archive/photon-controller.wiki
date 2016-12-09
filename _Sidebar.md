@@ -27,6 +27,7 @@
     -   [Understanding Multitenancy](/vmware/photon-controller/wiki/Understanding-Multitenancy)
     -   [Tenants, Resource Tickets, and Projects](/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects)
     -   [Working with Tenants](/vmware/photon-controller/wiki/Working-with-Tenants)
+    -   [Creating a Project](/vmware/photon-controller/wiki/Creating-a-Project)
     -   [Creating Images](/vmware/photon-controller/wiki/Images)
     -   [Replicating Images in Datastores](/vmware/photon-controller/wiki/Datastores)
     -   [Creating Flavors](/vmware/photon-controller/wiki/Flavors)
