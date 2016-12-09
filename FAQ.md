@@ -63,23 +63,3 @@ DHCP, by its very nature, is dynamic. Thus if a management node changes
 address, Zookeeper's records would be inaccurate. This would likely result in
 management cluster failure.
 
-# Uninstallation
-## Removing agent VIB
-When a host is made available for **CLOUD** VMs via the `photon create host`
-command, the Controller will install a VIB on the ESXi host.
-
-The VIB is a Controller Agent and will attempt to register itself to on the IP
-and port of the Control plane (in the case of Fusion / Workstation
-installations, 192.168.209.29).
-
-If you remove the Controller VM and re-deploy it, you must also remove the
-VIB.
-
-Failure to follow this proceedure may present itself through random internal
-errors. Follow the steps below to remove the VIB from your ESXi hosts:
-
-* SSH into the host: `ssh root@<esxi_host>`
-* Determine if VIB is installed: `esxcli software vib list | grep
-photon-controller-agent`
-* Remove the VIB: `esxcli software vib remove -n photon-controller-agent`
-
