@@ -25,9 +25,9 @@ images for the orchestration framework you're interested in working with.
 
 The upload takes some time, and each image consumes some disk space.
 
-##Enabling The Cluster Type for Your Uploaded Images
+##Enabling The Cluster Type for Your Uploaded Image
 
-Get the image IDs for your uploaded cluster images: 
+Get the image ID for your uploaded cluster image: 
 
 ```
 photon image list
@@ -40,8 +40,6 @@ photon deployment list
 Enable each cluster type with the its image ID:
 ```
 photon deployment enable-cluster-type "deployment_ID" -k KUBERNETES -i "Kubernetes Image ID"
-photon deployment enable-cluster-type "deployment_ID" -k MESOS -i "MESOS Image ID"
-photon deployment enable-cluster-type "deployment_ID" -k SWARM -i "SWARM Image ID"
 ```
 
 
@@ -50,5 +48,3 @@ photon deployment enable-cluster-type "deployment_ID" -k SWARM -i "SWARM Image I
 Once you've uploaded the base images and enabled the cluster types for your images, you can begin working directly with a cluster framework. See the instructions for working with the framework:
 
 * [Kubernetes](deploy-kubernetes)
-* [Mesos](deploy-mesos)
-* [Docker Swarm](deploy-swarm)
