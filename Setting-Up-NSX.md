@@ -231,7 +231,7 @@ You will need to enable route advertisement so that other Tier-1 routers can rea
 
 
 
-Finally, create the NAT rules to map the public IP address to the private IP address. Note that you will need to configure your physical router’s routing table. The routing table needs to route traffic to the public IP address through the VLAN IP address you configured in the previous [Connect Tier-0 Router to External Network] section. 
+Finally, create the NAT rules to map the public IP address to the private IP address. You will create a DNAT rule that maps your DHCP server's private IP address (Translated IP) to its public IP address (Destination IP).You will also create a SNAT rule that is the reserve of the DNAT rule (private IP address as Source IP and public IP address as Translated IP). Note that you will need to configure your physical router’s routing table. The routing table needs to route traffic to the public IP address through the VLAN IP address you configured in the previous [Connect Tier-0 Router to External Network] section. 
 
   
 
