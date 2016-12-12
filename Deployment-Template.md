@@ -161,7 +161,7 @@ hosts:
     usage_tags:
       - MGMT
 ```
-Here are example values for the overwrite fields:
+Here are example values for the overwrite fields; you must use all three overwrite parameters for the values to be applied:
 
 ```
     MANAGEMENT_VM_CPU_COUNT_OVERWRITE: 4
