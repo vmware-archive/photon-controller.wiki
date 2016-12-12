@@ -161,3 +161,9 @@ hosts:
     usage_tags:
       - MGMT
 ```
+Here are example values for the overwrite fields:
+
+``` MANAGEMENT_VM_CPU_COUNT_OVERWRITE: 4
+    MANAGEMENT_VM_MEMORY_MB_OVERWRITE: 6144
+    MANAGEMENT_VM_DISK_GB_OVERWRITE: 80
+```
