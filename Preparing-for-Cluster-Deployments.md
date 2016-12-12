@@ -7,9 +7,9 @@ made available for creating virtual machines. If you're wondering why you need b
 The base images are automatically downloaded for you if you're installing Photon Controller on Fusion by using the installation script. If
 you're working with Photon Controller in Workstation or on ESXi, you must download the images.
 
-## Downloading Base Images
+## Downloading Base Image
 
-You can download the base images from the following location: 
+You can download the base image from the following location: 
 
 * [Kubernetes](https://github.com/vmware/photon-controller/releases/download/v1.1.0/kubernetes-1.4.3-pc-1.1.0-5de1cb7.ova)
 
