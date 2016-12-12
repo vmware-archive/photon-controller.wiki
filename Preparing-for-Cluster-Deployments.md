@@ -9,19 +9,15 @@ you're working with Photon Controller in Workstation or on ESXi, you must downlo
 
 ## Downloading Base Images
 
-You can download the base images from the following locations: 
+You can download the base images from the following location: 
 
-* [Kubernetes](https://s3.amazonaws.com/photon-platform/artifacts/cluster/photon-kubernetes-vm-disk1.vmdk)
-* [Mesos](https://s3.amazonaws.com/photon-platform/artifacts/cluster/photon-mesos-vm-disk1.vmdk)
-* [Swarm](https://s3.amazonaws.com/photon-platform/artifacts/cluster/photon-swarm-vm-disk1.vmdk)
+* [Kubernetes](https://github.com/vmware/photon-controller/releases/download/v1.1.0/kubernetes-1.4.3-pc-1.1.0-5de1cb7.ova)
 
 ## Uploading Images to Photon Controller
 Once you've download the images, you can upload them to Photon Controller. For more information, see [Images](Images). Here's how to upload the base images for Mesos, Docker Swarm, and Kubernetes clusters: 
 
 ```
 photon image create <kubernetes_image_filename> -n photon-kubernetes-vm.vmdk -i EAGER
-photon image create <mesos_image_filename> -n photon-mesos-vm.vmdk -i EAGER
-photon image create <swarm_image_filename> -n photon-swarm-vm.vmdk -i EAGER
 ```
 
 To save space, upload only the
