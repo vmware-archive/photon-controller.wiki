@@ -249,8 +249,8 @@ You need to supply the NSX metadata to the Photon Controller deployment when vir
 	network_zone_id: ID of overlay transport zone.
 	network_edge_ip_pool_id: ID of the IP address pool.
 	network_host_uplink_pnic: Name of the physical NIC on the ESXi host that will be used as the overlay tunnel.
-	network_ip_range: The global private IP address range.
-	network_external_ip_range: The global floating IP address range.
+	network_ip_range: The global private IP address range (in CIDR format).
+	network_external_ip_range: The global floating IP address range (in start-end format).
 	network_dhcp_servers: List of DHCP server IP addresses. Currently a single entry of the DHCP server’s public IP address should be specified.
 
 Here is an example YAML deployment file that includes settings for NSX:
