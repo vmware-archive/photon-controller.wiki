@@ -14,7 +14,7 @@ First let's create a cluster on our Photon Controller:
 
 `photon cluster create -n Kube2 -k KUBERNETES --dns 192.168.209.2
 --gateway 192.168.209.2 --netmask 255.255.255.0 --master-ip 192.168.209.35
---container-network  10.2.0.0/16 --etcd1 192.168.209.36  -s 2`
+--container-network  10.2.0.0/16 --etcd1 192.168.209.36  -c 2`
 
 The container network should be in CIDR format (for example, 10.2.0.0/16).
 
