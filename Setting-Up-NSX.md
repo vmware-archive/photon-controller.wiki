@@ -177,7 +177,7 @@ Create a static route for the IP assigned to the port. Click the Tier-0 router, 
 
 To configure the DHCP server, you will need to create a dedicated virtual network in NSX to host the server. This chapter describes how to set up such a network as well as how to configure the DHCP server.
 
-
+* Note: the ESXi host that contains your DHCP server cannot be reused as a Photon Controller CLOUD host.
 
 ### Deploy DHCP Server
 
