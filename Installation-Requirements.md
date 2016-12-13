@@ -21,7 +21,7 @@ in an ESXi environment.
     * **Management VLAN** with 8 available **static** IPs for Photon Controller management VMs. *Note: DHCP must be disabled on the management
 network.* You can find more information on why
 [here](faq#why-cant-i-use-dhcp-on-my-management-network).
-        * Mesos and Kubernetes clusters will require additional static IPs
+        * Kubernetes clusters will require additional static IPs
     * **Tenant VLAN** with DHCP pool large enough for all resources you spin up
 * NTP synchronizations on all ESXi hosts
 
