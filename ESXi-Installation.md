@@ -212,6 +212,5 @@ boils down to pushing a base image to Photon Controller. Once that's done you
 can spin up a cluster in short order:
 
 * [Kubernetes](deploy-kubernetes)
-<!-- * [Mesos](deploy-mesos)
-* [Docker Swarm](deploy-swarm) -->
+
 
