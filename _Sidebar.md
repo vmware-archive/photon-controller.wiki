@@ -12,8 +12,6 @@
     -   [Preparing to Deploy Clusters](/vmware/photon-controller/wiki/Preparing-for-Cluster-Deployments)
     -   [Uploading Images](/vmware/photon-controller/wiki/Interacting-with-Photon-Controller)
     -   [Creating a Kubernetes Cluster](/vmware/photon-controller/wiki/Deploy-Kubernetes)
-    -   [Creating a Mesos Cluster](/vmware/photon-controller/wiki/Deploy-Mesos)
-    -   [Creating a Docker Swarm Cluster](/vmware/photon-controller/wiki/Deploy-Swarm)
     -   [Commands for Managing Clusters](/vmware/photon-controller/wiki/Interacting-with-Clusters)
 -   Administration and Operations
     -   [Command-Line Cheat Sheet](/vmware/photon-controller/wiki/Command-Line-Cheat-Sheet) | [PDF](https://vmware.github.io/photon-controller/assets/files/command-line-cheat-sheet.pdf)
