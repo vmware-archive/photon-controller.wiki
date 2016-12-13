@@ -192,7 +192,13 @@ Alternatively you can manually check the control plane containers are running
 via a `docker ps` on each management VM.
 
 ## Web Browser Interface
-Once the system is fully operational, you can browse to `http://<mgmt_ip>/api`
+
+
+
+
+Once the system is installed, you can go to the IP address of the Photon Controller management VM or the load balancer to connect to the web interface.  
+
+You can also can browse to `http://<mgmt_ip>/api`
 to see all of the API endpoints.
 
 # Authentication

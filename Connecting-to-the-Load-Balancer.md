@@ -24,3 +24,13 @@ As the status says, you're now ready to work with the system by creating tenants
 
 
 
+## Connecting to the Web UI
+
+You can also log into the web interface to view a range of information: 
+
+	http://<ip-address-of-load-balancer>
+
+Here's what the web interface looks like after Photon Controller was installed but no resources have been created: 
+
+![Photon Controller Web UI](images/pc-new1.png)
+
