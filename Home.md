@@ -12,7 +12,7 @@ Photon Controller is designed for running modern workloads, such as container-ba
 A complete installation of Photon Platform requires two components: Photon Controller and ESXi. Both the fully licensed vSphere version of ESXi and the [free ESXi hypervisor](http://www.vmware.com/products/vsphere-hypervisor.html) are supported. 
 
 * [Download the Photon Controller installer-vm.ova](https://github.com/vmware/photon-controller/releases).
-* [Download the command-line utility]((https://github.com/vmware/photon-controller/releases); `photon-linux64` is for a Linux workstation, `photon-darwin64` for a Mac, and `photon-windows.exe` for Windows.
+* [Download the command-line utility](https://github.com/vmware/photon-controller/releases); `photon-linux64` is for a Linux workstation, `photon-darwin64` for a Mac, and `photon-windows.exe` for Windows.
 * See the [Photon Controller Quick Start Guide](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf) for instructions on how to get the system up and running. 
 * Read the Photon Controller 1.1 [release notes](https://github.com/vmware/photon-controller/wiki/Release-Notes) for information about the latest version. 
  
