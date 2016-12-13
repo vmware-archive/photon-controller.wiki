@@ -7,7 +7,7 @@ You're 90% there. First we have to
 involve downloading a base Mesos image from our mirrors and pushing the image
 to Photon Controller. The rest is cake.
 
-### Note on Sizing / Space
+### Sizing
 The steps below will create 7 VMs. The sizes will vary based on whether this is an ESXi or Fusion/Workstation deployment.  In the Fusion/Workstation deployments, The master VM will have 512MB of RAM, and
 workers will each have 256MB. If you're deploying this in
 [Fusion](fusion-installation) or [Workstation](workstation-installation), you
@@ -34,7 +34,7 @@ This step is not strictly necessary, but gives you a glimpse of what's going
 on "under the hood." Browse to `http://192.168.209.31/ui` and log in as `root`
 with `VMware1!` as the password.
 
-# Interacting with Cluster(s)
+# Interacting with a Cluster
 There are a list of commands available to interact with cluster you've just
 created. See [interacting with clusters](interacting-with-clusters) for more
 information.
