@@ -19,7 +19,7 @@ to the size constraints of your environment.
 
 ## Validate Cluster Creation
 This step is not strictly necessary, but gives you a glimpse of what's going
-on "under the hood." Browse to `http://192.168.209.31/ui` and log in as `root`
+on under the hood. Browse to `http://192.168.209.31/ui` and log in as `root`
 with `VMware1!` as the password.
 
 ## Environment Size Limitation
@@ -28,7 +28,7 @@ to create additional clusters in this small environment.  When you are ready
 to delete it, run the following command: `photon cluster delete
 <cluster_uuid>`.
 
-# Interacting with Cluster(s)
+# Interacting with a Cluster
 There are a list of commands available to interact with cluster you've just
 created. See [interacting with clusters](interacting-with-clusters) for more
 information.
