@@ -27,29 +27,49 @@ Similar to the process of creating a system administrator, we must
 [dir-cli tool](using-dir-cli-tool) before we can proceed.
 
 # Tenant Admins
-As described in the [tenant admin](authentication#tenant-administrator) page,
+As described in the [tenant admin](Authentication) page,
 the *tenant admin* is assigned per-tenant and is capable of creating and
 deleting projects.
 
 ## Create Tenant Admin and User
-* Create a tenant admin group: `./dir-cli ssogroup create --name tenant-admins`
-* Create a [tenant admin user](#tenant-admin): `./dir-cli user create
---account demo-tenant-admin --user-password Passw0rd! --first-name demo
---last-name tenant`
-* Add **demo-tenant-admin** user to the *tenant-admins* group:
-`./dir-cli group modify --name tenant-admins --add demo-tenant-admin`
 
-The **demo-tenant-admin** user (and any subsequent user we add to the
+Create a tenant admin group: 
+
+	./dir-cli ssogroup create --name tenant-admins`
+
+Create a tenant admin user: 
+
+	./dir-cli user create
+	--account demo-tenant-admin --user-password Passw0rd! --first-name demo
+	--last-name tenant
+
+Add a **demo-tenant-admin** user to the *tenant-admins* group:
+
+	./dir-cli group modify --name tenant-admins --add demo-tenant-admin
+
+The **demo-tenant-admin** user and any subsequent user you add to the
 *tenant-admins* group can now create projects.
 
 # Project Users and Groups
 ## Creating Users and Groups
-* Create a group: `./dir-cli ssogroup create --name dev-project-users`
-* Create [project user](authentication#project-users): `./dir-cli user
-create --account dev-project-user1 --user-password Passw0rd!
---first-name Project --last-name User1`
-* Add **dev-project-user1** to *dev-project-users* group: `./dir-cli group
-modify --name dev-project-users --add dev-project-user1`
+
+Create a group: 
+
+	./dir-cli ssogroup create --name dev-project-users
+
+Create a project user: 
+
+	./dir-cli user create --account dev-project-user1
+	--user-password Passw0rd!
+	--first-name Project --last-name User1
+
+Add **dev-project-user1** to *dev-project-users* group:
+
+	./dir-cli group modify 
+	--name dev-project-users 
+	--add dev-project-user1
+
+
 
 ## Configuring Users and Groups
 By default when creating the project it will inherit the security groups from

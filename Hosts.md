@@ -1,14 +1,14 @@
 # Hosts
 
 ## Host Maintenance
-If you want to do maintenance on a host, you should do the following steps.
-Examples are shown with the photon command-line interface.
+If you want to do maintenance on a host, you should perform the following steps.
+Examples are shown with the Photon command-line interface.
 
 1. Suspend the host. For example:
 
   ```
   photon host suspend 40778c18-570b-479e-a92e-5801395376b9
-  SUSPEND_HOST completed for 'host' entity 40778c18-570b-479e-a92e-5801395376b9
+  SUSPEND_HOST completed for host entity 40778c18-570b-479e-a92e-5801395376b9
   ```
 
 1.  Remove all the VMs from the host.
@@ -26,7 +26,7 @@ Examples are shown with the photon command-line interface.
 
   ```
   photon host enter-maintenance 40778c18-570b-479e-a92e-5801395376b9
-  ENTER_MAINTENANCE_MODE completed for 'host' entity 40778c18-570b-479e-a92e-5801395376b9
+  ENTER_MAINTENANCE_MODE completed for host entity 40778c18-570b-479e-a92e-5801395376b9
   ```
 
 1.  Perform your maintenance. There are two options here.
@@ -38,7 +38,7 @@ Examples are shown with the photon command-line interface.
 
     ```
     photon host exit-maintenance 40778c18-570b-479e-a92e-5801395376b9
-    EXIT_MAINTENANCE_MODE completed for 'host' entity 40778c18-570b-479e-a92e-5801395376b9
+    EXIT_MAINTENANCE_MODE completed for host entity 40778c18-570b-479e-a92e-5801395376b9
     ```
 
 Please note that you can only suspend a host if it's in the READY
