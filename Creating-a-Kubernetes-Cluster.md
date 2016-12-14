@@ -7,7 +7,7 @@ Deploying a Kubernetes cluster involves two main steps:  creating resources for 
 * Disks
 * Resource tickets
 
-# Requirements
+## Requirements
 
 Creating a Kubernetes cluster carries the following requirements: 
 
@@ -23,13 +23,13 @@ For information about photon commands, subcommands, and options, see the help fo
 	photon resource-ticket create --help
 	photon cluster create -h
 
-# Obtaining, Uploading, and Enabling the Kubernetes Image
+## Obtaining, Uploading, and Enabling the Kubernetes Image
 
 Download the Kubernetes image for Photon Controller from the following URL to the workstation on which you are running the Photon Controller command-line utility: 
 
 [https://github.com/vmware/photon-controller/releases](https://github.com/vmware/photon-controller/releases)
 
-The Kubernetes image is packaged as an OVA; it has a file name that looks like this, though the build number might be different: 
+The Kubernetes image is packaged as an OVA; it has a file name that looks like this, though the version and build numbers might be different: 
 
     kubernetes-1.4.3-pc-1.1.0-5de1cb7.ova
 
@@ -43,7 +43,7 @@ The upload takes a few minutes. When it finishes, enable the image by obtaining 
 	photon image list
 	photon deployment enable-cluster-type -k KUBERNETES -i <Kubernetes_image_ID>
 
-# Creating a Tenant and a Project
+## Creating a Tenant and a Project
 
 A tenant is a unit of administrative control allocated a pool of resources for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, gives it a pool of resources, and creates a project with a ticket to use all the resources in the pool.
 
@@ -53,7 +53,7 @@ A tenant is a unit of administrative control allocated a pool of resources for p
 	photon tenant set "plato"
 	photon project set "plato-prjt"
 
-# Creating Resources for Use in the Cluster
+## Creating Resources for Use in the Cluster
 
 The following sequence of commands provisions some resources for the cluster. For more information, see [Flavors](https://github.com/vmware/photon-controller/wiki/Flavors).
 
@@ -71,7 +71,7 @@ photon -n flavor create --name "cluster-other-vm" --kind "vm" --cost "vm 1 COUNT
 photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT"
 -->
 
-# Setting Up a Network for Use with the Cluster
+## Setting Up a Network for Use with the Cluster
 
 	photon network create --name "vm-network" -portgroups "VM Network" 
 
@@ -80,7 +80,7 @@ From the output of the `photon network create` command, note the network ID and 
 	photon network set-default <network_ID>
 
 
-# Creating the Kubernetes Cluster
+## Creating the Kubernetes Cluster
 
 You are now ready to create a Kubernetes cluster by running the following command. Replace the example IP addresses with those from your ESXi and network environments. The IP address for the `master-ip` option should contain the static IP address that you want to assign to the Kubernetes cluster. The `etcd` option should also contain a static IP address.
 
@@ -98,7 +98,7 @@ The `photon cluster create --help` command shows descriptions of the options' va
 	   --container-network 		CIDR representation of the container network, e.g. '10.2.0.0/16' (required for Kubernetes clusters)
 	   --etcd1 			Static IP address with which to create etcd node 1 (required for Kubernetes and Swarm clusters)
 
-# Checking the Cluster's Resources and Status
+## Checking the Cluster's Resources and Status
 
 After provisioning the cluster and its resources, you can log in to the Photon Controller web interface to check them out: 
 
@@ -123,9 +123,7 @@ And once you've reached the project, you can click `Clusters` and then click the
 
 To open the Kubernetes web interface in a browser, go to the  following URL:
 
-http://<ip-address-of-kubernetes-master>:8080
+	http://<ip-address-of-kubernetes-master>:8080
 
-Now you're ready to load and run an application in your Kubernetes cluster. 
-
-The next step is to [deploy an application](https://github.com/vmware/photon-controller/wiki/Deploy-Kubernetes#deploy-app-to-cluster) on the Kubernetes cluster.
+Now you're ready to load and run an application in your Kubernetes cluster. See [deploying an application](https://github.com/vmware/photon-controller/wiki/Deploy-Kubernetes#deploy-app-to-cluster) on the Kubernetes cluster.
 
