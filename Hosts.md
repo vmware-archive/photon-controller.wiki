@@ -31,19 +31,19 @@ Examples are shown with the Photon command-line interface.
 
 1.  Perform your maintenance. There are two options here.
   1. If you’re doing maintenance that could affect the version of software,
-  it’s best to delete the host from the system first. (`photon host delete ...`)
-  When you add the host back, it will reinstall the Photon Controller agent on
+  it’s best to delete the host from the system first with `photon host delete`.
+  When you add the host back in, the Photon Controller agent is reinstalled on
   the host.
-  1. If you’re doing smaller maintenance, perform the maintenance then exit maintenance mode:
+  1. If you’re doing smaller maintenance, perform the maintenance, and then exit maintenance mode:
 
     ```
     photon host exit-maintenance 40778c18-570b-479e-a92e-5801395376b9
     EXIT_MAINTENANCE_MODE completed for host entity 40778c18-570b-479e-a92e-5801395376b9
     ```
 
-Please note that you can only suspend a host if it's in the READY
-state, and you can enter maintenance mode for a host if it's in the
-suspended state and there are no VMs on the host. 
+You can only suspend a host if it's in the READY
+state, and you can enter maintenance mode for a host only if it's in the
+suspended state and there are no VMs on it.
 
 ## Host States
 1. ```CREATING``` Host is being created
