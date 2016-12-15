@@ -1,4 +1,4 @@
-To demonstrate the power of Photon Controller, this article takes you on a tour of system commands that culminates in running an application in a container on Kubernetes. 
+Setting up a Kubernetes cluster for a web application demonstrates the power of Kubernetes as a service on Photon Controller.  
 
 Deploying a Kubernetes cluster involves two main steps:  creating resources for a tenant and spinning them up into a cluster with the `photon cluster create` command. In Photon Controller, the following primitives are the building blocks of clusters: 
 
@@ -12,7 +12,7 @@ Deploying a Kubernetes cluster involves two main steps:  creating resources for 
 Creating a Kubernetes cluster carries the following requirements: 
 
 * A static IP address to assign as the master IP address of the cluster.
-* A static IP address for an etcd node in the cluster.
+* At least one static IP address for an etcd node in the cluster. For high availability of etcd, you'll need three static IP addresses. 
 * The [Kubernetes image](https://github.com/vmware/photon-controller/releases) for Photon Controller.
 
 The instructions assume that you are using a Linux workstation connected to a deployment of Photon Controller on ESXi. You can also use a Mac or Windows workstation, but you will have to adapt some of the commands to your operating system and environment.
@@ -25,7 +25,7 @@ For information about photon commands, subcommands, and options, see the help fo
 
 ## Obtaining, Uploading, and Enabling the Kubernetes Image
 
-Download the Kubernetes image for Photon Controller from the following URL to the workstation on which you are running the Photon Controller command-line utility: 
+Download the Kubernetes disk image for Photon Controller from the following URL to the workstation on which you are running the Photon Controller command-line utility: 
 
 [https://github.com/vmware/photon-controller/releases](https://github.com/vmware/photon-controller/releases)
 
@@ -35,7 +35,7 @@ The Kubernetes image is packaged as an OVA; it has a file name that looks like t
 
 Upload the the Kubernetes image to Photon Controller by running the following commands, replacing the variables with the IP address of the load balancer for the Photon Controller management plane:   
 
-	photon target set http://<mgt-ip-address>:9000
+	photon target set https://mgmt-ip-address:443
 	photon image create kubernetes-1.4.3-pc-1.1.0-5de1cb7.ova -n kube1 -i EAGER
 
 The upload takes a few minutes. When it finishes, enable the image by obtaining its ID with the `photon image list` command and using it to replace the variable in the `enable-cluster-type` command:
@@ -45,7 +45,7 @@ The upload takes a few minutes. When it finishes, enable the image by obtaining 
 
 ## Creating a Tenant and a Project
 
-A tenant is a unit of administrative control allocated a pool of resources for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, gives it a pool of resources, and creates a project with a ticket to use all the resources in the pool.
+A tenant is a unit of administrative control allocated a [quota](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects) for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, gives it a pool of resources, and creates a project with a ticket to use all the resources in the pool.
 
 	photon tenant create plato
 	photon resource-ticket create --tenant "plato" --name "plato-resources" --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
@@ -55,21 +55,26 @@ A tenant is a unit of administrative control allocated a pool of resources for p
 
 ## Creating Resources for Use in the Cluster
 
-The following sequence of commands provisions some resources for the cluster. For more information, see [Flavors](https://github.com/vmware/photon-controller/wiki/Flavors).
+The following command creates a flavor for a small VM that you'll use when you create the Kubernetes cluster.
+
+    photon flavor create --name cluster-small -k vm --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
+
+If you are setting up a Kubernetes cluster for production purposes in an environment without memory constraints, you can omit this command because Photon Controller includes default flavors for clusters: 
+
+* cluster-master-vm. Photon Controller supplies this flavor as the default for a Kubernetes master node.
+* cluster-other-vm, for etcd nodes. 
+* cluster-vm-disk, the default ephemeral disk for a Kubernetes cluster. 
+
+When you create a Kubernetes cluster, Photon Controller taps the default flavors unless you specify other flavors.
+
+## Creating Resources for Containerized Applications
+
+The following sequence of commands provisions some resources for applications. You can skip these commands if you want, but the resources they create might come in handy later when you deploy applications. For more information, see [Flavors](https://github.com/vmware/photon-controller/wiki/Flavors).
 
 	photon -n flavor create --name "vm-basic" --kind "vm" --cost "vm 1 COUNT, vm.cpu 2 COUNT, vm.memory 2 GB" 
 	photon -n flavor create --name "disk-eph" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT"
 	photon -n flavor create --name "disk-persist" --kind "persistent-disk" --cost "persistent-disk 1 COUNT"
 
-The following command creates a small VM that you'll use when you create the Kubernetes cluster. If you are setting up a Kubernetes cluster for production purposes in an environment without memory constraints, you can omit this command. 
-
-    photon flavor create --name cluster-small -k vm --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
-
-<!-- THESE are there by default, but if you somehow deleted them ...
-photon -n flavor create --name "cluster-master-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 4 COUNT, vm.memory 4 GB"
-photon -n flavor create --name "cluster-other-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
-photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT"
--->
 
 ## Setting Up a Network for Use with the Cluster
 
@@ -104,7 +109,7 @@ After provisioning the cluster and its resources, you can log in to the Photon C
 
     http://<ip-address-of-load-balancer-or-mgt->
 
-You can move through the web UI to examine the tenant who owns the project running Kubernetes: 
+Take a few moments to click through the web UI. Examine the tenant who owns the project running Kubernetes: 
 
 ![A Tenant in Photon Platform](images/tenant-plato.png)
 
@@ -125,5 +130,28 @@ To open the Kubernetes web interface in a browser, go to the  following URL:
 
 	http://<ip-address-of-kubernetes-master>:8080
 
-Now you're ready to load and run an application in your Kubernetes cluster. See [deploying an application](https://github.com/vmware/photon-controller/wiki/Deploy-Kubernetes#deploy-app-to-cluster) on the Kubernetes cluster.
+Now you're ready to load and run an application in your Kubernetes cluster. See [deploying Tomcat](https://github.com/vmware/photon-controller/wiki/Deploy-Kubernetes#deploy-app-to-cluster) on the Kubernetes cluster.
+
+
+## Troubleshooting 
+
+If the creation of the Kubernetes cluster failed, run the following command to clean up clusters that might be in an error state. 
+
+Keep in mind that this command deletes all your  clusters, so you should run it only if you are trying to deploy your first one: 
+
+	photon -n cluster list | awk '{print $1}' | xargs -n 1 photon -n cluster delete
+
+Another troubleshooting method is to log into the VMs that Photon Controller creates for the Kubernetes master and the etcd nodes. The default password for the root account is `changeme`. You should change it the first time you log in. 
+
+After logging in, examine the system's status and logs as well as the Docker networking configuration. 
+
+To delete a cluster to free up space for a new cluster in an environment with memory constraints, run this command: 
+
+	photon cluster delete <cluster_ID>
+
+If you mistakenly deleted Photon's default flavors for Kubernetes clusters, you can restore them by running the following commands as the system administrator: 
+
+	photon -n flavor create --name "cluster-master-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 4 COUNT, vm.memory 4 GB"
+	photon -n flavor create --name "cluster-other-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
+	photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT"
 

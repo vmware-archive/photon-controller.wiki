@@ -11,8 +11,9 @@
 -   Deploying Clusters
     -   [Preparing to Deploy Clusters](/vmware/photon-controller/wiki/Preparing-for-Cluster-Deployments)
     -   [Uploading Images](/vmware/photon-controller/wiki/Interacting-with-Photon-Controller)
-    -   [Creating a Kubernetes Cluster](/vmware/photon-controller/wiki/Deploy-Kubernetes)
-    -   [Commands for Managing Clusters](/vmware/photon-controller/wiki/Interacting-with-Clusters)
+    -   [Creating a Kubernetes Cluster](/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster)
+    -   [Deploying Tomcat on Kubernetes](/vmware/photon-controller/wiki/Deploy-Kubernetes)
+   -   [Commands for Managing Clusters](/vmware/photon-controller/wiki/Interacting-with-Clusters)
 -   Administration and Operations
     -   [Command-Line Cheat Sheet](/vmware/photon-controller/wiki/Command-Line-Cheat-Sheet) | [PDF](https://vmware.github.io/photon-controller/assets/files/command-line-cheat-sheet.pdf)
     -   [Overview of Commands](https://github.com/vmware/photon-controller-cli#example-usage)
