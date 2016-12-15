@@ -15,6 +15,7 @@
     -   [Commands for Managing Clusters](/vmware/photon-controller/wiki/Interacting-with-Clusters)
 -   Administration and Operations
     -   [Command-Line Cheat Sheet](/vmware/photon-controller/wiki/Command-Line-Cheat-Sheet) | [PDF](https://vmware.github.io/photon-controller/assets/files/command-line-cheat-sheet.pdf)
+    -   [Overview of Photon Commands](https://github.com/vmware/photon-controller-cli#example-usage)
     -   [Understanding Authentication](/vmware/photon-controller/wiki/Authentication)
     -   [Authorization Model](/vmware/photon-controller/wiki/Authorization-Model)
     -   [Finding the Lightwave Container](/vmware/photon-controller/wiki/Determine-Lightwave-Host)
