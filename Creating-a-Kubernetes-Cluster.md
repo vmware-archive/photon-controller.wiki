@@ -87,7 +87,7 @@ You are now ready to create a Kubernetes cluster by running the following comman
     photon cluster create -n kube-socrates -k KUBERNETES --master-ip 203.0.113.208 --etcd1 203.0.113.209 --container-network 10.2.0.0/16 --dns 203.0.113.1 --gateway 203.0.113.253 --netmask 255.255.0.0 -c 1 --vm_flavor cluster-small 
 
 
-The `photon cluster create --help` command shows descriptions of the options' values. Here's an truncated sample of its output: 
+The `photon cluster create --help` command shows descriptions of the options' values. Here's a truncated sample of its output: 
 
 	   --name, -n 			Cluster name
 	   --type, -k 			Cluster type (accepted values are KUBERNETES, MESOS, or SWARM)
