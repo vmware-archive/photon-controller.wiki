@@ -96,7 +96,7 @@ The `photon cluster create --help` command shows descriptions of the options' va
 	   --netmask 			VM network netmask
 	   --master-ip 			Kubernetes master IP address (required for Kubernetes clusters)
 	   --container-network 		CIDR representation of the container network, e.g. '10.2.0.0/16' (required for Kubernetes clusters)
-	   --etcd1 			Static IP address with which to create etcd node 1 (required for Kubernetes and Swarm clusters)
+	   --etcd1 			Static IP address with which to create etcd node 1 (required for Kubernetes  clusters)
 
 ## Checking the Cluster's Resources and Status
 
@@ -108,11 +108,11 @@ You can move through the web UI to examine the tenant who owns the project runni
 
 ![A Tenant in Photon Platform](images/tenant-plato.png)
 
-In the list of projects, you can click the tenant's project to view information about it: 
+In the list of the tenant's projects, you can click a project to view information about it: 
 
 ![A Project in Photon Platform](images/project-plato.png)
 
-And once you've reached the project, you can click `Clusters` and then click the name of a cluster to view its settings: 
+And once you've reached the project, you can click `Clusters` and then click the name of a cluster to see its settings: 
 
 ![A Kubernetes Cluster](images/kube1-cluster.png)
 
