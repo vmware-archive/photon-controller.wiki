@@ -3,7 +3,7 @@ Photon Controller in your environment. Additional templates and explanations of 
 
 
 # Base Template
-This is a minimal template for deployment of Photon Controller.
+Here is a minimal template to deploy Photon Controller:
 
 ```
 hosts:
@@ -25,7 +25,7 @@ hosts:
     usage_tags:
       - CLOUD
 deployment:
-  resume_system: false
+  resume_system: true
   image_datastores:
     - nfs
   auth_enabled: false
@@ -34,16 +34,7 @@ deployment:
   use_image_datastore_for_vms: true
   loadbalancer_enabled: true
 ```
-**Important**: If you are using the deployment config for a brand new standalone deployment (i.e. not doing an upgrade)
-set the **"resume_system"** parameter above to **"true"**.
-
-If you forgot then the same can be achieved by executing the following CLI command:
-
-```
-photon deployment resume_system {id}
-```
-
-Below is a table that describes the various parameters that you can define in
+Here is a table that describes the parameters that you can define in
 the *metadata* leaf:
 
 Metadata                        | Description
