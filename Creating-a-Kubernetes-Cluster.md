@@ -9,7 +9,7 @@ Deploying a Kubernetes cluster involves two main steps:  creating resources for 
 
 ## Requirements
 
-Creating a Kubernetes cluster carries the following requirements: 
+Creating a Kubernetes cluster carries several  requirements: 
 
 * A static IP address to assign as the master IP address of the cluster.
 * At least one static IP address for an etcd node in the cluster. For high availability of etcd, you'll need three static IP addresses. 
