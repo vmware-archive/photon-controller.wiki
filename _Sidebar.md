@@ -32,6 +32,7 @@
     -   [Replicating Images in Datastores](/vmware/photon-controller/wiki/Datastores)
     -   [Creating Flavors](/vmware/photon-controller/wiki/Flavors)
     -   [Working with Virtual Machines](/vmware/photon-controller/wiki/Working-with-Virtual-Machines)
+    -   [Producing a Photon OS VM](/vmware/photon-controller/wiki/Using-Photon-OS)
     -   [Performing Host Maintenance](/vmware/photon-controller/wiki/Hosts)
     -   [Configuring Your Own Load Balancer](/vmware/photon-controller/wiki/Load-Balancer)
     -   [Troubleshooting](/vmware/photon-controller/wiki/Troubleshooting)
