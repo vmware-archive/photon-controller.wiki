@@ -130,10 +130,114 @@ To open the Kubernetes web interface in a browser, go to the  following URL:
 
 	http://<ip-address-of-kubernetes-master>:8080
 
-Now you're ready to load and run an application in your Kubernetes cluster. See [deploying Tomcat](https://github.com/vmware/photon-controller/wiki/Deploy-Kubernetes#deploy-app-to-cluster) on the Kubernetes cluster.
+Now you're ready to load and run an application in your Kubernetes cluster. 
+
+## Deploying the nginx Web Server
+
+Now that you've got a Kubernetes cluster up and running on Photon Controller, you can run a application as a service. This  example deploys an nginx web server to demonstrate how to launch an application. 
+
+You'll need the Kubernetes command-line interface, `kubectl`, which you can quickly download from the Photon Platform web interface: 
+
+![Install kubectl](images/kube-get-cli.png)
+
+After you download it, install it by changing its mode bits so that it is executable and then moving it to `/usr/local/bin/photon`. Here's an example: 
+
+	cd ~/Downloads/
+	chmod +x kubectl 
+	sudo mv kubectl /usr/local/bin/photon
+
+Here's a quick trick to create a Kubernetes configuration file to simplify the commands that you will run: 
+ 
+	kubectl config set-cluster default --server=http://<ip-address-of-kubernetes-master>:8080
+	kubectl config set-context default --cluster=default
+	kubectl config use-context default
+
+Check your nodes' status. You can now omit the `server` option in the commands because the default is set: 
+ 
+	kubectl get nodes
+	NAME            STATUS    AGE
+	198.51.36.6     Ready     25d
+	198.51.45.117   Ready     25d
+
+You're now ready to deploy the nginx web server. Copy the following block of code into a file named `nginx.yml`. The code block contains the configuration for running the nginx web server on Kubernetes. 
+
+	apiVersion: v1
+	kind: Service
+	metadata:
+	  name: nginx-demo-service
+	  labels:
+	    app: nginx-demo
+	spec:
+	  type: NodePort
+	  ports:
+	  - port: 80
+	    protocol: TCP
+	    name: http
+	  selector:
+	    app: nginx-demo
+	---
+	apiVersion: v1
+	kind: ReplicationController
+	metadata:
+	  name: nginx-demo
+	spec:
+	  replicas: 3
+	  template:
+	    metadata:
+	      labels:
+	        app: nginx-demo
+	    spec:
+	      containers:
+	      - name: nginx-demo
+	        image: nginx
+	        ports:
+	        - containerPort: 80
+
+Run the following command to create the nginx service on the Kubernetes cluster; you might need to modify the path the YAML file if it's not in your current working directory:  
+
+	kubectl create -f nginx.yml
+	
+	service "nginx-demo-service" created
+	replicationcontroller "nginx-demo" created
+
+Now view the services running on the cluster: 
+
+	kubectl get svc
+	NAME                 CLUSTER-IP   EXTERNAL-IP   PORT(S)     AGE
+	kubernetes           10.0.0.1     <none>        443/TCP     3d
+	nginx-demo-service   10.0.0.202   <nodes>       80/TCP      5h
+
+Finally, run the following command to obtain the `NodePort` on which the nginx web service is exposed as a service: 
+
+	kubectl describe svc nginx-demo-service
+
+	Name:			nginx-demo-service
+	Namespace:		default
+	Labels:			app=nginx-demo
+	Selector:		app=nginx-demo
+	Type:			NodePort
+	IP:			10.0.0.202
+	Port:			http	80/TCP
+	NodePort:		http	30786/TCP
+	Endpoints:		10.2.100.7:80,10.2.100.8:80,10.2.100.9:80 + 3 more...
+	Session Affinity:	None
+
+You can also see the nginx workload running in the Kubernetes web interface: 
+
+![Kubernetes Workloads](images/kube-demo.png)
 
 
-## Troubleshooting 
+That's it. Now you can connect to the nginx web server by launching a web browser and pointing it at the IP address of the Kubernetes master plus the `NodePort` on which the service is running, which is `30786` in this case: 
+
+	http://203.0.113.208:30786
+
+You should see the nginx welcome screen: 
+
+![nginx Welcome Screen](images/nginx-welcome.png)
+
+
+
+## Troubleshooting Cluster Creation
 
 If the creation of the Kubernetes cluster failed, run the following command to clean up clusters that might be in an error state. 
 
@@ -154,4 +258,8 @@ If you mistakenly deleted Photon's default flavors for Kubernetes clusters, you 
 	photon -n flavor create --name "cluster-master-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 4 COUNT, vm.memory 4 GB"
 	photon -n flavor create --name "cluster-other-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
 	photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT"
+
+## Related
+
+[Deploying Tomcat](https://github.com/vmware/photon-controller/wiki/Deploy-Kubernetes#deploy-app-to-cluster) on a Kubernetes cluster.
 
