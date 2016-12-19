@@ -179,15 +179,6 @@ To configure the DHCP server, you will need to create a dedicated virtual networ
 
 * Note: the ESXi host that contains your DHCP server cannot be reused as a Photon Controller CLOUD host.
 
-### Deploy DHCP Server
-
-Download the `dhcp-ova.ova` image file from the Photon Controller GitHub [downloads page](https://github.com/vmware/photon-controller/releases) to deploy the DHCP server. Deploy the OVA file to an ESXi host. VMware recommends that you deploy the DHCP server on a separate host, though you can share the same host on which NSX Manager is installed.
-
-
-Once deployed, before powering on the DHCP server, you need to add a CD-ROM to the VM and attach the `seed-dhcp-vm.iso` file to the CD-ROM. You can obtain the seed ISO on the Photon Controller [downloads page](https://github.com/vmware/photon-controller/releases). If you did not add a CD-ROM and attach the seed ISO when you deployed the OVA, you can power off the DHCP server, add a CD-ROM drive to the VM, attach the seed ISO to it, and then power on the VM again. 
-
-The seed ISO automatically configures the VM’s network settings and starts the daemon services. By default the private IP address of the DHCP server is set to 192.168.1.1. If you want a different private IP, you can log into the DHCP server VM, modify `/etc/systemd/network/10-static-<interface>.network`, and restart the network interface.
-
 
 
 ### Create DHCP Server Virtual Network
@@ -199,13 +190,6 @@ To create a logical switch, click Switches -> Add. For example:
 
 
 ![image](images/nsx-image07.png)
-
-
-
-Create a logical switch port to connect the DHCP server (the Attachment ID here is an example, it is your VM’s location ID):
-
-
-![image](images/nsx-image04.png)
 
 
 
@@ -232,6 +216,15 @@ You will need to enable route advertisement so that other Tier-1 routers can rea
 
 
 Finally, create the NAT rules to map the public IP address to the private IP address. You will create a DNAT rule that maps your DHCP server's private IP address (Translated IP) to its public IP address (Destination IP).You will also create a SNAT rule that is the reserve of the DNAT rule (private IP address as Source IP and public IP address as Translated IP). Note that you will need to configure your physical router’s routing table. The routing table needs to route traffic to the public IP address through the VLAN IP address you configured in the previous [Connect Tier-0 Router to External Network] section. 
+
+### Deploy DHCP Server
+
+Download the `dhcp-ova.ova` image file from the Photon Controller GitHub [downloads page](https://github.com/vmware/photon-controller/releases) to deploy the DHCP server. Deploy the OVA file to an ESXi host. VMware recommends that you deploy the DHCP server on a separate host, though you can share the same host on which NSX Manager is installed. Note that during the deployment step for setting up the vnic of the DHCP VM, you should choose the NSX logical switch from the drop-down menu to connect the vnic.
+
+
+Once deployed, before powering on the DHCP server, you need to add a CD-ROM to the VM and attach the `seed-dhcp-vm.iso` file to the CD-ROM. You can obtain the seed ISO on the Photon Controller [downloads page](https://github.com/vmware/photon-controller/releases). If you did not add a CD-ROM and attach the seed ISO when you deployed the OVA, you can power off the DHCP server, add a CD-ROM drive to the VM, attach the seed ISO to it, and then power on the VM again. 
+
+The seed ISO automatically configures the VM’s network settings and starts the daemon services. By default the private IP address of the DHCP server is set to 192.168.1.1. If you want a different private IP, you can log into the DHCP server VM, modify `/etc/systemd/network/10-static-<interface>.network`, and restart the network interface.
 
   
 
