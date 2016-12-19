@@ -1,6 +1,31 @@
-Setting up a Kubernetes cluster for a web application demonstrates the power of Kubernetes as a service on Photon Controller.  
+#### Table of Contents
 
-Deploying a Kubernetes cluster involves two main steps:  creating resources for a tenant and spinning them up into a cluster with the `photon cluster create` command. In Photon Controller, the following primitives are the building blocks of clusters: 
+-   [Introduction](#introduction)
+-   [Requirements](#requirements)
+-   [Obtaining, Uploading, and Enabling the Kubernetes
+    Image](#obtaining-uploading-and-enabling-the-kubernetes-image)
+-   [Creating a Tenant and a Project](#creating-a-tenant-and-a-project)
+-   [Creating Resources for Use in the
+    Cluster](#creating-resources-for-use-in-the-cluster)
+-   [Creating Resources for Containerized
+    Applications](#creating-resources-for-containerized-applications)
+-   [Setting Up a Network for Use with the
+    Cluster](#setting-up-a-network-for-use-with-the-cluster)
+-   [Creating the Kubernetes Cluster](#creating-the-kubernetes-cluster)
+-   [Checking the Cluster's Resources and
+    Status](#checking-the-clusters-resources-and-status)
+-   [Opening the Kubernetes
+    Dashboard](#opening-the-kubernetes-dashboard)
+-   [Deploying the nginx Web Server](#deploying-the-nginx-web-server)
+-   [Troubleshooting Cluster
+    Creation](#troubleshooting-cluster-creation)
+-   [Related](#related)
+
+## Introduction
+
+Setting up a Kubernetes cluster for a web application demonstrates the power of Kubernetes as a service.  
+
+Deploying a Kubernetes cluster involves two main steps:  creating resources for a tenant and spinning them up into a cluster with the `photon cluster create` command. On Photon Controller, the following primitives are the building blocks of clusters: 
 
 * Images
 * Virtual machines
@@ -9,7 +34,7 @@ Deploying a Kubernetes cluster involves two main steps:  creating resources for 
 
 ## Requirements
 
-Creating a Kubernetes cluster carries several  requirements: 
+A Kubernetes cluster carries several  requirements: 
 
 * A static IP address to assign as the master IP address of the cluster.
 * At least one static IP address for an etcd node in the cluster. For high availability of etcd, you'll need three static IP addresses. 
@@ -43,7 +68,7 @@ The upload takes a few minutes. When it finishes, enable the image by obtaining 
 	photon image list
 	photon deployment enable-cluster-type -k KUBERNETES -i <Kubernetes_image_ID>
 
-## Creating a Tenant and a Project
+## Creating a Tenant and a Project for the Cluster
 
 A tenant is a unit of administrative control allocated a [quota](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects) for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, gives it a pool of resources, and creates a project with a ticket to use all the resources in the pool.
 
@@ -59,10 +84,10 @@ The following command creates a flavor for a small VM that you'll use when you c
 
     photon flavor create --name cluster-small -k vm --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
 
-If you are setting up a Kubernetes cluster for production purposes in an environment without memory constraints, you can omit this command because Photon Controller includes default flavors for clusters: 
+If you are setting up a Kubernetes cluster for production purposes in an environment without memory constraints, you can omit this command because Photon Controller includes the following default flavors for clusters: 
 
 * cluster-master-vm. Photon Controller supplies this flavor as the default for a Kubernetes master node.
-* cluster-other-vm, for etcd nodes. 
+* cluster-other-vm, for etcd nodes.
 * cluster-vm-disk, the default ephemeral disk for a Kubernetes cluster. 
 
 When you create a Kubernetes cluster, Photon Controller taps the default flavors unless you specify other flavors.
@@ -78,6 +103,8 @@ The following sequence of commands provisions some resources for applications. Y
 
 ## Setting Up a Network for Use with the Cluster
 
+Finally, make a network for the cluster and set it as the default: 
+
 	photon network create --name "vm-network" -portgroups "VM Network" 
 
 From the output of the `photon network create` command, note the network ID and then use it to set the default network in the following command:
@@ -91,6 +118,7 @@ You are now ready to create a Kubernetes cluster by running the following comman
 
     photon cluster create -n kube-socrates -k KUBERNETES --master-ip 203.0.113.208 --etcd1 203.0.113.209 --container-network 10.2.0.0/16 --dns 203.0.113.1 --gateway 203.0.113.253 --netmask 255.255.0.0 -c 1 --vm_flavor cluster-small 
 
+The `cluster create` command prompts you for several inputs. You can press `Enter` to accept the defaults and type `1` to for a worker node, or you can specify the options that you want.
 
 The `photon cluster create --help` command shows descriptions of the options' values. Here's a truncated sample of its output: 
 
@@ -159,7 +187,9 @@ Check your nodes' status. You can now omit the `server` option in the commands b
 	198.51.36.6     Ready     25d
 	198.51.45.117   Ready     25d
 
-You're now ready to deploy the nginx web server. Copy the following block of code into a file named `nginx.yml`. The code block contains the configuration for running the nginx web server on Kubernetes. 
+You're now ready to deploy the nginx web server as a [service](http://kubernetes.io/docs/user-guide/services/). Copy the following block of code into a file named `nginx.yml`. The code block contains the configuration for running the nginx web server on Kubernetes. 
+
+By setting the `type` field to `NodePort`, this YAML file instructs the Kubernetes master to allocate a port from the default node port range of 30000 to 32767. Each node proxies the same port to your service. A node port exposes a node's IP address; for more information, see the [Kubernetes documentation](http://kubernetes.io/docs/user-guide/services/). 
 
 	apiVersion: v1
 	kind: Service
@@ -207,7 +237,7 @@ Now view the services running on the cluster:
 	kubernetes           10.0.0.1     <none>        443/TCP     3d
 	nginx-demo-service   10.0.0.202   <nodes>       80/TCP      5h
 
-Finally, run the following command to obtain the `NodePort` on which the nginx web service is exposed as a service: 
+Finally, run the following command to obtain the `NodePort` on which the nginx web service is exposed as a service:
 
 	kubectl describe svc nginx-demo-service
 
