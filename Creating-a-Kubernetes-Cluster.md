@@ -16,7 +16,7 @@
     Status](#checking-the-clusters-resources-and-status)
 -   [Opening the Kubernetes
     Dashboard](#opening-the-kubernetes-dashboard)
--   [Deploying the nginx Web Server](#deploying-the-nginx-web-server)
+-   [Deploying an nginx Web Server](#deploying-an-nginx-web-server)
 -   [Troubleshooting Cluster
     Creation](#troubleshooting-cluster-creation)
 -   [Related](#related)
@@ -160,7 +160,7 @@ To open the Kubernetes web interface in a browser, go to the  following URL:
 
 Now you're ready to load and run an application in your Kubernetes cluster. 
 
-## Deploying the nginx Web Server
+## Deploying an nginx Web Server
 
 Now that you've got a Kubernetes cluster up and running on Photon Controller, you can run a application as a service. This  example deploys an nginx web server to demonstrate how to launch an application. 
 
