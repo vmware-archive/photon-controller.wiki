@@ -40,9 +40,9 @@ A Kubernetes cluster carries several  requirements:
 * At least one static IP address for an etcd node in the cluster. For high availability of etcd, you'll need three static IP addresses. 
 * The [Kubernetes image](https://github.com/vmware/photon-controller/releases) for Photon Controller.
 
-The instructions assume that you are using a Linux workstation connected to a deployment of Photon Controller on ESXi. You can also use a Mac or Windows workstation, but you will have to adapt some of the commands to your operating system and environment.
+The instructions assume that you are using a Linux workstation with the Photon Controller CLI connected to a deployment of Photon Controller on ESXi. You can also use a Mac or Windows workstation with the Photon Controller CLI installed, but you will have to adapt some of the commands to your operating system and environment.
 
-For information about photon commands, subcommands, and options, see the help for the Photon CLi on your Linux workstation; examples: 
+For information about photon commands, subcommands, and options, see the help for the Photon Controller CLi on your Linux workstation; examples: 
 
 	photon --help
 	photon resource-ticket create --help
@@ -164,11 +164,11 @@ Now you're ready to load and run an application in your Kubernetes cluster.
 
 Now that you've got a Kubernetes cluster up and running on Photon Controller, you can run a application as a service. This  example deploys an nginx web server to demonstrate how to launch an application. 
 
-You'll need the Kubernetes command-line interface, `kubectl`, which you can quickly download from the Photon Platform web interface: 
+You'll need the Kubernetes command-line interface, `kubectl`, which you can quickly download through the Photon Platform web interface: 
 
 ![Install kubectl](images/kube-get-cli.png)
 
-After you download it, install it by changing its mode bits so that it is executable and then moving it to `/usr/local/bin/photon`. Here's an example: 
+After you download `kubectl`, install it by changing its mode bits so that it is executable and then moving it to `/usr/local/bin/photon`. Here's an example: 
 
 	cd ~/Downloads/
 	chmod +x kubectl 
@@ -180,7 +180,7 @@ Here's a quick trick to create a Kubernetes configuration file to simplify the c
 	kubectl config set-context default --cluster=default
 	kubectl config use-context default
 
-Check your nodes' status. You can now omit the `server` option in the commands because the default is set: 
+Now you can quickly check your nodes' status, and you can  omit the `server` option in the commands because the default is set: 
  
 	kubectl get nodes
 	NAME            STATUS    AGE
