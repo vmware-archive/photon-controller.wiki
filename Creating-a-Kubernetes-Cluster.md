@@ -168,11 +168,11 @@ You'll need the Kubernetes command-line interface, `kubectl`, which you can quic
 
 ![Install kubectl](images/kube-get-cli.png)
 
-After you download `kubectl`, install it by changing its mode bits so that it is executable and then moving it to `/usr/local/bin/photon`. Here's an example: 
+After you download `kubectl`, install it by changing its mode bits so that it is executable and then moving it to `/usr/local/bin`. Here's an example: 
 
 	cd ~/Downloads/
 	chmod +x kubectl 
-	sudo mv kubectl /usr/local/bin/photon
+	sudo mv kubectl /usr/local/bin
 
 Here's a quick trick to create a Kubernetes configuration file to simplify the commands that you will run: 
  
