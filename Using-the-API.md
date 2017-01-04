@@ -39,14 +39,16 @@ We recommend accessing the API through a load-balancer. If you use the default
 HAProxy load balancer included with Photon Controller, the API may be on one of
 two ports:
 
-**Port 443**: The port used when authentication is in place. Authentication is recommended for all deployments. 
+**Port 443**: The port used when authentication is in place. Authentication is recommended for all deployments.
+
+
 **Port 9000**: The port used when there is no authentication. Do not use this insecure method of connecting to the API in a production environment. 
 
 ### Authentication
 
 #### Lightwave
 Photon Controller uses [Lightwave](https://github.com/vmware/lightwave) for
-authentication; see the instructions on how to [set up Lightwave](Authentication).
+authentication; see the instructions on how to [configure Lightwave](Authentication).
 
 #### Tokens
 Almost all API calls require authentication tokens. (For the exceptions, see above.)

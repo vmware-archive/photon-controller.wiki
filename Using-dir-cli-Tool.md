@@ -1,17 +1,20 @@
 Once you've [found](determine-lightwave-host) your Lightwave container, you
-must enter the container so that you can administer the Lightwave instance via
+must enter the container so that you can administer the Lightwave instance by using
 the `dir-cli` tool.
 
-# Using Lightwave dir-cli Utility
-The `dir-cli` tool gives you access to create users, tenants and groups,
-discussed in other wiki pages in details. Here's how to gain access to the
+The `dir-cli` tool lets you create users, tenants and groups. Here's how to gain access to the
 tool:
 
-* SSH into your management VM running Lightwave: `ssh
-root@<mgmt_vm_with_lightwave>`
-    * the username is esxcloud, password is `vmware`
-* Attach a shell to your container: `docker exec -ti Lightwave /bin/bash`
-* Navigate to the Lightwave tools directory: `cd /opt/vmware/bin`
+First, establish an SSH connection to the Photon Controller management VM running Lightwave. The default username is `esxcloud` and the default password, `vmware`.
 
-You'll be able to access the `dir-cli` tool in the `/opt/vmware/bin` directory
-in the subsequent steps below.
+	ssh esxcloud@<mgmt_vm_with_lightwave>
+
+Second, attach a shell to the container: 
+
+	docker exec -ti Lightwave /bin/bash
+
+Third, go to the directory that contains the Lightwave `dir-cli` tool: 
+
+	cd /opt/vmware/bin
+
+You can now run `dir-cli` commands; see [Authentication](Authentication#configuring-authentication).
