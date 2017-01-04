@@ -1,4 +1,3 @@
-# Images
 An image represents a category of virtual machine or disk. You can create an
 image by uploading an OVA or VMDK file to the system's shared image
 store. You can also create an image by capturing an instance of a powered-off
@@ -11,19 +10,19 @@ virtual machine or disk consumes. Before you can use a VM or disk image,
 a system administrator must create one or more flavors of the right
 kind.
 
-## Creating Images
-As described in [preparing for cluster
-deployments](preparing-for-cluster-deployments), here's how to create an image:
+### Creating Images
+
+Here's how to create an image:
 
 	photon image create <image_filename> -n <image_name> -i <image_type>
 
-## Verifying Upload
-You can verify the image was uploaded properly by examining the output of
+### Verifying Upload
+You can verify the image was uploaded properly by examining the output of the following command: 
 
 	photon image list
 
 
-## Uploading an OVA File to Create an Image 
+### Uploading an OVA File to Create an Image 
 
 One way to create a new image is by uploading an OVA file. In the following command, replace replicationType with `ON_DEMAND` or `EAGER`. 
 
@@ -37,14 +36,18 @@ When Photon Controller uploads an image, it returns an ID for it. You can append
 
 	photon image show 96cd7af4-f1d0-45ea-8ed1-e18bef6c05ca
 
-## Creating an Image from a VM
+### Creating an Image from a VM
 
 Here's an example of how you can create an image from a powered-off VM. First, stop the VM from which you want to create an image: 
 
 	photon vm stop 96cd7af4-f1d0-45ea-8ed1-e18bef6c05ca
-	photon vm create_image bac117cb-fc32-46e0-abcd-999199c6b6d5 -n image-1 -r ON_DEMAND
 
-## Deleting an Image
+And then create the image: 
+
+	photon vm create-image 96cd7af4-f1d0-45ea-8ed1-e18bef6c05ca 
+	-n image-1 -r ON_DEMAND
+
+### Deleting an Image
 
 You can delete an image if you belong to a security group that gives you permission to do so.
 

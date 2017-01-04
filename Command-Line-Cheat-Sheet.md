@@ -43,7 +43,7 @@ Here's the output of `photon -h`:
 
 **Replacing variables in commands:** Many of the commands in this cheat sheet contain `<variables>` that you must replace.  Commands containing variables are often immediately followed by examples with the variables replaced. 
 
-#### Setting Targets and Logging In
+### Setting Targets and Logging In
 
 Find the load balancer's IP address: 
 
@@ -62,7 +62,7 @@ Check the system's status:
 
 	photon system status
 
-#### Images
+### Images
 
 Upload an image: 
 
@@ -79,7 +79,7 @@ Create an image, list all your images, show information about an image, and then
 	photon image delete <image-ID>
 	photon image delete 96cd7af4-f1d0-45ea-8ed1-e18bef6c05ca
 
-#### Tenants and Projects
+### Tenants and Projects
 
 Here are some of the commands for managing tenants and resource tickets: 
 
@@ -100,7 +100,7 @@ Here are some examples:
 	photon tenant set "plato"
 	photon project set "plato-prjt"
 
-#### Flavors and Disks
+### Flavors and Disks
 
 Here are examples of how to provision resources for virtual machines or clusters with `photon flavor create`:
 
@@ -109,12 +109,12 @@ Here are examples of how to provision resources for virtual machines or clusters
 	photon -n flavor create --name "disk-persist" --kind "persistent-disk" --cost "persistent-disk 1 COUNT"
 	photon -n flavor create --name "my-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
 
-#### Virtual Machines and Disks
+### Virtual Machines and Disks
 
 Stop a VM by its ID and create a new image from it: 
 
 	photon vm stop bac117cb-fc32-46e0-abcd-999199c6b6d5
-	photon vm create_image bac117cb-fc32-46e0-abcd-999199c6b6d5 -n image-1 -r ON_DEMAND
+	photon vm create-image bac117cb-fc32-46e0-abcd-999199c6b6d5 -n image-1 -r ON_DEMAND
 
 More examples of creating a VM:  
 
@@ -160,7 +160,7 @@ Operate a VM by citing its ID:
 	photon vm suspend bac117cb-fc32-46e0-abcd-999199c6b6d5
 	photon vm resume bac117cb-fc32-46e0-abcd-999199c6b6d5
 
-#### Clusters
+### Clusters
 
 Here are examples of how to establish resources for a Kubernetes cluster: 
 
@@ -192,7 +192,7 @@ Delete it:
 
 	photon cluster delete <cluster-ID>
 
-#### Availability Zones
+### Availability Zones
 
 Create an availability zone, set it as the default, and create a VM in it: 
 
@@ -203,7 +203,7 @@ Create an availability zone, set it as the default, and create a VM in it:
 
 
 
-#### Authentication
+### Authentication
 
 View your token: 
 

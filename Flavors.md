@@ -1,4 +1,3 @@
-# Flavors
 A flavor is a named collection of _costs_ for a VM or disk image. 
 Flavors are closely related to [resource tickets](Tenants,-Resource-Tickets,-and-Projects):
 The costs that a flavor specifies are subtracted from the total allocation in 
@@ -6,17 +5,17 @@ the resource ticket you are using.
 
 To create VM or disk, you must specify both an image and a flavor.
 
-## Types of flavors
+### Types of flavors
 
 There are three types of flavors:
 
-* *vm*: A VM flavor specifies the costs in creating a VM
-* *ephemeral-disk*: Ephemeral disks are used for your boot disks when creating a vM
+* *vm*: A VM flavor specifies the costs in creating a VM.
+* *ephemeral-disk*: Ephemeral disks are used for your boot disks when creating a VM.
 * *persistent-disk*: Persistent disks can be attached to your VMs and can persist after a VM is removed.
 
-## Flavor Costs
+### Flavor Costs
 
-You can make any set of costs for a flavor that you want to, as long as you follow some rules:
+You can make any set of costs for a flavor that you want as long as you follow some rules:
  
 * A single cost is a number (fractional numbers are allowed) and a unit. Units can be B, KB, MB, GB (for size) or COUNT (for totals).
  
@@ -32,7 +31,7 @@ You can make any set of costs for a flavor that you want to, as long as you foll
  
 * Disk flavors must not specify the capacity: this is calculated from the size of the boot disk image or the size of the disk that is created.
 
-## Creating Flavors
+### Creating Flavors
 
 You create flavors by using the `photon flavor create` command.  You'll be
 prompted for a few details.
@@ -56,7 +55,7 @@ Limit 3 (ENTER to finish)
 Key: 
 Creating flavor: 'tiny', Kind: 'vm'
 
-Please make sure limits below are correct: 
+Please make sure the limits below are correct: 
 1: vm.cpu, 1, COUNT
 2: vm.memory, 512, MB
 Are you sure [y/n]? y
@@ -64,7 +63,7 @@ Using target 'https://10.18.155.101:443'
 Created flavor ID: d168da40-71d2-4ccf-ac94-eda8fa3b081c 
 ```
 
-## List All Flavors
+### List All Flavors
 You can list all flavors configured on the system; abridged example: 
 
 ```
@@ -76,7 +75,7 @@ d168da40-71d2-4ccf-ac94-eda8fa3b081c  tiny        vm              vm.cpu 1 COUNT
 Total: 6
 ```
 
-## Show Flavor Details
+### Show Flavor Details
 To see details about the flavor, run the `photon flavor show <id>` command:
 
 ```
@@ -89,7 +88,7 @@ Flavor ID: d168da40-71d2-4ccf-ac94-eda8fa3b081c
   State: READY
 ```
 
-## Create Cluster with New Flavor
+### Create Cluster with New Flavor
 If you want to shrink the instances that make up your Mesos cluster.
 After going through the process of [creating](#creating-flavors) your new
 flavor, re-create the cluster using the new sizing.
