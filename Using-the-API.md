@@ -1,5 +1,3 @@
-# Using the Photon Controller API
-
 This document describes how to use the Photon Controller API. This is a RESTful
 API.
 
