@@ -10,7 +10,7 @@
     -   [Installing on VMware Workstation](/vmware/photon-controller/wiki/Workstation-Installation)
 -   Deploying Clusters
     -   [Preparing to Deploy Clusters](/vmware/photon-controller/wiki/Preparing-for-Cluster-Deployments)
-    -   [Uploading Images](/vmware/photon-controller/wiki/Interacting-with-Photon-Controller)
+    -   [Uploading Images](/vmware/photon-controller/wiki/Uploading-Images)
     -   [Creating a Kubernetes Cluster](/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster)
     -   [Deploying Tomcat on Kubernetes](/vmware/photon-controller/wiki/Deploy-Kubernetes)
    -   [Commands for Managing Clusters](/vmware/photon-controller/wiki/Interacting-with-Clusters)
@@ -41,7 +41,7 @@
     -   [NSX](/vmware/photon-controller/wiki/Setting-Up-NSX)
 -   API
     -   [API Documentation](/vmware/photon-controller/wiki/API-Documentation)
-    -   [Using the API](/vmware/photon-controller/wiki/API)
+    -   [Using the API](/vmware/photon-controller/wiki/Using-the-API)
     -   [Rest API Methods](https://vmware.github.io/photon-controller/assets/files/api-methods.html)
     -   [API Operations](https://vmware.github.io/photon-controller/assets/files/api-operations.html)
 -   Information for Developers
