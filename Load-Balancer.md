@@ -1,22 +1,20 @@
-# Load Balancers
+If you do not use Photon Controller's load balancer (HAProxy), you might want to set up your own. Here is some information for
+you.
 
-If you do not use our provided load balancer (HAProxy), you may wish
-to configure your own load balancer. Here is some information for
-you. 
+### Ports
 
-## Ports used
+**Port 9000**: Photon Controller uses Port 9000 for unauthenticated connections to the RESTful API. 
 
-| Port | Purpose    |
-|------|------------|
-| 9000 | API        |
-| 80   | UI (HTTP)  |
-| 4343 | UI (HTTPS) |
+**Port 80**: If Photon Controller is set up without using Lightwave authentication, Photon Controller uses Port 80 for HTTP connections to the web interface. It is not recommended to use Photon Controller without authentication. 
 
-## Headers
+**Port 443**: Photon Controller uses Port 443 for HTTPS connections to the web interface when Photon Controller is set up to use Lightwave authentication. 
 
-*Host*: The `Host` header is used for constructing URIs in the REST
+
+### Headers
+
+`Host`: The `Host` header is used for constructing URIs in the REST
 API to ensure the URIs match the incoming host name or IP address.
 
-*X-Forwarded-Proto*: The `X-Forwarded-Proto` header is used for
+`X-Forwarded-Proto`: The `X-Forwarded-Proto` header is used for
 constructing URIs in the REST API to ensure the URIs match the
 incoming protocol. 

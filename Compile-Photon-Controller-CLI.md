@@ -1,24 +1,20 @@
 The easiest way to get started with the Photon Controller CLI client is to
-[download the pre-compiled](https://github.com/vmware/photon-controller/releases) version.
-
-# Should I compile?
-There are a limited number of reasons you'd want to go about compiling
+[download the pre-compiled version](https://github.com/vmware/photon-controller/releases). Although you can  compile it  from the source code if you want, there are a limited number of reasons you would want to go about compiling
 the binary:
 
-* You love compiling things from source. No problem, we're like that, too.
+* You like compiling things from source. No problem, we're like that, too.
 * You are a developer that's contributing to Photon Controller and added
-functionality to the CLI that you want to test. Rock on.
-* You've hit a bug and are compiling a newer version with the fix. Cool.
-Please reach out to us, though. We'd be happy to throw the "fixed" compiled
+functionality to the CLI that you want to test.
+* You've hit a bug and are compiling a newer version with the fix. Please reach out to us, though. We'd be happy to throw the "fixed" compiled
 binary up on a CDN so that other users don't have to go through the trouble
 of compiling this by hand if they don't want to.
 
 Still want to compile? Keep reading.
 
-# Compiling CLI from source
+### Compiling CLI from source
 It's best to follow the instructions on the
 [photon-controller-cli](https://www.github.com/vmware/photon-controller-cli)
-repo. In fact, any directions on this page strictly take precedence over the
+repository; the directions on the Photon Controller CLI repository strictly take precedence over the
 instructions here. But here's a quick rundown of how to build the CLI tools:
 
 * Ensure you have Go [installed](https://golang.org/doc/install)
@@ -29,55 +25,57 @@ If you need to build the CLI against a specific commit you'll have to follow
 the instructions on the photon-controller-cli
 [repo](https://github.com/vmware/photon-controller-cli).
 
-# Compatibility
+### Compatibility
 When we spin a release, the accompanying CLI tools will also be released in
-binary format. There *may* be changes that break compatibility, so it's best
+binary format. There might be changes that break compatibility, so it's best
 to use the binary we release or ensure that the commit you compile against is
 compatible.
 
-# Testing Binary
+### Testing Binary
 You can test the binary by running it without any parameters:
 
 `% bin/photon`
 
 You should then see the `photon help` output:
 
-```
-NAME:
-    - Command line interface for Photon Controller
 
-USAGE:
-   photon [global options] command [command options] [arguments...]
+      NAME:
+      photon - Command line interface for Photon Controller
 
-VERSION:
-   Git commit hash:
+      USAGE:
+      photon [global options] command [command options] [arguments...]
+      
+      VERSION:
+      Git commit hash: 98db5e4
+      
+      COMMANDS:
+      auth        options for auth
+      system      options for system operations
+      target      options for target
+      tenant      options for tenant
+      host        options for host
+      deployment     options for deployment
+      resource-ticket   options for resource-ticket
+      image    options for image
+      task        options for task
+      flavor      options for flavor
+      project     options for project
+      disk        options for disk
+      vm       options for vm
+      network     options for network
+      cluster     Options for clusters
+      availability-zone options for availability-zone
+      help, h     Shows a list of commands or help for one command
+      
+      GLOBAL OPTIONS:
+      --non-interactive, -n   trigger for non-interactive mode (scripting)
+      --log-file, -l       write logging information into a logfile at the specified path
+      --output, -o      select output format
+      --detail, -d         print the current target, user, tenant and project
+      --help, -h        show help
+      --version, -v     print the version
+   
 
-COMMANDS:
-   auth			options for auth
-   system		options for system operations
-   target		options for target
-   tenant		options for tenant
-   host			options for host
-   deployment		options for deployment
-   resource-ticket	options for resource-ticket
-   image		options for image
-   task			options for task
-   flavor		options for flavor
-   project		options for project
-   disk			options for disk
-   vm			options for vm
-   network		options for network
-   cluster		Options for clusters
-   availability-zone	options for availability-zone
-   help, h		Shows a list of commands or help for one command
-
-GLOBAL OPTIONS:
-   --non-interactive, -n	trigger for non-interactive mode (scripting)
-   --log-file, -l 		writes logging information into a logfile at the specified path
-   --help, -h			show help
-   --version, -v		print the version
-```
-
-# Hitting a problem?
+### Hitting a Problem?
 Chances are there's something wrong with the way your Go environment was set
-up. If you're really stuck, [ping us](../wiki#something-broke).
+up. If you're really stuck, ping us on GitHub. 
