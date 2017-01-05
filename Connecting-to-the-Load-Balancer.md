@@ -32,6 +32,4 @@ You can also log into the web interface to view a range of information:
 
 Here's what the web interface looks like after Photon Controller was installed but no resources have been created: 
 
-![Photon Controller Web UI](images/pc-new1.png){ width=378px height=605px}
-
-
+![Photon Controller Web UI](images/pc-new1.png)
