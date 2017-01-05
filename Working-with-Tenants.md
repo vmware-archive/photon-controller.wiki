@@ -4,14 +4,14 @@ As a system administrator, you can assign resource tickets, or quotas, to the te
 
 Only a system administrator can create a tenant administrator by assigning a user to a security group for tenants. The tenant administrator can manage projects, resource tickets, and other objects owned by the tenant. Either a tenant administrator or a system administrator can create project users, who can manage project resources, such as VMs, disks, and images.
 
-## Creating a Tenant
+### Creating a Tenant
 
 As a system administrator, you can create a tenant by running the following command in the Photon command-line utility on your workstation: 
 
 	photon tenant create <name_of_tenant>
 
 
-## Commands for Working with Tenants
+### Commands for Working with Tenants
 
 List tenants: 
 
@@ -39,7 +39,7 @@ Show information about a project, such as its limits and consumption:
 
 
 
-## Related API Endpoints
+### Related API Endpoints
 
 	/tenants
 	/projects

@@ -1,7 +1,7 @@
 The basic elements of Photon Controller's multitenancy model are tenants,
 resource tickets, and projects. 
 
-# Tenants
+### Tenants
 The top-level tenancy element in Photon Controller is called a tenant. A tenant
 has resource tickets and projects. 
 
@@ -9,7 +9,7 @@ A tenant administrator can manage the projects in a tenant. A tenant has a set o
 security groups that specifies the set of users who
 can act as tenant administrators. 
 
-# Resource Tickets
+### Resource Tickets
 Resource tickets represent allocations of physical or virtual objects. You allocate tickets under a tenant by using the 
 same free-form syntax as flavor definitions. You can think of
 a resource ticket as a quota.
@@ -36,7 +36,7 @@ A VM flavor may specify the following:
 Using this flavor with this resource ticket, a user could create 50 VMs (since each
 uses two CPUs). Because the resource ticket does not specify  memory, the user's memory usage remains unrestricted.  
 
-# Projects
+### Projects
 Projects represent individual users or groups under a tenant. A project is
 assigned a subset of the resources from a resource ticket at creation time. 
 For instance, if a resource ticket allows 100 virtual CPUs, a project could 

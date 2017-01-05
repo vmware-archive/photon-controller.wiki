@@ -5,7 +5,7 @@ Photon Controller lets you seed the system with images that can be shared among 
 
 Before you can generate a VM or disk from an image, however, you must create a [flavor](Flavors) for it. A flavor specifies a template for the resources and costs that a disk or VM image consumes. See [Flavors](Flavors). 
 
-## Setting the Target
+### Setting the Target
 
 To work with Photon Controller from a workstation, you first set the target by using the Photon CLI. Setting the target establishes a connection to Photon Controller. The following command assumes that you set up Photon Controller to [authenticate](authentication) users. 
 
@@ -14,7 +14,7 @@ To work with Photon Controller from a workstation, you first set the target by u
 If you enabled the load balancer during deployment, the IP address in the command should be that of the load balancer, not a 
 management node.
 
-## Uploading Images
+### Uploading Images
 To upload images, run this command, replacing `<type>` with either `ON_DEMAND` or `EAGER`:
 
 	photon image upload <local_file_path_to_image> -n <name> -i <type>
@@ -23,17 +23,17 @@ Here's an example:
 
 	photon image upload /tmp/ubuntu16-04.ova -n ubuntu1604 -i ON_DEMAND
 
-## Eager Images and On-Demand Images
+### Eager Images and On-Demand Images
 
 Photon Controller replicates an eager image to each cloud host's datastore when it is uploaded, making it immediately available across the system. In contrast, Photon Controller replicates an on-demand image to other cloud hosts only when a tenant creates a VM from it. An eager image produces VMs faster but consumes more storage space; an on-demand image produces VMs slower but takes less storage space.
 
-## Viewing  Images
+### Viewing  Images
 The `photon image list` command returns a list of images and their IDs.
 
 The `photon image show <image_ID>` command displays details about an image, including its size, settings, and replication type. 
 
 
-## Deleting Images
+### Deleting Images
 You can delete an image like this:  
 
 	photon image delete <image_ID>

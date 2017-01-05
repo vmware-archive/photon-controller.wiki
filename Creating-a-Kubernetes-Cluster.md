@@ -1,4 +1,4 @@
-#### Table of Contents
+**Table of Contents**
 
 -   [Introduction](#introduction)
 -   [Requirements](#requirements)
@@ -21,7 +21,7 @@
     Creation](#troubleshooting-cluster-creation)
 -   [Related](#related)
 
-## Introduction
+### Introduction
 
 Setting up a Kubernetes cluster for a web application demonstrates the power of Kubernetes as a service.  
 
@@ -32,7 +32,7 @@ Deploying a Kubernetes cluster involves two main steps:  creating resources for 
 * Disks
 * Resource tickets
 
-## Requirements
+### Requirements
 
 A Kubernetes cluster carries several  requirements: 
 
@@ -48,7 +48,7 @@ For information about photon commands, subcommands, and options, see the help fo
 	photon resource-ticket create --help
 	photon cluster create -h
 
-## Obtaining, Uploading, and Enabling the Kubernetes Image
+### Obtaining, Uploading, and Enabling the Kubernetes Image
 
 Download the Kubernetes disk image for Photon Controller from the following URL to the workstation on which you are running the Photon Controller command-line utility: 
 
@@ -68,7 +68,7 @@ The upload takes a few minutes. When it finishes, enable the image by obtaining 
 	photon image list
 	photon deployment enable-cluster-type -k KUBERNETES -i <Kubernetes_image_ID>
 
-## Creating a Tenant and a Project for the Cluster
+### Creating a Tenant and a Project for the Cluster
 
 A tenant is a unit of administrative control allocated a [quota](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects) for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, gives it a pool of resources, and creates a project with a ticket to use all the resources in the pool.
 
@@ -78,7 +78,7 @@ A tenant is a unit of administrative control allocated a [quota](https://github.
 	photon tenant set "plato"
 	photon project set "plato-prjt"
 
-## Creating Resources for Use in the Cluster
+### Creating Resources for Use in the Cluster
 
 The following command creates a flavor for a small VM that you'll use when you create the Kubernetes cluster.
 
@@ -92,7 +92,7 @@ If you are setting up a Kubernetes cluster for production purposes in an environ
 
 When you create a Kubernetes cluster, Photon Controller taps the default flavors unless you specify other flavors.
 
-## Creating Resources for Containerized Applications
+### Creating Resources for Containerized Applications
 
 The following sequence of commands provisions some resources for applications. You can skip these commands if you want, but the resources they create might come in handy later when you deploy applications. For more information, see [Flavors](https://github.com/vmware/photon-controller/wiki/Flavors).
 
@@ -101,7 +101,7 @@ The following sequence of commands provisions some resources for applications. Y
 	photon -n flavor create --name "disk-persist" --kind "persistent-disk" --cost "persistent-disk 1 COUNT"
 
 
-## Setting Up a Network for Use with the Cluster
+### Setting Up a Network for Use with the Cluster
 
 Finally, make a network for the cluster and set it as the default: 
 
@@ -112,7 +112,7 @@ From the output of the `photon network create` command, note the network ID and 
 	photon network set-default <network_ID>
 
 
-## Creating the Kubernetes Cluster
+### Creating the Kubernetes Cluster
 
 You are now ready to create a Kubernetes cluster by running the following command. Replace the example IP addresses with those from your ESXi and network environments. The IP address for the `master-ip` option should contain the static IP address that you want to assign to the Kubernetes cluster. The `etcd` option should also contain a static IP address.
 
@@ -131,7 +131,7 @@ The `photon cluster create --help` command shows descriptions of the options' va
 	   --container-network 		CIDR representation of the container network, e.g. '10.2.0.0/16' (required for Kubernetes clusters)
 	   --etcd1 			Static IP address with which to create etcd node 1 (required for Kubernetes  clusters)
 
-## Checking the Cluster's Resources and Status
+### Checking the Cluster's Resources and Status
 
 After provisioning the cluster and its resources, you can log in to the Photon Controller web interface to check them out: 
 
@@ -152,7 +152,7 @@ And once you've reached the project, you can click `Clusters` and then click the
 
 
 
-## Opening the Kubernetes Dashboard
+### Opening the Kubernetes Dashboard
 
 To open the Kubernetes web interface in a browser, go to the  following URL:
 
@@ -160,7 +160,7 @@ To open the Kubernetes web interface in a browser, go to the  following URL:
 
 Now you're ready to load and run an application in your Kubernetes cluster. 
 
-## Deploying an nginx Web Server
+### Deploying an nginx Web Server
 
 Now that you've got a Kubernetes cluster up and running on Photon Controller, you can run a application as a service. This  example deploys an nginx web server to demonstrate how to launch an application. 
 
@@ -267,7 +267,7 @@ You should see the nginx welcome screen:
 
 
 
-## Troubleshooting Cluster Creation
+### Troubleshooting Cluster Creation
 
 If the creation of the Kubernetes cluster failed, run the following command to clean up clusters that might be in an error state. 
 
@@ -289,7 +289,7 @@ If you mistakenly deleted Photon's default flavors for Kubernetes clusters, you 
 	photon -n flavor create --name "cluster-other-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
 	photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT"
 
-## Related
+### Related
 
 [Deploying Tomcat](https://github.com/vmware/photon-controller/wiki/Deploy-Kubernetes#deploy-app-to-cluster) on a Kubernetes cluster.
 

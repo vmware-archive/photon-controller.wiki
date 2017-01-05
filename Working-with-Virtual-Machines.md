@@ -1,4 +1,4 @@
-## Creating a Virtual Machine from an Image
+### Creating a Virtual Machine from an Image
 
 You create a virtual machine by specifying an image, a name, a flavor, and an ephemeral boot disk. Unlike persistent disks, which must be created before they can be attached to a VM, ephemeral disks are created when the VM is created and discarded when the VM is removed.
 
@@ -33,7 +33,7 @@ You can also supply this information when you run the `photon vm create` command
 	Disks: 1: disk-1, core-100, boot
 
 
-## Getting Information about VMs
+### Getting Information about VMs
 
 Get a list of all the VMs in your project: 
 
@@ -48,7 +48,7 @@ You can use the `photon vm networks` command to get more information about a VM'
 
 	photon vm networks 3db6bd84-4fe2-413f-b502-f60f75f74f2d
 
-## Attaching Persistent Disks to VMs
+### Attaching Persistent Disks to VMs
 
 Persistent disks endow virtual machines with resources for a project. You can attach a persistent disk to a VM, but after you discard the VM, the disk persists. Disks stick with a project, and they cannot be used by other projects. 
 
@@ -93,7 +93,7 @@ Examples:
 	photon vm detach_disk bac117cb-fc32-46e0-abcd-999199c6b6d5 -d dab22828-8cfe-441d-b837-b197adbc651e
 
 
-## Attaching an ISO to a VM
+### Attaching an ISO to a VM
 
 Here's how to upload and attach an ISO to a powered-off VM: 
 
@@ -103,7 +103,7 @@ Example:
 
 	photon vm attach_iso bac117cb-fc32-46e0-abcd-999199c6b6d5 -p /tmp/db.iso -n test-db
 
-## Operating a Virtual Machine
+### Operating a Virtual Machine
 
 You can start, stop, restart, suspend, and resume a virtual machine by citing its ID. Examples: 
 

@@ -1,10 +1,8 @@
-# Datastores
-
-## Image Datastores
+### Image Datastores
 An image datastores is an ESXi datastore that is shared between multiple ESXi
 hosts. (Technically it does not have to be shared, but it usually is.)
 
-## Image Replication and Datastores
+### Image Replication and Datastores
 A typical installation is to have a small set of image datastores shared between
 hosts (typically one image datastore per host) and one or more local datastores
 on each host.

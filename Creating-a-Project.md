@@ -2,7 +2,7 @@ A project carves out a set of resources for a tenant. A project requires a resou
 
 To create a project, you must be logged in as a tenant administrator or a project user.
 
-## Project Commands
+### Project Commands
 
 You can use the `photon project` command to create and manage projects: 
 
@@ -38,7 +38,7 @@ The `photon project create` command includes the following options:
 	   --security-groups, -g 	Security Groups for project  
 
 
-## Example of How To Create a Tenant and a Project
+### Example of How To Create a Tenant and a Project
 
 A project is tied to a tenant. A tenant is a unit of administrative control allocated a pool of resources for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, gives it a pool of resources, and creates a project with a ticket to use all the resources in the pool.
 

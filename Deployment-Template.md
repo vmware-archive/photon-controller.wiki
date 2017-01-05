@@ -2,7 +2,7 @@ This page includes several YAML templates that you can modify to deploy
 Photon Controller. Additional templates and explanations of the fields appear in the [Photon Controller Quick Start Guide](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf).
 
 
-# Base Template
+### Base Template
 Here is a minimal template to deploy Photon Controller:
 
 ```
@@ -46,7 +46,7 @@ MANAGEMENT\_NETWORK\_DNS_SERVER | DNS server configured on your ESXi network
 MANAGEMENT\_NETWORK\_GATEWAY    | Network gateway for your ESXi network
 MANAGEMENT\_VM\_IPS             | IP addresses for the management VMs
 
-# Hosts on Disparate Networks
+### Hosts on Disparate Networks
 If your management VMs are located on different networks, you must create
 multiple host entries in your deployment yml file. An example is provided
 below.
@@ -78,7 +78,7 @@ below.
       - MGMT
 ```
 
-# Deployment with Authentication
+### Deployment with Authentication
 If you enable authentication, please be certain to read the
 [authentication](authentication) page for information on how to configure
 Lightwave.
@@ -97,7 +97,7 @@ deployment:
     - "oauth_tenant\\<admin_group_name>"
 ```
 
-# Host Metadata
+### Host Metadata
 As you can see [above](#base-template), the you can specify metadata to be
 used by the management nodes.
 
