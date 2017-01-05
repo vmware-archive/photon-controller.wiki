@@ -1,4 +1,4 @@
-## Understanding Groups
+### Understanding Groups
 
 The natural progression after creating a system administrator is to create multitenant objects
 — tenants, projects and users.
@@ -18,23 +18,25 @@ administrator* or *project user* rights.
 A Lightwave administrator can create or modify groups at any point during the
 tenant or project lifecycle.
 
-## Prerequisites
-### Lightwave and Photon Administrator
+### Prerequisites
+
+#### Lightwave and Photon Administrator
 You do not need to be a Photon Controller administrator to create groups in
 Lightwave. The Lightwave administrator credentials are defined in the Photon
 Controller deployment configuration file, so it's not uncommon for different people to administer both systems.
 
-### Managing Lightwave
+#### Managing Lightwave
 Similar to the process of creating a system administrator, we must
 [find](determine-lightwave-host) our Lightwave container and  access the
 [dir-cli tool](using-dir-cli-tool) before we can proceed.
 
-## Tenant Admins
+
+### Tenant Admins
 As described in the [tenant admin](Authentication) page,
 the *tenant admin* is assigned per-tenant and is capable of creating and
 deleting projects.
 
-### Create Tenant Admin and User
+#### Create Tenant Admin and User
 
 Create a tenant admin group: 
 
@@ -53,8 +55,9 @@ Add a **demo-tenant-admin** user to the *tenant-admins* group:
 The **demo-tenant-admin** user and any subsequent user you add to the
 *tenant-admins* group can now create projects.
 
-## Project Users and Groups
-### Creating Users and Groups
+### Project Users and Groups
+
+#### Creating Users and Groups
 
 Create a group: 
 
@@ -74,7 +77,7 @@ Add **dev-project-user1** to *dev-project-users* group:
 
 
 
-### Configuring Users and Groups
+#### Configuring Users and Groups
 By default when creating the project it will inherit the security groups from
 the tenant the project is under, including the groups the tenant inherited.
 

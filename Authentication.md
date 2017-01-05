@@ -1,74 +1,79 @@
-## Configuring Authentication
+### Configuring Authentication
 After Photon Controller finishes deploying, the next step is to create users and groups---especially a system administrator---and assign them to security groups. 
 
 The process goes like this: 
 
-* Find the virtual machine running Lightwave so that you can access Lightwave to create users and groups. 
-* Create a system administrator group and user for Photon Controller so that you can log on to Photon Controller and be authenticated with Lightwave. 
-* Optionally create additional users and groups.
-* Log in to Photon Controller.    
+1. Find the virtual machine running Lightwave so that you can access Lightwave to create users and groups. 
+1. Connect to the Docker container running Lightwave to use the directory command-line utility. 
+1. Create a system administrator group and user for Photon Controller so that you can log on to Photon Controller and be authenticated with Lightwave. 
+1. Log in to Photon Controller as the system administrator.    
+1. Optionally create additional users and groups by using the Lightwave directory utility. 
 
 
-
-
-### Finding the Lightwave VM
+#### Finding the Lightwave VM
 The Photon Controller deployment will place a Lightwave container on one of
-the management hosts. Before you can begin administering Lightwave, you must [find out](determine-lightwave-host) where the container resides.
+the management hosts. Before you can begin administering Lightwave, you must find where the container resides. Run the following commands to view information about the deployment so that you can locate the Lightwave container: 
 
-### Using the Lightwave dir-cli Utility
-You can use the `dir-cli` tool to administer the Lightwave directory. You'll
-rely on this tool to create both the system administrator account and other non-admin users and groups.
+`photon deployment list`
 
-The `dir-cli` tool must be executed from the Lightwave container.  
-To enter the Lightwave container, ssh into the management VM:
+`photon deployment show`
 
-	ssh esxcloud@IPFromFindOutLinkAbove   
+In the Auth section, the endpoint IP address is where the Lightwave container is running.
 
-The password is `vmware`. 
+#### Using the Lightwave dir-cli Utility
 
-Open a Bash shell into the Lightwave container:
+The Lightwave directory command-line interface lets you manage the Lightwave directory. With the `dir-cli` utility, you can create a system administrator account for Photon Controller. You can also create other users and groups. The users can be system administrators, tenant administrators, and tenants; for mor information, see [Understanding Multitenancy](Understanding-Multitenancy). 
 
-`docker exec -it Lightwave bash`
-
-You are now in the container and can issue `dir-cli` commands.
-Navigate to the Lightwave tools directory: `cd /opt/vmware/bin`
-
-
-## Creating Users and Groups
-Once you successfully entered the Lightwave container and are able to
-execute the `dir-cli` tool, you can create users and groups.
-
-
-* First, create a System
-Administrator
-* Then optionally create tenant and project groups
+The `dir-cli` tool runs in a Docker container on the Photon Controller management VM dedicated to Lightwave. To use the tool, you must establish an SSH connection the management VM runing Lightwave and then opening a Bash shell in the container. 
 
 
 
-## Creating an Admin Group
+First, establish an SSH connection to the Photon Controller management VM running Lightwave. The default username is `esxcloud` and the default password, `vmware`.
 
-After you [locate](determine-lightwave-host) your Lightwave container VM and can access the [dir-cli tool](using-dir-cli-tool), you can create a system administrator by running the following commands:
+	ssh esxcloud@<mgmt_vm_with_lightwave>
+
+Second, attach a shell to the container: 
+
+	docker exec -ti Lightwave /bin/bash
+
+Third, go to the directory that contains the Lightwave `dir-cli` tool: 
+
+	cd /opt/vmware/bin
+
+You can now run `dir-cli` commands to create users and groups, including an administrators group. 
+
+
+#### Creating an Admin Group
+
+You can create a system administrator by running the following commands:
 
 * Create the System Admin group: `./dir-cli ssogroup create --name "photonControllerAdmins"`
 * Create user: `./dir-cli user create --account pc-admin --user-password Passw0rd! --first-name pc --last-name admin`
 * Add user to group: `./dir-cli group modify --name photonControllerAdmins --add pc-admin`
 
-For each of the commands above you’ll be prompted for an admin password: use the one you provided in the [deployment yml](deployment-template) file as the value of `oauth_password`. 
+Each command prompts you for an admin password: Use the one you provided in the [deployment YAML](deployment-template) file as the value of `oauth_password`. 
 
 The `photonControllerAdmins` group is defined in the [deployment.yml](deployment-template).
 
-Type `exit` to get out of the container and then `exit` again to get out of the ssh session.
+Type `exit` to get out of the container and then `exit` again to get out of the SSH  session.
 
-You can now use the system administrator account to create tenants, projects and users.
-
-## Logging on as an Authenticated User
-At this point, Lightwave is configured, and Photon Controller should know how to authenticate users and groups with Lightwave.
+#### Logging on as an Authenticated User
+At this point, Lightwave is configured, and Photon Controller is ready to authenticate users and groups with Lightwave.
 
 You log in to Photon Controller as follows:
 
-`photon target login --username pc-admin@oauth_tenant --password YourPassword`
+`photon target login --username pc-admin@<oauth_tenant> --password YourPassword`
 
-## Understanding Groups
+In the command, `oauth_tenant` is the Photon Controller security domain; it should be replaced with `esxcloud` in the command: 
+
+	photon target login --username pc-admin@esxcloud --password 'Your$ecret1!'
+
+You can now use the system administrator account to create [tenants, projects and users](creating-tenants-projects-and-users).
+
+
+
+
+### Understanding Groups
 Photon Controller uses Lightwave groups as generic collections of user
 accounts. The groups themselves have no special properties in Lightwave that
 distinguish a Tenant Administrators group form a Project Users group, or even
@@ -81,21 +86,21 @@ a Lightwave group to a tenant or project and give group members *tenant administ
 A Lightwave administrator can create or modify groups at any point during the
 tenant or project lifecycle.
 
-### Lightwave and Photon Administrator
+#### Lightwave and Photon Administrator
 You do not need to be a Photon Controller administrator to create groups in
 Lightwave. The Lightwave administrator credentials are defined in the Photon
 Controller deployment configuration file, so it's not uncommon for different people to administer both systems.
 
-### Managing Lightwave
+#### Managing Lightwave
 Similar to the process of creating a system administrator, we must
 [find](determine-lightwave-host) our Lightwave container and  access the
 [dir-cli tool](using-dir-cli-tool) before we can proceed.
 
-## Tenant Admins
+### Tenant Admins
 The *tenant admin* is assigned per-tenant and is capable of creating and
 deleting projects.
 
-### Create Tenant Admin and User
+#### Create Tenant Admin and User
 * Create a tenant admin group: `./dir-cli ssogroup create --name tenant-admins`
 * Create a tenant admin user: `./dir-cli user create
 --account demo-tenant-admin --user-password Passw0rd! --first-name demo
@@ -106,8 +111,9 @@ deleting projects.
 The **demo-tenant-admin** user (and any subsequent user we add to the
 *tenant-admins* group can now create projects.
 
-## Project Users and Groups
-### Creating Users and Groups
+### Project Users and Groups
+
+#### Creating Users and Groups
 * Create a group: `./dir-cli ssogroup create --name dev-project-users`
 * Create project user: `./dir-cli user
 create --account dev-project-user1 --user-password Passw0rd!
@@ -115,7 +121,7 @@ create --account dev-project-user1 --user-password Passw0rd!
 * Add **dev-project-user1** to *dev-project-users* group: `./dir-cli group
 modify --name dev-project-users --add dev-project-user1`
 
-### Configuring Users and Groups
+#### Configuring Users and Groups
 By default when creating the project it will inherit the security groups from
 the tenant the project is under, including the groups the tenant inherited.
 

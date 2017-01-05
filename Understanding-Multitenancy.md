@@ -1,8 +1,8 @@
 Understanding the objects that comprise multitenancy and their relationship is
 important when deploying Photon Controller.
 
-# Basic Concepts
-## What is a tenant?
+### Tenants
+
 Photon Controller is a multi-user system that abstracts physical resources and
 allocates them across the platform on behalf of users.
 
@@ -17,7 +17,8 @@ to users is as follows:
 
 A tenant can have many projects.
 
-## What is a project?
+### Projects
+
 A project is a way to allocate the pool of resources assigned to
 a [tenant](FAQ#what-is-a-tenant) through [resource
 tickets](FAQ#what-is-a-resource-ticket).
@@ -28,12 +29,13 @@ the right to use all or part of a ticket's resources.
 
 Project users can create VMs and disks by paring images with flavors.
 
-## What is a resource ticket?
+### Resource Tickets
 A resource ticket is the mechanism for allocated specific pools of resource
 (ie. CPU, RAM) to [tenants](FAQ#what-is-a-tenant) and
 [projects](FAQ#what-is-a-project).
 
-## Tenants, Resources and Resource Tickets
+### Tenants and Resources
+
 A tenant is a unit of administrative control. A system administrator creates
 tenants and tenant administrators, and uses resource tickets to limit
 consumption of resources:
