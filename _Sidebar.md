@@ -3,6 +3,7 @@
 -   [Download Photon Controller](https://github.com/vmware/photon-controller/releases)
 -   [Release Notes](/vmware/photon-controller/wiki/Release-Notes)
 -   Installation and Setup
+    -   [Getting Started](/vmware/photon-controller/wiki/Quick-Start-Guide)
     -   [Requirements](/vmware/photon-controller/wiki/Installation-Requirements)
     -   [Installing on ESXi](/vmware/photon-controller/wiki/esxi-installation)
     -   [YAML Deployment Template](/vmware/photon-controller/wiki/Deployment-Template)
@@ -11,7 +12,7 @@
 -   Deploying Clusters
     -   [Creating a Kubernetes Cluster](/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster)
     -   [Preparing to Deploy Clusters](/vmware/photon-controller/wiki/Preparing-for-Cluster-Deployments)
-    -   [Uploading Images](/vmware/photon-controller/wiki/Uploading-Images)
+    -   [Deploying Tomcat on Kubernetes](/vmware/photon-controller/wiki/Deploy-Kubernetes)
     -   [Commands for Managing Clusters](/vmware/photon-controller/wiki/Commands-for-Managing-Clusters)
 -   Administration and Operations
     -   [Command-Line Cheat Sheet](/vmware/photon-controller/wiki/Command-Line-Cheat-Sheet) | [PDF](https://vmware.github.io/photon-controller/assets/files/command-line-cheat-sheet.pdf)
@@ -24,6 +25,7 @@
     -   [Tenants, Resource Tickets, and Projects](/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects)
     -   [Working with Tenants](/vmware/photon-controller/wiki/Working-with-Tenants)
     -   [Creating a Project](/vmware/photon-controller/wiki/Creating-a-Project)
+    -   [Uploading Images](/vmware/photon-controller/wiki/Uploading-Images)
     -   [Creating Images](/vmware/photon-controller/wiki/Images)
     -   [Replicating Images in Datastores](/vmware/photon-controller/wiki/Datastores)
     -   [Creating Flavors](/vmware/photon-controller/wiki/Flavors)

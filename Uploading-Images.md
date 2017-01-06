@@ -5,6 +5,9 @@ Photon Controller lets you seed the system with images that can be shared among 
 
 Before you can generate a VM or disk from an image, however, you must create a [flavor](Flavors) for it. A flavor specifies a template for the resources and costs that a disk or VM image consumes. See [Flavors](Flavors). 
 
+For instructions on how to upload and enable the Kubernetes image, see [Creating a Kubernetes Cluster](Creating-a-Kubernetes-Cluster). 
+
+
 ### Setting the Target
 
 To work with Photon Controller from a workstation, you first set the target by using the Photon CLI. Setting the target establishes a connection to Photon Controller. The following command assumes that you set up Photon Controller to [authenticate](authentication) users. 
@@ -15,13 +18,13 @@ If you enabled the load balancer during deployment, the IP address in the comman
 management node.
 
 ### Uploading Images
-To upload images, run this command, replacing `<type>` with either `ON_DEMAND` or `EAGER`:
+To upload images, run the command `photon image create` command, replacing `<type>` with either `ON_DEMAND` or `EAGER`:
 
-	photon image upload <local_file_path_to_image> -n <name> -i <type>
+	photon image create <local_file_path_to_image> -n <name> -i <type>
 
 Here's an example: 
 
-	photon image upload /tmp/ubuntu16-04.ova -n ubuntu1604 -i ON_DEMAND
+	photon image create /tmp/ubuntu16-04.ova -n ubuntu1604 -i ON_DEMAND
 
 ### Eager Images and On-Demand Images
 

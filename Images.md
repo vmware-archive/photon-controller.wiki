@@ -10,14 +10,17 @@ virtual machine or disk consumes. Before you can use a VM or disk image,
 a system administrator must create one or more flavors of the right
 kind.
 
+For instructions on how to upload and enable the Kubernetes image, see [Creating a Kubernetes Cluster](Creating-Kubernetes-Cluster). 
+
 ### Creating Images
 
 Here's how to create an image:
 
 	photon image create <image_filename> -n <image_name> -i <image_type>
 
-### Verifying Upload
-You can verify the image was uploaded properly by examining the output of the following command: 
+### Viewing the List of Images
+
+You can verify the image was created properly by examining the output of the following command: 
 
 	photon image list
 
@@ -26,11 +29,11 @@ You can verify the image was uploaded properly by examining the output of the fo
 
 One way to create a new image is by uploading an OVA file. In the following command, replace replicationType with `ON_DEMAND` or `EAGER`. 
 
-	photon image upload path-to-OVA -n name -i replicationType 
+	photon image create local-path-to-OVA -n name -i replicationType 
 
 Here's an example: 
 
-	photon image upload /tmp/ubuntu14-04.ova -n ubuntu1404 -i ON_DEMAND 
+	photon image create /tmp/ubuntu14-04.ova -n ubuntu1404 -i ON_DEMAND 
 
 When Photon Controller uploads an image, it returns an ID for it. You can append it to the `photon image show` command to display information about the image; example: 
 

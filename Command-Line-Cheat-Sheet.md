@@ -64,10 +64,10 @@ Check the system's status:
 
 ### Images
 
-Upload an image: 
+Upload an image by using the `photon image create` command: 
 
-	photon image upload <path-to-image> -n <name> -i <replicationType> 
-	photon image upload /tmp/ubuntu14-04.ova -n ubuntu1404 -i ON_DEMAND 
+	photon image create <local-path-to-image> -n <name> -i <replicationType> 
+	photon image create /tmp/ubuntu14-04.ova -n ubuntu1404 -i ON_DEMAND 
 
 Create an image, list all your images, show information about an image, and then delete it: 
 
@@ -94,9 +94,11 @@ Here are some examples:
 
 	photon tenant create plato
 	photon resource-ticket create --tenant "plato" --name "plato-resources" 
-	--limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
+	--limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, 
+	          persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
 	photon project create --tenant "plato" --name "plato-prjt" --resource-ticket "plato-resources" 
-	--limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
+	--limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, 
+	          persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
 	photon tenant set "plato"
 	photon project set "plato-prjt"
 
@@ -104,10 +106,14 @@ Here are some examples:
 
 Here are examples of how to provision resources for virtual machines or clusters with `photon flavor create`:
 
-	photon -n flavor create --name "vm-basic" --kind "vm" --cost "vm 1 COUNT, vm.cpu 2 COUNT, vm.memory 2 GB" 
-	photon -n flavor create --name "disk-eph" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT"
-	photon -n flavor create --name "disk-persist" --kind "persistent-disk" --cost "persistent-disk 1 COUNT"
-	photon -n flavor create --name "my-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
+	photon -n flavor create --name "vm-basic" --kind "vm" 
+	                        --cost "vm 1 COUNT, vm.cpu 2 COUNT, vm.memory 2 GB" 
+	photon -n flavor create --name "disk-eph" --kind "ephemeral-disk" 
+	                        --cost "ephemeral-disk 1 COUNT"
+	photon -n flavor create --name "disk-persist" --kind "persistent-disk" 
+	                        --cost "persistent-disk 1 COUNT"
+	photon -n flavor create --name "my-vm" --kind "vm" 
+	                        --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
 
 ### Virtual Machines and Disks
 
@@ -139,9 +145,11 @@ Attach or detach a persistent disk to or from a powered-off VM:
 
 	photon vm stop <VM-ID>
 	photon vm attach_disk <VM-ID <disk-ID>
-	photon vm attach_disk bac117cb-fc32-46e0-abcd-999199c6b6d5 -d dab22828-8cfe-441d-b837-b197adbc651e
+	photon vm attach_disk bac117cb-fc32-46e0-abcd-999199c6b6d5 
+	  -d dab22828-8cfe-441d-b837-b197adbc651e
 	photon vm detach_disk <VM-ID <disk-ID>
-	photon vm detach_disk bac117cb-fc32-46e0-abcd-999199c6b6d5 -d dab22828-8cfe-441d-b837-b197adbc651e
+	photon vm detach_disk bac117cb-fc32-46e0-abcd-999199c6b6d5 
+	  -d dab22828-8cfe-441d-b837-b197adbc651e
 
 Delete a disk: 
 
@@ -164,7 +172,6 @@ Operate a VM by citing its ID:
 
 Here are examples of how to establish resources for a Kubernetes cluster: 
 
-	wget https://s3.amazonaws.com/photon-platform/artifacts/cluster/photon-kubernetes-vm-disk1.vmdk
 	photon image create photon-kubernetes-vm-disk1.vmdk -n photon-kubernetes-vm.vmdk -i EAGER
 	photon image list
 	photon deployment list

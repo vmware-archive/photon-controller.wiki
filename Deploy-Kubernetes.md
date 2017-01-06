@@ -1,16 +1,9 @@
-We're assuming you've deployed Photon Controller using the
-[installation](../wiki#how-do-i-install-photon-controller) instructions. Now
-you're ready to deploy a 2-node Kubernetes cluster with a Guestbook app,
-right?
-
-You're 90% there. First we have to
-[prepare](preparing-for-cluster-deployments) for our cluster deployment. The preparation
-involves downloading a base Kubernetes image from our mirrors and pushing the
-image to Photon Controller. The rest is cake.
+Here's how to set up and run an Apache Tomcat server on a Kubernetes cluster. The following examples assume that you have prepared Photon Controller to deploy Kubernetes clusters by following the instructions in [Creating a Kubernetes Cluster](Creating-a-Kubernetes-Cluster). 
 
 
-### Creating Kubernetes Cluster
-First let's create a cluster on our Photon Controller:
+### Spinning Up a Cluster for Tomcat
+
+First, create a new cluster on Photon Controller for the Tomcat server:
 
 `photon cluster create -n Kube2 -k KUBERNETES --dns 192.168.209.2
 --gateway 192.168.209.2 --netmask 255.255.255.0 --master-ip 192.168.209.35
@@ -32,7 +25,7 @@ created.
 * Put `kubectl` in your path (optional for Mac users):
 `mv kubectl /usr/local/bin`
 
-## Windows Users
+#### Windows Users
 * Download the `kubectl` utility for Microsoft Windows from Google
 [here](https://github.com/kubernetes/kubernetes/releases/tag/v1.0.1)
 * Unzip and untar the downloaded zip and use `kubectl.exe` from the source
@@ -60,7 +53,7 @@ The pods should now be running. Confirm with this command:
 
 You should see "Running" on the pods you've created.
 
-Congrats: we now have an Apache Tomcat Server running on the  Kubernetes
+Congrats: You now have an Apache Tomcat server running on the  Kubernetes
 cluster.
 
 #### Check Out the Application
@@ -69,6 +62,7 @@ We can view our Tomcat application at the following URL
 	http://192.168.209.35:30001
 
 ### Scaling with Kubernetes
+
 We can scale out to multiple Replication Controllers quite easily by using
 `kubectl`:
 
