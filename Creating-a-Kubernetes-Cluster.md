@@ -58,7 +58,7 @@ The Kubernetes image is packaged as an OVA; it has a file name that looks like t
 
     kubernetes-1.4.3-pc-1.1.0-5de1cb7.ova
 
-Upload the the Kubernetes image to Photon Controller by running the following commands, replacing the variables with the IP address of the load balancer for the Photon Controller management plane:   
+Upload the the Kubernetes image to Photon Controller by running the following commands as the system administrator, replacing the variables with the IP address of the load balancer for the Photon Controller management plane:   
 
 	photon target set https://mgmt-ip-address:443
 	photon image create kubernetes-1.4.3-pc-1.1.0-5de1cb7.ova -n kube1 -i EAGER
@@ -67,6 +67,8 @@ The upload takes a few minutes. When it finishes, enable the image by obtaining 
 
 	photon image list
 	photon deployment enable-cluster-type -k KUBERNETES -i <Kubernetes_image_ID>
+
+As the Photon Controller system administrator, you typically need to enable a cluster type only once. Enabling the cluster type sets Photon Controller to use the given image to deploy each of your Kubernetes clusters. You should, however, disable the cluster type for a given image before you delete the image. 
 
 ### Creating a Tenant and a Project for the Cluster
 
@@ -164,9 +166,13 @@ Now you're ready to load and run an application in your Kubernetes cluster.
 
 Now that you've got a Kubernetes cluster up and running on Photon Controller, you can run a application as a service. This  example deploys an nginx web server to demonstrate how to launch an application. 
 
-You'll need the Kubernetes command-line interface, `kubectl`, which you can quickly download through the Photon Platform web interface: 
+You'll need the Kubernetes command-line interface, `kubectl`, which you can quickly download through the Photon Platform web interface, as the following image illustrates:  
 
 ![Install kubectl](images/kube-get-cli.png)
+
+Or you can download the version of `kubectl` for a 64-bit Linux machine from the following URL, or see the [Kubernetes user guide](http://kubernetes.io/docs/user-guide/) for instructions on how to download versions for other operating systems: 
+
+[https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/linux/amd64/kubectl](https://storage.googleapis.com/kubernetes-release/release/v1.4.3/)
 
 After you download `kubectl`, install it by changing its mode bits so that it is executable and then moving it to `/usr/local/bin`. Here's an example: 
 
@@ -277,17 +283,28 @@ Keep in mind that this command deletes all your  clusters, so you should run it 
 
 Another troubleshooting method is to log into the VMs that Photon Controller creates for the Kubernetes master and the etcd nodes. The default password for the root account is `changeme`. You should change it the first time you log in. 
 
-After logging in, examine the system's status and logs as well as the Docker networking configuration. 
+After logging in, examine the system's status and logs as well as the Docker networking configuration.
 
-To delete a cluster to free up space for a new cluster in an environment with memory constraints, run this command: 
-
-	photon cluster delete <cluster_ID>
+#### Restoring Default Flavors
 
 If you mistakenly deleted Photon's default flavors for Kubernetes clusters, you can restore them by running the following commands as the system administrator: 
 
 	photon -n flavor create --name "cluster-master-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 4 COUNT, vm.memory 4 GB"
 	photon -n flavor create --name "cluster-other-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
-	photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT"
+	photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT" 
+
+#### Deleting a Cluster to Reclaim Space
+
+To delete a cluster to free up space for a new cluster in an environment with memory constraints, run this command: 
+
+	photon cluster delete <cluster_ID>
+
+#### Deleting a Kubernetes Image
+
+If you want to wipe out the Kubernetes image for some reason, such as recovering the storage space for an image that's old or no longer in use, you can delete it, You should, however, make sure that it's disabled as the cluster type before you delete it:  
+
+	photon deployment disable-cluster-type -k KUBERNETES -i <Kubernetes_image_ID>
+	photon image delete <kubernetes_image_filename>
 
 ### Related
 
