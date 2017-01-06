@@ -32,8 +32,9 @@ created.
 * Put `kubectl` in your path (optional for Mac users):
 `mv kubectl /usr/local/bin`
 
-#### Windows Users
-* Download the `kubectl` utility for Microsoft Windows (64-bit) from [https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/windows/amd64/kubectl](https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/windows/amd64/kubectl) or, for the 32-bit version, from [https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/windows/386/kubectl](https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/windows/386/kubectl)
+## Windows Users
+* Download the `kubectl` utility for Microsoft Windows from Google
+[here](https://github.com/kubernetes/kubernetes/releases/tag/v1.0.1)
 * Unzip and untar the downloaded zip and use `kubectl.exe` from the source
 tree `platforms/windows/amd64/kubectl.exe`
 
