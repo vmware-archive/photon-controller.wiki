@@ -1,8 +1,8 @@
 This document describes how to use the Photon Controller API. It is a RESTful
 API.
 
-We present examples using the cURL command-line tool, but you can use your
-favorite REST client. Our examples also use the [jq](https://stedolan.github.io/jq/)
+Although the following examples use the cURL command-line tool, but you can use your
+favorite REST client. The example also use the [jq](https://stedolan.github.io/jq/)
 command-line tool to neatly format the responses from cURL: The tool is not required,
 but it aids in understanding the response.
 
@@ -18,19 +18,19 @@ Here are a couple of tips to help you navigate the API:
 #### Unauthenticated APIs
 Two APIs are unauthenticated:
 
-1. `/auth`: This allows you to get information about how to contact Lightwave to get tokens (See below.)
+1. `/auth`: This allows you to get information about how to contact Lightwave to get tokens.
 2. `/available`: This is meant for use by a load-balancer to determine whether the API is available.
 
 #### Authorization
-Not all users can use all APIs. See our [authentication](Authentication)
-documentation for more information on what is available to different users.
+Not all users can use all APIs. See  [authentication](Authentication)
+ for information on what is available to different users.
 
 #### Tenant and Project scope
 
-You may ask a question that seems simple: what API lists all the VMs? Because
-Photon Controller is multi-tenant, there is no such API. VMs are owned by a single
-tenant, and are contained in a project. Instead of querying for all VMs in the system,
-you can query for all VMs within a single project.
+You may ask a question that seems simple: what API call lists all the VMs? Because
+Photon Controller is multi-tenant, there is no such API call. VMs are owned by a single
+tenant and contained in a project. Instead of querying for all VMs in the system,
+you can query for all the VMs in a single project.
 
 Disks are similar and are scoped within a project. Hosts are scoped within a deployment.
 
@@ -51,8 +51,7 @@ Photon Controller uses [Lightwave](https://github.com/vmware/lightwave) for
 authentication; see the instructions on how to [configure Lightwave](Authentication).
 
 #### Tokens
-Almost all API calls require authentication tokens. (For the exceptions, see above.)
-There are two ways to get the token.
+Almost all API calls require authentication tokens. There are two ways to get the token:
 
 1. Use the command-line client. We strongly recommend this method
 because the internal details of getting a token may change in the

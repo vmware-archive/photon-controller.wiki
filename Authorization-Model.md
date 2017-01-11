@@ -1,5 +1,3 @@
-## Authorization Model
-
 The authorization model separates system administrators,
 tenant administrators, and project users. 
 
@@ -62,10 +60,10 @@ user rights.
 #### API Calls by Project Users
 API Call                                     | Description
 ---------------------------------------------| ---------------------
-**/projects/MY-PROJECT/clusters**            | Manage container clusters for MY-TENANT
-**/projects/MY-PROJECT/disks**               | Manage disks for MY-TENANT
-**/projects/MY-PROJECT/vms**                 | Manage VMs for MY-TENANT
-**/projects/MY-PROJECT/set_security_groups** | Manage security groups for MY-TENANT
+**/projects/MY-PROJECT/clusters**            | Manage container clusters for MY-PROJECT
+**/projects/MY-PROJECT/disks**               | Manage disks for MY-PROJECT
+**/projects/MY-PROJECT/vms**                 | Manage VMs for MY-PROJECT
+**/projects/MY-PROJECT/set_security_groups** | Manage security groups for MY-PROJECT
 
 
 

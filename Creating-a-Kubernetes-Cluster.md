@@ -275,7 +275,7 @@ You should see the nginx welcome screen:
 
 ### Troubleshooting Cluster Creation
 
-If the creation of the Kubernetes cluster failed, run the following command to clean up clusters that might be in an error state. 
+If the creation of the Kubernetes cluster failed, run the following photon command to clean up clusters that might be in an error state. 
 
 Keep in mind that this command deletes all your  clusters, so you should run it only if you are trying to deploy your first one: 
 
@@ -285,6 +285,29 @@ Another troubleshooting method is to log into the VMs that Photon Controller cre
 
 After logging in, examine the system's status and logs as well as the Docker networking configuration.
 
+You can get the ID of the cluster with the following the `photon cluster list` command; example: 
+
+	photon cluster list
+	ID                                    Name           Type        State  Worker Count
+	dd0118d1-3b91-473d-8ecf-c25a373e75d1  kube-socrates  KUBERNETES  READY  1
+	Total: 1
+	READY: 1
+
+And then you can view more information about the cluster by running adding the ID to the `photon cluster show` command; example with abridged output: 
+
+	photon -n cluster show dd0118d1-3b91-473d-8ecf-c25a373e75d1
+	dd0118d1-3b91-473d-8ecf-c25a373e75d1	kube-socrates	READY	KUBERNETES	1
+	dns:10.118.98.1 
+	container_network:10.2.0.0/16 
+	netmask:255.255.0.0 
+	cluster_version:v1.4.3 g
+	ateway:10.118.101.253 
+	cluster_ui_url:http://10.118.101.208:8080/ui 
+	etcd_ips:10.118.101.209 
+	master_ip:10.118.101.208 
+	master-7a0c629b-52dc-49c9-b58f-f37100948487	10.118.101.208
+	etcd-96cae740-3c65-4ac8-96e9-c6b170990934	10.118.101.209
+
 #### Restoring Default Flavors
 
 If you mistakenly deleted Photon's default flavors for Kubernetes clusters, you can restore them by running the following commands as the system administrator: 
@@ -292,6 +315,25 @@ If you mistakenly deleted Photon's default flavors for Kubernetes clusters, you 
 	photon -n flavor create --name "cluster-master-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 4 COUNT, vm.memory 4 GB"
 	photon -n flavor create --name "cluster-other-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
 	photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT" 
+
+#### Dealing with "Not Enough Memory Resource" Errors
+
+The default flavors for a Kubernetes cluster show you how much memory a default Kubernetes cluster requires: 
+
+* A master node requires 4 CPUs and 4 GB of RAM.
+* Each worker node that's running as its own VM takes 1 CPU and 2 GB of RAM.
+* Each etcd node that's running as its own VM takes 1 CPU and 2 GB or RAM. 
+
+So, if you were to use the default flavors to build a Kubernetes cluster with a master, three workers, and three etcd nodes all running on their own VMs, the total memory requirement would be 10 CPUs and 16 GB of RAM. 
+
+If you're not tracking the memory usage of the ESXi machines in your Photon Controller, you might get an error code saying "NotEnoughMemoryResource." There are several ways to address the error: 
+
+* Reduce the size of the cluster you are trying to create.
+* Free up resources by deleting unused virtual machines.
+* Add additional memory or ESXi machines to the cluster. 
+* Delete unused Kubernetes clusters. 
+
+Another alternative for working in an environment with memory constraints is to make a small flavor and use it when you build a cluster, as this article did earlier when it demonstrated how to create a cluster.
 
 #### Deleting a Cluster to Reclaim Space
 

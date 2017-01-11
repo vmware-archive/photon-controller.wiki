@@ -17,11 +17,9 @@
 -   Administration and Operations
     -   [Command-Line Cheat Sheet](/vmware/photon-controller/wiki/Command-Line-Cheat-Sheet) | [PDF](https://vmware.github.io/photon-controller/assets/files/command-line-cheat-sheet.pdf)
     -   [Overview of Commands](https://github.com/vmware/photon-controller-cli#example-usage)
-    -   [Understanding Authentication](/vmware/photon-controller/wiki/Authentication)
+    -   [Authenticating Multitenant Users and Groups](/vmware/photon-controller/wiki/Authenticating-Multitenant-Users-and-Groups)
     -   [Authorization Model](/vmware/photon-controller/wiki/Authorization-Model)
-    -   [Configuring Users and Groups](/vmware/photon-controller/wiki/Creating-Multi-Tenant-Objects)
     -   [Connecting to the Load Balancer and Logging In](/vmware/photon-controller/wiki/Connecting-to-the-Load-Balancer)
-    -   [Understanding Multitenancy](/vmware/photon-controller/wiki/Understanding-Multitenancy)
     -   [Tenants, Resource Tickets, and Projects](/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects)
     -   [Working with Tenants](/vmware/photon-controller/wiki/Working-with-Tenants)
     -   [Creating a Project](/vmware/photon-controller/wiki/Creating-a-Project)
