@@ -75,8 +75,13 @@ As the Photon Controller system administrator, you typically need to enable a cl
 A tenant is a unit of administrative control allocated a [quota](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects) for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, gives it a pool of resources, and creates a project with a ticket to use all the resources in the pool.
 
 	photon tenant create plato
-	photon resource-ticket create --tenant "plato" --name "plato-resources" --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
-	photon project create --tenant "plato" --name "plato-prjt" --resource-ticket "plato-resources" --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
+	photon resource-ticket create --tenant "plato" --name "plato-resources" 
+	    --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, 
+	    persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
+	photon project create --tenant "plato" --name "plato-prjt" 
+	    --resource-ticket "plato-resources" 
+	    --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, 
+	    persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
 	photon tenant set "plato"
 	photon project set "plato-prjt"
 
@@ -98,9 +103,12 @@ When you create a Kubernetes cluster, Photon Controller taps the default flavors
 
 The following sequence of commands provisions some resources for applications. You can skip these commands if you want, but the resources they create might come in handy later when you deploy applications. For more information, see [Flavors](https://github.com/vmware/photon-controller/wiki/Flavors).
 
-	photon -n flavor create --name "vm-basic" --kind "vm" --cost "vm 1 COUNT, vm.cpu 2 COUNT, vm.memory 2 GB" 
-	photon -n flavor create --name "disk-eph" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT"
-	photon -n flavor create --name "disk-persist" --kind "persistent-disk" --cost "persistent-disk 1 COUNT"
+	photon -n flavor create --name "vm-basic" --kind "vm" 
+	       --cost "vm 1 COUNT, vm.cpu 2 COUNT, vm.memory 2 GB" 
+	photon -n flavor create --name "disk-eph" --kind "ephemeral-disk" 
+	       --cost "ephemeral-disk 1 COUNT"
+	photon -n flavor create --name "disk-persist" --kind "persistent-disk" 
+	       --cost "persistent-disk 1 COUNT"
 
 
 ### Setting Up a Network for Use with the Cluster
@@ -118,7 +126,9 @@ From the output of the `photon network create` command, note the network ID and 
 
 You are now ready to create a Kubernetes cluster by running the following command. Replace the example IP addresses with those from your ESXi and network environments. The IP address for the `master-ip` option should contain the static IP address that you want to assign to the Kubernetes cluster. The `etcd` option should also contain a static IP address.
 
-    photon cluster create -n kube-socrates -k KUBERNETES --master-ip 203.0.113.208 --etcd1 203.0.113.209 --container-network 10.2.0.0/16 --dns 203.0.113.1 --gateway 203.0.113.253 --netmask 255.255.0.0 -c 1 --vm_flavor cluster-small 
+    photon cluster create -n kube-socrates -k KUBERNETES --master-ip 203.0.113.208 
+        --etcd1 203.0.113.209 --container-network 10.2.0.0/16 --dns 203.0.113.1 
+        --gateway 203.0.113.253 --netmask 255.255.0.0 -c 1 --vm_flavor cluster-small 
 
 The `cluster create` command prompts you for several inputs. You can press `Enter` to accept the defaults and type `1` to for a worker node, or you can specify the options that you want.
 
@@ -130,8 +140,10 @@ The `photon cluster create --help` command shows descriptions of the options' va
 	   --gateway 			VM network gateway IP address
 	   --netmask 			VM network netmask
 	   --master-ip 			Kubernetes master IP address (required for Kubernetes clusters)
-	   --container-network 		CIDR representation of the container network, e.g. '10.2.0.0/16' (required for Kubernetes clusters)
-	   --etcd1 			Static IP address with which to create etcd node 1 (required for Kubernetes  clusters)
+	   --container-network 		CIDR representation of the container network, 
+	                            e.g. '10.2.0.0/16' (required for Kubernetes clusters)
+	   --etcd1 			Static IP address with which to create etcd node 1 
+	                            (required for Kubernetes  clusters)
 
 ### Checking the Cluster's Resources and Status
 
@@ -312,9 +324,12 @@ And then you can view more information about the cluster by running adding the I
 
 If you mistakenly deleted Photon's default flavors for Kubernetes clusters, you can restore them by running the following commands as the system administrator: 
 
-	photon -n flavor create --name "cluster-master-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 4 COUNT, vm.memory 4 GB"
-	photon -n flavor create --name "cluster-other-vm" --kind "vm" --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
-	photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" --cost "ephemeral-disk 1 COUNT" 
+	photon -n flavor create --name "cluster-master-vm" --kind "vm" 
+	                        --cost "vm 1 COUNT, vm.cpu 4 COUNT, vm.memory 4 GB"
+	photon -n flavor create --name "cluster-other-vm" --kind "vm" 
+	                        --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
+	photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" 
+	                        --cost "ephemeral-disk 1 COUNT" 
 
 #### Dealing with "Not Enough Memory Resource" Errors
 

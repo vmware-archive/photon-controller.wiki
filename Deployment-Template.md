@@ -79,8 +79,8 @@ below.
 ```
 
 ### Deployment with Authentication
-If you enable authentication, please be certain to read the
-[authentication](authentication) page for information on how to configure
+If you enable authentication, see the
+[authentication](Authentication) page for information on how to configure
 Lightwave.
 
 You can **add** the following directives to your `deployment` tree:
@@ -98,21 +98,22 @@ deployment:
 ```
 
 ### Host Metadata
-As you can see [above](#base-template), the you can specify metadata to be
-used by the management nodes.
 
-There are other optional metadata parameters, below:
+
+There are other optional metadata parameters that you can use for the management nodes:
 
 Metadata                              | Description
 --------                              | -----------
-ALLOWED_SERVICES                      | Whitelist of the permitted services on that particular management VM and hypervisor (Lightwave, LoadBalancer, ManagementUi, PhotonControllerCore)
+ALLOWED_SERVICES                      | Whitelist of the permitted services
 ALLOWED_DATASTORES                    | Whitelist of permitted datastores
 ALLOWED_NETWORKS                      | Whitelist of allowed networks
-MANAGEMENT\_VM\_CPU\_COUNT\_OVERWRITE | Number of CPUs for deployed management hosts
-MANAGEMENT\_VM\_MEMORY\_MB\_OVERWRITE | Management VM memory **(in MB)**; must be a power of two
-MANAGEMENT\_VM\_DISK\_GB\_OVERWRITE   | Management VM disk size
+MANAGEMENT\_VM\_CPU\_COUNT\_OVERWRITE | Number of CPUs for the management VMs
+MANAGEMENT\_VM\_MEMORY\_MB\_OVERWRITE | Memory in MB; must be a power of 2
+MANAGEMENT\_VM\_DISK\_GB\_OVERWRITE   | Disk size
 
-See below for an example of how to use these parameters. One difference to note here is that when you enable authentication, you have to specifically add the ALLOWED_SERVICES metadata value and set it to 'Lightwave' for one of the mgmt_hypervisors. This is why you can see there are two sections of hosts in the yml file below. One section with only one mgmt_hypervisor on which lightwave will run and the other section with the rest of the mgmt_hypervisors which would run the other Photon Controller services.
+See below for an example of how to use these parameters. One difference to note here is that when you enable authentication, you have to specifically add the `ALLOWED_SERVICES` metadata value and set it to `Lightwave` for one of the `mgmt_hypervisors`. This is why you can see there are two sections of hosts in the yml file below: One section with only one `mgmt_hypervisor` on which lightwave will run, and another section with the rest of the `mgmt_hypervisors`, which would run the other Photon Controller services.
+
+The `ALLOWED_SERVICES` parameter can accept the following values: `Lightwave`, `LoadBalancer`, `ManagementUi`, `PhotonControllerCore`.
 
 ```
 hosts:

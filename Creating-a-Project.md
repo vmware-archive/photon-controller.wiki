@@ -43,8 +43,13 @@ The `photon project create` command includes the following options:
 A project is tied to a tenant. A tenant is a unit of administrative control allocated a pool of resources for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, gives it a pool of resources, and creates a project with a ticket to use all the resources in the pool.
 
 	photon tenant create plato
-	photon resource-ticket create --tenant "plato" --name "plato-resources" --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
-	photon project create --tenant "plato" --name "plato-prjt" --resource-ticket "plato-resources" --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, persistent-disk 100 COUNT, persistent-disk.capacity 200 GB"
+	photon resource-ticket create --tenant "plato" --name "plato-resources" 
+	   --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, 
+	   persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
+	photon project create --tenant "plato" --name "plato-prjt" 
+	   --resource-ticket "plato-resources" 
+	   --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, 
+	   persistent-disk 100 COUNT, persistent-disk.capacity 200 GB"
 
 Many `photon` subcommands take place in the context of a tenant or a project. To simplify commands for working with a tenant or a project, you can set each to persist as your default. Here's an example: 
 

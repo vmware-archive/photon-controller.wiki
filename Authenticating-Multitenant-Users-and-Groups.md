@@ -1,3 +1,5 @@
+Here's how to work with Lightwave and Photon Controller to authenticate and authorize users and groups in the context of Photon's model of multitenancy. 
+
 **Table of Contents**
 
 -   [Lightwave Security Services](#lightwave-security-services)
@@ -37,8 +39,6 @@ Photon Controller's multitenant model includes the following types of users:
 **Tenant administrators.** A system administrator assigns at least one tenant administrator to each tenant. Under the tenant to which they are assigned, a tenant administrator can create, modify, and delete resource tickets, projects, and other objects scoped under a tenant or a project. A tenant administrator can also manage the security groups associated with the tenant. 
 
 **Project users.** Project users can view and modify project resources, including Kubernetes clusters, VMs, and disks. After a Photon Controller tenant administrator or system administrator sets a security group for a project, the group members are granted project user rights.
-
-Here's how to work with Lightwave and Photon Controller to authenticate and authorize users and groups in the context of Photon's model of multitenancy. 
 
 ### Process Overview 
 
@@ -153,7 +153,7 @@ Here's an example of how to set a group as a tenant administrator. All the membe
 
 	photon tenant set_security_groups plato photon\\tenant-admins
 
-A system administrator can set a Lightwave group that contains a list of users who have rights to administer the entire deployment of Photon Controller. **Important:** The following command overrides the existing groups. Be careful running it because providing the wrong group could remove your access: 
+A system administrator can set a Lightwave group that contains a list of users who have rights to administer the entire deployment of Photon Controller. **Important:** The following command overrides the existing groups. Be careful running it because providing the wrong groups could remove your access: 
 
 	photon deployment set-security-groups photon\\photonControllerAdmins
 

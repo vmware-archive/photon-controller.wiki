@@ -21,7 +21,8 @@ You can make any set of costs for a flavor that you want as long as you follow s
  
 * VM flavors must specify both the vm.cpu cost (this is a COUNT), and the vm.memory cost (units are B, KB, MB, or GB). For example, a VM flavor that specifies 2 CPUs and 4 GB of memory looks specifies costs as "vm.cpu 2 COUNT, vm.memory 4 GB". With the Photon CLI, it looks like this:
     ```
-    photon -n flavor create --name "vm-cpu-memory" --kind "vm" --cost "vm.cpu 2 COUNT, vm.memory 4 GB"
+    photon -n flavor create --name "vm-cpu-memory" --kind "vm" 
+                            --cost "vm.cpu 2 COUNT, vm.memory 4 GB"
     ``` 
 * If you want to limit the total number of VMs a user can create, you’d make a “vm COUNT” cost. Extending the example above, the costs would be: "vm 1 COUNT, vm.cpu 2 COUNT, vm.memory 4 GB". This doesn’t have to be named “vm”, but it’s a conventional way to do it. There must be a corresponding limit in the resource ticket.
  
@@ -37,7 +38,7 @@ You create flavors by using the `photon flavor create` command.  You'll be
 prompted for a few details.
 
 ```
-~ % photon flavor create
+photon flavor create
 Flavor name: tiny
 Flavor kind (persistent-disk, ephemeral-disk, or vm): vm
 
@@ -79,7 +80,7 @@ Total: 6
 To see details about the flavor, run the `photon flavor show <id>` command:
 
 ```
-~ % photon flavor show d168da40-71d2-4ccf-ac94-eda8fa3b081c
+photon flavor show d168da40-71d2-4ccf-ac94-eda8fa3b081c
 Using target 'https://10.18.155.101:443'
 Flavor ID: d168da40-71d2-4ccf-ac94-eda8fa3b081c
   Name:  tiny
