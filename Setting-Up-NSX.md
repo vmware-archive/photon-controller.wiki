@@ -4,7 +4,7 @@
 
 * NSX-T 1.0.1. (In this document, _NSX_ refers to  NSX-T version 1.0.1.)
 * Read NSX release notes.
-* Have dedicated ESXi hosts for NSX installation. The required version of ESXi is stated in the NSX Installation Guide.
+* Have dedicated ESXi hosts for NSX installation. The required version of ESXi is stated in the NSX Installation Guide. You cannot use the same ESXi hosts that you use for NSX for Photon Controller; after NSX is installed, you must install Photon Controller and Lightwave on separate ESXi hosts. 
 * Read the NSX Installation Guide to understand basic NSX concepts.
 * Follow chapter 5 of the NSX Installation Guide to deploy NSX Manager onto an ESXi host.
 * Follow chapter 6 of the NSX Installation Guide to deploy NSX Controller onto an ESXi host.
@@ -32,7 +32,7 @@ Before diving into the details of NSX and DHCP configuration, you need to unders
 In Photon Controller 1.1, a single overlay transport zone is shared by all Photon Controller cloud hosts as well as a single Edge node. The overlay transport zone provides L2 and L3 connectivity between VMs through a  logical switch and logical router.
 
 
-A single VLAN transport zone is also created. The purpose of this VLAN transport zone is to provide connectivity between the logical network and the external network (a.k.a, physical network). The Edge node joins both the overlay transport zone and VLAN transport zone.
+A single VLAN transport zone is also created. The purpose of this VLAN transport zone is to provide connectivity between the logical network and the external, physical network. The Edge node joins both the overlay transport zone and VLAN transport zone.
 
 
 
@@ -48,7 +48,7 @@ A single Tier-0 router is created to provide connectivity with the external netw
 A single DHCP server resides in a separate virtual network, which is manually set up. The DHCP server will handle DHCP requests from every virtual network, through the DHCP relay service configured on each Tier-1 router of the corresponding network. The DHCP server needs a private IP address as well as a public IP address.
 
 
-Below is an example of a three virtual networks setup:
+Below is an example of setup with three virtual networks:
   
 ![image](images/nsx-image12.png)
 
@@ -57,11 +57,11 @@ Below is an example of a three virtual networks setup:
 
 A single Tier-0 router is created and sits between the physical network and the virtual networks. For each virtual network created by Photon Controller, a single Tier-1 router and a single logical switch are created, as shown on the left side of the diagram. The Tier-1 router is configured with a private gateway IP address that is facing the VMs. A DHCP relay service is also attached to the gateway port, which points to the public IP address of the DHCP server. 
 
-The user sets up the dedicated DHCP network manually before deploying Photon Controller, which is shown on the right side of the diagram. The DHCP server has a static private IP address, such as 192.168.1.1. This IP address is only accessible inside the DHCP network, which is gated by the DHCP Tier-1 router. On the DHCP Tier-1 router the gateway IP address is 192.168.1.253 on the gateway port. NAT rules are configured on the DHCP Tier-1 router to translate the public IP address assigned to the DHCP server to its private IP address.
+The user sets up the dedicated DHCP network manually before deploying Photon Controller, which is shown on the right side of the diagram. The DHCP server has a static private IP address, such as 192.168.1.1. This IP address is  accessible only inside the DHCP network, which is gated by the DHCP Tier-1 router. On the DHCP Tier-1 router, the gateway IP address is 192.168.1.253 on the gateway port. NAT rules are configured on the DHCP Tier-1 router to translate the public IP address assigned to the DHCP server to its private IP address.
 
 ## NSX Configuration
 
-After installing NSX components, you will need to configure NSX before deploying Photon Controller. The following steps are required:
+After installing NSX components, you must configure NSX before deploying Photon Controller. The following steps are required:
 
 * Create VLAN transport zone.
 * Create overlay transport zone.
@@ -76,7 +76,7 @@ After installing NSX components, you will need to configure NSX before deploying
 
 ### Create VLAN Transport Zone
 
-Follow the NSX Installation Guide [Chapter 9] to create a VLAN transport zone. The name of the host switch can be arbitrary. The following screenshot provides an example:
+Follow Chapter 9 of the NSX Installation Guide to create a VLAN transport zone. The name of the host switch can be arbitrary. The following screenshot provides an example:
 
 
 ![image](images/nsx-image02.png)
@@ -86,7 +86,7 @@ Follow the NSX Installation Guide [Chapter 9] to create a VLAN transport zone. T
 
 ### Create Overlay Transport Zone
 
-Follow the NSX Installation Guide [Chapter 9] to create an overlay transport zone. The name of the host switch can be arbitrary. The following screenshot provides an example:
+Follow Chapter 9 of the NSX Installation Guide to create an overlay transport zone. The name of the host switch can be arbitrary. The following screenshot provides an example:
 
 ![image](images/nsx-image17.png)
 
@@ -175,11 +175,9 @@ Create a static route for the IP assigned to the port. Click the Tier-0 router, 
 
 ## DHCP Configuration
 
-To configure the DHCP server, you will need to create a dedicated virtual network in NSX to host the server. This chapter describes how to set up such a network as well as how to configure the DHCP server.
+To configure the DHCP server, you will need to create a dedicated virtual network in NSX to host the server. This section describes how to set up such a network as well as how to configure the DHCP server.
 
-* Note: the ESXi host that contains your DHCP server cannot be reused as a Photon Controller CLOUD host.
-
-
+* Note: The ESXi host that contains your DHCP server cannot be reused as a Photon Controller cloud host.  
 
 ### Create DHCP Server Virtual Network
 
@@ -287,7 +285,8 @@ Here is an example YAML deployment file that includes settings for NSX:
       usage_tags:
       - CLOUD 
 
-After NXS is installed, see the [NSX Admin Guide](https://my.vmware.com/group/vmware/details?downloadGroup=NSX-T-101&productId=580&download=true&fileId=6bc7faad4d0419fe9523ba2b80080534&secureParam=740747d3f1afc6f1f69b37ba411d5a0b&uuId=7351cb11-70ca-4009-a1db-926fe745caf1&downloadType=) for instructions on how to manage the virtual network. 
+After NSX is installed, see the [NSX Admin Guide](https://my.vmware.com/group/vmware/details?downloadGroup=NSX-T-101&productId=580&download=true&fileId=6bc7faad4d0419fe9523ba2b80080534&secureParam=740747d3f1afc6f1f69b37ba411d5a0b&uuId=7351cb11-70ca-4009-a1db-926fe745caf1&downloadType=) for instructions on how to manage the virtual network. 
+
 
 
 

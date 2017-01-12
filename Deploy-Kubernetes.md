@@ -12,7 +12,7 @@ First, create a new cluster on Photon Controller for the Tomcat server:
 The container network should be in CIDR format (for example, 10.2.0.0/16).
 
 If you're deploying the cluster on VMware 
-[Workstation](workstation-installation), skip the creation of etcd node 2 to work within the size constraints of your environment.
+Workstation, skip the creation of etcd node 2 to work within the size constraints of your environment.
 
 ### Deploying an App to the Cluster
 Now we want to deploy a basic web server application onto the Kubernetes cluster we
@@ -57,7 +57,7 @@ Congrats: You now have an Apache Tomcat server running on the  Kubernetes
 cluster.
 
 #### Check Out the Application
-We can view our Tomcat application at the following URL
+We can view our Tomcat application at the following URL:
 
 	http://192.168.209.35:30001
 
