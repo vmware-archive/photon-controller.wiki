@@ -1,3 +1,5 @@
+Photon OS is an open-source minimalist Linux operating system from VMware. The operating system is optimized to work as a container run-time environment for VMware vSphere deployments, cloud-computing platforms, and cloud-native applications.
+
 ### Producing a Photon OS VM in Photon Controller
 
 You can download the OVA for the minimal version of Photon OS from Bintray and deploy it in Photon Controller in a matter of seconds. Here's how: 
@@ -33,6 +35,34 @@ After Photon Controller creates the VM, start it by clicking `Actions` in the li
 
 You can now connect to the VM and use it in your clusters or for other purposes. On Photon OS, the default password for the root account is `changeme`, and you must change it when you first login. For security, Photon OS forbids common dictionary words for the root password. 
 
-For information about working with Photon OS, see the [Photon OS Administration Guide](https://github.com/vmware/photon/blob/master/docs/photon-admin-guide.md).
+### Docker Containers on Photon OS
+
+Photon OS includes the open source version of Docker. With Docker, Photon OS becomes a Linux run-time host for containers--that is, a Linux cloud container.
+
+On Photon OS, the Docker daemon is enabled by default. To view the status of the daemon, run this command: 
+
+	systemctl status docker
+
+Docker is loaded and running by default on the full version of Photon OS. On the minimal version, it is loaded but not running by default, so you have to start it: 
+
+	systemctl start docker
+
+To obtain information about Docker, run this command as root: 
+
+	docker info
+
+After you make sure that docker is enabled and started, you can, for example, run the following docker command as root to create a container running Ubuntu 14.04 with an interactive terminal shell: 
+
+	docker run -i -t ubuntu:14.04 /bin/bash
+
+Photon OS also enables you to run a docker container that, in turn, runs Photon OS: 
+
+	docker run -i -t photon /bin/bash
+
+For information about working with Photon OS, see the [Photon OS Administration Guide](https://github.com/vmware/photon/blob/master/docs/photon-admin-guide.md). It includes sections on initializing Photon OS with cloud-init, running Docker containers, and working with Kubernetes.
+
+
+
+
 
 

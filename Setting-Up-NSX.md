@@ -3,8 +3,8 @@
 ## Prerequisites
 
 * NSX-T 1.0.1. (In this document, _NSX_ refers to  NSX-T version 1.0.1.)
+* Have dedicated ESXi hosts for NSX installation. The required version of ESXi is stated in the NSX Installation Guide. You cannot use the same ESXi hosts that you use for NSX for Photon Controller; after NSX is installed, you must install Photon Controller and Lightwave on separate ESXi hosts. Therefore, you will need at least 3 ESXi hosts: one for NSX, one for Photon Controller, and one for the Lightwave security system. NSX itself might require more than 1 ESXi host; see the NSX documentation. 
 * Read NSX release notes.
-* Have dedicated ESXi hosts for NSX installation. The required version of ESXi is stated in the NSX Installation Guide. You cannot use the same ESXi hosts that you use for NSX for Photon Controller; after NSX is installed, you must install Photon Controller and Lightwave on separate ESXi hosts. 
 * Read the NSX Installation Guide to understand basic NSX concepts.
 * Follow chapter 5 of the NSX Installation Guide to deploy NSX Manager onto an ESXi host.
 * Follow chapter 6 of the NSX Installation Guide to deploy NSX Controller onto an ESXi host.
