@@ -11,12 +11,12 @@ First, create a new cluster on Photon Controller for the Tomcat server:
 
 The container network should be in CIDR format (for example, 10.2.0.0/16).
 
-If you're deploying the cluster on 
+If you're deploying the cluster on VMware 
 [Workstation](workstation-installation), skip the creation of etcd node 2 to work within the size constraints of your environment.
 
-### Deploy App to Cluster
+### Deploying an App to the Cluster
 Now we want to deploy a basic web server application onto the Kubernetes cluster we
-created.
+created. Make sure you have the `kubectl` tool installed on your workstation.
 
 #### Linux, Unix, and Mac Users
 * Download the `kubectl` utility for Mac from [https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/darwin/amd64/kubectl](https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/darwin/amd64/kubectl)
@@ -73,9 +73,9 @@ Server pod:
 
 `kubectl -s 192.168.209.35:8080 get pods`
 
-### Environment Size Limitation
+### Dealing with Environment Size Limitations
 After you deploy your app on this cluster, you may need to delete it in order
-to create additional clusters in this small environment.  When you are ready
+to create additional clusters in a small environment.  When you are ready
 to delete it, run the following command: 
 
 `photon cluster delete <cluster_uuid>`
