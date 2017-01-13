@@ -88,9 +88,11 @@ A persistent disk can be attached to a powered-off VM:
 
 Examples: 
 
-	photon vm attach_disk bac117cb-fc32-46e0-abcd-999199c6b6d5 -d dab22828-8cfe-441d-b837-
+	photon vm attach_disk bac117cb-fc32-46e0-abcd-999199c6b6d5 
+					-d dab22828-8cfe-441d-b837-b197adbc651e
 
-	photon vm detach_disk bac117cb-fc32-46e0-abcd-999199c6b6d5 -d dab22828-8cfe-441d-b837-b197adbc651e
+	photon vm detach_disk bac117cb-fc32-46e0-abcd-999199c6b6d5 
+					-d dab22828-8cfe-441d-b837-b197adbc651e
 
 
 ### Attaching an ISO to a VM

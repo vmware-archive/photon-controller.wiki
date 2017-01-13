@@ -54,13 +54,16 @@ Here is the usage information for the `photon network create` command:
 	USAGE:
 	   photon network create [command options] [arguments...]
 	OPTIONS:
-	   --name, -n 		Network name
+	   --name, -n 		    Network name
 	   --description, -d 	Description of network
 	   --portgroups, -p 	PortGroups associated with network (only for physical network)
-	   --routingType, -r 	Routing type for network (only for software-defined network). Supported values are: 'ROUTED' and 'ISOLATED'
-	   --size, -s 		Size of the private IP addresses (only for software-defined network)
-	   --staticIpSize, -f 	Size of the reserved static IP addresses (only for software-defined network)
-	   --projectId, -i 	ID of the project that network belongs to (only for software-defined network)
+	   --routingType, -r 	Routing type for network (only for software-defined network). 
+	                        Supported values are: 'ROUTED' and 'ISOLATED'
+	   --size, -s 		    Size of the private IP addresses (only for software-defined network)
+	   --staticIpSize, -f 	Size of the reserved static IP addresses 
+	                        (only for software-defined network)
+	   --projectId, -i 	ID of the project that network belongs to 
+	                        (only for software-defined network)
 
 ### Setting the Default Network
 

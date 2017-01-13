@@ -2,7 +2,7 @@ Here's how you can use the `photon host` command or the Photon web interface to 
 
 ### Adding an ESXi Host to a Photon Controller Cluster
 
-The Photon Platform web interface lets you add an ESXi host: 
+You can add an ESXi host through the Photon Platform web interface. 
 
 ![The Cloud Page in the web interface](images/host-add.png)
 
@@ -27,7 +27,7 @@ Here's the usage information the `photon host create` command:
 	   --metadata, -m 		metadata for the host
 	   --deployment_id, -d 		deployment id to create host
    
-### Working with ESXi Hosts
+### Viewing Information about ESXi Hosts
 
 List the ESXi hosts in a Photon Controller cluster and show their status: 
 
@@ -44,7 +44,15 @@ Show complete information for a host by citing its ID:
 	  IP:                 198.51.100.44
 	  Tags:               [MGMT CLOUD]
 	  State:              READY
-	  Metadata:           map[MANAGEMENT_VM_DISK_GB_OVERWRITE:80 MANAGEMENT_NETWORK_DNS_SERVER:198.51.98.1 MANAGEMENT_NETWORK_NETMASK:255.255.0.0 MANAGEMENT_NETWORK_IP:198.51.100.207 MANAGEMENT_NETWORK_GATEWAY:198.51.100.253 MANAGEMENT_DATASTORE:datastore1 MANAGEMENT_VM_CPU_COUNT_OVERWRITE:4 MANAGEMENT_PORTGROUP:VM Network MANAGEMENT_VM_MEMORY_MB_OVERWRITE:6144]
+	  Metadata:           map[MANAGEMENT_VM_DISK_GB_OVERWRITE:80 
+	                      MANAGEMENT_NETWORK_DNS_SERVER:198.51.98.1 
+	                      MANAGEMENT_NETWORK_NETMASK:255.255.0.0 
+	                      MANAGEMENT_NETWORK_IP:198.51.100.207 
+	                      MANAGEMENT_NETWORK_GATEWAY: 198.51.100.253 
+	                      MANAGEMENT_DATASTORE:datastore1 
+	                      MANAGEMENT_VM_CPU_COUNT_OVERWRITE:4 
+	                      MANAGEMENT_PORTGROUP:VM Network 
+	                      MANAGEMENT_VM_MEMORY_MB_OVERWRITE:6144]
 	  AvailabilityZone:   
 	  Version:            6.0.0
 
