@@ -6,6 +6,11 @@ If you deployed Photon Controller with authentication, you must connect to the I
 
 	photon target set https://<production_system_ip>:443
 
+If you deployed Photon Controller without authentication turned on, connect to Port `9000`.
+
+	photon target set http://<production_system_ip>:9000
+
+For security, VMware recommends that you run Photon Controller only with authentication turned on. 
 
 ## Logging In to Photon Controller
 

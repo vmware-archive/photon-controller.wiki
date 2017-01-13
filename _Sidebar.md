@@ -29,7 +29,9 @@
     -   [Creating Flavors](/vmware/photon-controller/wiki/Flavors)
     -   [Working with Virtual Machines](/vmware/photon-controller/wiki/Working-with-Virtual-Machines)
     -   [Using a Photon OS VM](/vmware/photon-controller/wiki/Using-Photon-OS)
+    -   [Creating a Network](/vmware/photon-controller/wiki/Creating-a-Network)
     -   [Performing Host Maintenance](/vmware/photon-controller/wiki/Hosts)
+   -   [Working with ESXi Hosts](/vmware/photon-controller/wiki/Working-with-ESXi-Hosts)
     -   [Configuring Your Own Load Balancer](/vmware/photon-controller/wiki/Load-Balancer)
     -   [Troubleshooting](/vmware/photon-controller/wiki/Troubleshooting)
 -   Integration

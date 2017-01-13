@@ -7,7 +7,9 @@ you.
 
 **Port 80**: If Photon Controller is set up without using Lightwave authentication, Photon Controller uses Port 80 for HTTP connections to the web interface. It is not recommended to use Photon Controller without authentication. 
 
-**Port 443**: Photon Controller uses Port 443 for HTTPS connections to the web interface when Photon Controller is set up to use Lightwave authentication. 
+**Port 4343**: Photon Controller uses Port 443 for HTTPS connections to the web interface when Photon Controller is set up to use Lightwave authentication.
+
+**Port 443**: Photon Controller uses Port 443 for command-line and API HTTPS connections when Photon Controller is set up to use Lightwave authentication. 
 
 
 ### Headers
