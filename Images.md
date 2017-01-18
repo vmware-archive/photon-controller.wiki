@@ -10,7 +10,7 @@ virtual machine or disk consumes. Before you can use a VM or disk image,
 a system administrator must create one or more flavors of the right
 kind.
 
-For instructions on how to upload and enable the Kubernetes image, see [Creating a Kubernetes Cluster](Creating-a-Kubernetes-Cluster). 
+For instructions on how to upload and enable the Kubernetes image, see [Creating a Kubernetes Cluster](https://github.com/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster). 
 
 ### Creating Images
 

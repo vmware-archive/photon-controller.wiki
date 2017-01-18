@@ -3,14 +3,14 @@ vmdk, or ISO file. After you upload an OVA for Ubuntu 16.04, for example, you ca
 
 Photon Controller lets you seed the system with images that can be shared among tenants. As a tenant, you can also create your own images without sharing them with other tenants. 
 
-Before you can generate a VM or disk from an image, however, you must create a [flavor](Flavors) for it. A flavor specifies a template for the resources and costs that a disk or VM image consumes. See [Flavors](Flavors). 
+Before you can generate a VM or disk from an image, however, you must create a [flavor](https://github.com/vmware/photon-controller/wiki/Flavors) for it. A flavor specifies a template for the resources and costs that a disk or VM image consumes. See [Flavors](https://github.com/vmware/photon-controller/wiki/Flavors). 
 
-For instructions on how to upload and enable the Kubernetes image, see [Creating a Kubernetes Cluster](Creating-a-Kubernetes-Cluster). 
+For instructions on how to upload and enable the Kubernetes image, see [Creating a Kubernetes Cluster](https://github.com/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster). 
 
 
 ### Setting the Target
 
-To work with Photon Controller from a workstation, you first set the target by using the Photon CLI. Setting the target establishes a connection to Photon Controller. The following command assumes that you set up Photon Controller to [authenticate](authentication) users. 
+To work with Photon Controller from a workstation, you first set the target by using the Photon CLI. Setting the target establishes a connection to Photon Controller. The following command assumes that you set up Photon Controller to [authenticate](https://github.com/vmware/photon-controller/wiki/authentication) users. 
 
 	photon target set https://<ip_address>:443
 

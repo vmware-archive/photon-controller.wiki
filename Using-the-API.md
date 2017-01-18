@@ -22,7 +22,7 @@ Two APIs are unauthenticated:
 2. `/available`: This is meant for use by a load-balancer to determine whether the API is available.
 
 #### Authorization
-Not all users can use all APIs. See  [authentication](Authentication)
+Not all users can use all APIs. See  [authentication](https://github.com/vmware/photon-controller/wiki/Authentication)
  for information on what is available to different users.
 
 #### Tenant and Project scope
@@ -48,7 +48,7 @@ two ports:
 
 #### Lightwave
 Photon Controller uses [Lightwave](https://github.com/vmware/lightwave) for
-authentication; see the instructions on how to [configure Lightwave](Authentication).
+authentication; see the instructions on how to [configure Lightwave](https://github.com/vmware/photon-controller/wiki/Authentication).
 
 #### Tokens
 Almost all API calls require authentication tokens. There are two ways to get the token:

@@ -27,12 +27,12 @@ Controller deployment configuration file, so it's not uncommon for different peo
 
 #### Managing Lightwave
 Similar to the process of creating a system administrator, we must
-[find](determine-lightwave-host) our Lightwave container and  access the
-[dir-cli tool](using-dir-cli-tool) before we can proceed.
+[find](https://github.com/vmware/photon-controller/wiki/determine-lightwave-host) our Lightwave container and  access the
+[dir-cli tool](https://github.com/vmware/photon-controller/wiki/using-dir-cli-tool) before we can proceed.
 
 
 ### Tenant Admins
-As described in the [tenant admin](Authentication) page,
+As described in the [tenant admin](https://github.com/vmware/photon-controller/wiki/Authentication) page,
 the *tenant admin* is assigned per-tenant and is capable of creating and
 deleting projects.
 

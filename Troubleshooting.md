@@ -41,7 +41,7 @@ There can be several root causes:
 * Your ESXi host may be low on resources (usually RAM if installing on Fusion
 or Workstation)
 * You have no correctly added the host to Photon Controller. Carefully review
-the [installation](Install) instructions.
+the installation instructions.
 * Confirm the host is in a **READY** state by running `photon host list`
 * It is also possible one or more critical components in Photon Controller has
 stopped. All the components that make up Photon Controller run inside
@@ -62,7 +62,7 @@ removing the agent VIB from the ESXi VM.
 The original agent will attempt to register itself with your new Photon
 Controller using the old deployment configuration.
 
-You can remove the VIB following [these](FAQ#removing-agent-vib) directions.
+You can remove the VIB following [these](https://github.com/vmware/photon-controller/wiki/FAQ#removing-agent-vib) directions.
 
 #### My services aren't registering properly
 Upon deployment all control plane services should be registered in Zookeeper.
@@ -102,11 +102,10 @@ because of the number of required components: Zookeeper, Master node, Marathon
 node, and finally worker nodes.
 
 You *may* be able to shrink the instances that make up the cluster by
-changing flavors, as listed in [images and flavors](images-and-flavors).
+changing flavors..
 
 It's probably best to simply delete clusters if they're no longer being used,
-though. See [interacting with clusters](interacting-with-clusters) for more
-information.
+though.
 
 #### SwarmMaster Rollout Failure
 A user may occasionally hit a `Failed to rollout SwarmMaster` error, almost
@@ -151,7 +150,7 @@ As mentioned above, you may be able to shrink the instances that make up
 the cluster by changing flavors; see the documentation on images and flavors. 
 
 It's probably best to delete clusters if they're no longer being used,
-though. See [interacting with clusters](interacting-with-clusters).
+though. 
 
 
 ### Uninstallation

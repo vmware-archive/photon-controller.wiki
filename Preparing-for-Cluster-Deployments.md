@@ -1,6 +1,6 @@
 In a production cloud environment, a set of base images are 
 made available for creating virtual machines. If you're wondering why you need base images, take a look at the
-[FAQ](faq#why-do-i-need-base-images).
+[FAQ](https://github.com/vmware/photon-controller/wiki/faq#why-do-i-need-base-images).
 
 If
 you're working with Photon Controller in Workstation or on ESXi, you must download the images. On Fusion, the base images are automatically downloaded for you if you're installing Photon Controller by using the installation script.
@@ -13,7 +13,7 @@ You can download the base image from the following location:
 
 
 ### Uploading Images to Photon Controller
-Once you've download the images, you can upload them to Photon Controller. For more information, see [Images](Images). Here's how to upload a base image for a cluster: 
+Once you've download the images, you can upload them to Photon Controller. For more information, see [Images](https://github.com/vmware/photon-controller/wiki/Images). Here's how to upload a base image for a cluster: 
 
 	photon image create <kubernetes_image_filename> 
 	-n photon-kubernetes-vm.vmdk -i EAGER
@@ -41,6 +41,6 @@ Enable each cluster type with the its image ID:
 	-k KUBERNETES -i "Kubernetes Image ID"
 
 
-Once you've uploaded the base images and enabled the cluster types for your images, you can begin working directly with a cluster framework. See [Creating a Kubernetes Cluster](Creating-a-Kubernetes-Cluster).
+Once you've uploaded the base images and enabled the cluster types for your images, you can begin working directly with a cluster framework. See [Creating a Kubernetes Cluster](https://github.com/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster).
 
 

@@ -1,4 +1,4 @@
-Once you've [found](determine-lightwave-host) your Lightwave container, you
+Once you've [found](https://github.com/vmware/photon-controller/wiki/determine-lightwave-host) your Lightwave container, you
 must enter the container so that you can administer the Lightwave instance by using
 the `dir-cli` tool.
 
@@ -17,4 +17,4 @@ Third, go to the directory that contains the Lightwave `dir-cli` tool:
 
 	cd /opt/vmware/bin
 
-You can now run `dir-cli` commands; see [Authentication](Authentication#configuring-authentication).
+You can now run `dir-cli` commands; see [Authentication](https://github.com/vmware/photon-controller/wiki/Authentication#configuring-authentication).

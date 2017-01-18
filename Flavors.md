@@ -1,5 +1,5 @@
 A flavor is a named collection of _costs_ for a VM or disk image. 
-Flavors are closely related to [resource tickets](Tenants,-Resource-Tickets,-and-Projects):
+Flavors are closely related to [resource tickets](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects):
 The costs that a flavor specifies are subtracted from the total allocation in 
 the resource ticket you are using.
 
@@ -91,7 +91,7 @@ Flavor ID: d168da40-71d2-4ccf-ac94-eda8fa3b081c
 
 ### Create Cluster with New Flavor
 If you want to shrink the instances that make up your Mesos cluster.
-After going through the process of [creating](#creating-flavors) your new
+After going through the process of [creating](https://github.com/vmware/photon-controller/wiki/#creating-flavors) your new
 flavor, re-create the cluster using the new sizing.
 
 `photon cluster create -n Mesos2 -k MESOS <...> --vm_flavor tiny`

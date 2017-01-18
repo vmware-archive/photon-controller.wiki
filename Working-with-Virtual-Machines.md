@@ -52,7 +52,7 @@ You can use the `photon vm networks` command to get more information about a VM'
 
 Persistent disks endow virtual machines with resources for a project. You can attach a persistent disk to a VM, but after you discard the VM, the disk persists. Disks stick with a project, and they cannot be used by other projects. 
 
-Photon Controller categorizes persistent disks as a type of [flavor](Flavors), subtracting each persistent disk from the resources allocated to a project. 
+Photon Controller categorizes persistent disks as a type of [flavor](https://github.com/vmware/photon-controller/wiki/Flavors), subtracting each persistent disk from the resources allocated to a project. 
 
 The following example commands assume you have set the default project. 
 

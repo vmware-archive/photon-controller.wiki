@@ -80,7 +80,7 @@ below.
 
 ### Deployment with Authentication
 If you enable authentication, see the
-[authentication](Authentication) page for information on how to configure
+[authentication](https://github.com/vmware/photon-controller/wiki/Authentication) page for information on how to configure
 Lightwave.
 
 You can **add** the following directives to your `deployment` tree:
