@@ -159,7 +159,8 @@ A system administrator can set a Lightwave group that contains a list of users w
 
 All the commands to set security groups can contain a comma-separated list of groups; example: 
 
-	photon deployment set-security-groups photon\\photonControllerAdmins, photon\\Administrators, photon\\superUsers
+	photon deployment set-security-groups photon\\photonControllerAdmins, 
+	       photon\\Administrators, photon\\superUsers
 
 
 ### Connecting to the Load Balancer for Secure Login
@@ -215,7 +216,7 @@ A project is a way to allocate the pool of resources assigned to a tenant throug
 Tenant administrators create projects based on a resource ticket and can impose project-specific limits on ticketed resources. A project can be granted the right to use all or part of a ticket's resources. Project users can create VMs and disks by paring images with flavors.
 
 
-For more information about tenants, projects, and resources, see [Working with Tenants, Resource Tickets, and Projects](Tenants,-Resource-Tickets,-and-Projects).
+For more information about tenants, projects, and resources, see [Working with Tenants, Resource Tickets, and Projects](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects).
 
 
 

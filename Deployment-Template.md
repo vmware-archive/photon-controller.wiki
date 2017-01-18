@@ -19,7 +19,7 @@ hosts:
     password: <mgmt_hypervisor1_password>
     usage_tags:
       - MGMT
-  - address_ranges: 10.34.126.13-10.34.126.15
+  - address_ranges: 198.51.100.13-198.51.100.15
     username: <cloud_host_username>
     password: <cloud_host_password>
     usage_tags:

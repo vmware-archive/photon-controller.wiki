@@ -22,7 +22,7 @@ In the Auth section, the endpoint IP address is where the Lightwave container is
 
 #### Using the Lightwave dir-cli Utility
 
-The Lightwave directory command-line interface lets you manage the Lightwave directory. With the `dir-cli` utility, you can create a system administrator account for Photon Controller. You can also create other users and groups. The users can be system administrators, tenant administrators, and tenants; for mor information, see [Understanding Multitenancy](Understanding-Multitenancy). 
+The Lightwave directory command-line interface lets you manage the Lightwave directory. With the `dir-cli` utility, you can create a system administrator account for Photon Controller. You can also create other users and groups. The users can be system administrators, tenant administrators, and tenants; for mor information, see [Understanding Multitenancy](https://github.com/vmware/photon-controller/wiki/Understanding-Multitenancy). 
 
 The `dir-cli` tool runs in a Docker container on the Photon Controller management VM dedicated to Lightwave. To use the tool, you must establish an SSH connection the management VM runing Lightwave and then opening a Bash shell in the container. 
 
@@ -51,9 +51,9 @@ You can create a system administrator by running the following commands:
 * Create user: `./dir-cli user create --account pc-admin --user-password Passw0rd! --first-name pc --last-name admin`
 * Add user to group: `./dir-cli group modify --name photonControllerAdmins --add pc-admin`
 
-Each command prompts you for an admin password: Use the one you provided in the [deployment YAML](deployment-template) file as the value of `oauth_password`. 
+Each command prompts you for an admin password: Use the one you provided in the [deployment YAML](https://github.com/vmware/photon-controller/wiki/deployment-template) file as the value of `oauth_password`. 
 
-The `photonControllerAdmins` group is defined in the [deployment.yml](deployment-template).
+The `photonControllerAdmins` group is defined in the [deployment.yml](https://github.com/vmware/photon-controller/wiki/deployment-template).
 
 Type `exit` to get out of the container and then `exit` again to get out of the SSH  session.
 
@@ -68,7 +68,7 @@ In the command, `oauth_tenant` is the Photon Controller security domain; it shou
 
 	photon target login --username pc-admin@esxcloud --password 'Your$ecret1!'
 
-You can now use the system administrator account to create [tenants, projects and users](creating-tenants-projects-and-users).
+You can now use the system administrator account to create [tenants, projects and users](https://github.com/vmware/photon-controller/wiki/creating-tenants-projects-and-users).
 
 
 
@@ -93,8 +93,8 @@ Controller deployment configuration file, so it's not uncommon for different peo
 
 #### Managing Lightwave
 Similar to the process of creating a system administrator, we must
-[find](determine-lightwave-host) our Lightwave container and  access the
-[dir-cli tool](using-dir-cli-tool) before we can proceed.
+[find](https://github.com/vmware/photon-controller/wiki/determine-lightwave-host) our Lightwave container and  access the
+[dir-cli tool](https://github.com/vmware/photon-controller/wiki/using-dir-cli-tool) before we can proceed.
 
 ### Tenant Admins
 The *tenant admin* is assigned per-tenant and is capable of creating and

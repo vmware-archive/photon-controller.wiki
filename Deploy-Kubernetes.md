@@ -29,7 +29,11 @@ created. Make sure you have the `kubectl` tool installed on your workstation.
 * Download the `kubectl` utility for Microsoft Windows from Google
 [here](https://github.com/kubernetes/kubernetes/releases/tag/v1.0.1)
 * Unzip and untar the downloaded zip and use `kubectl.exe` from the source
-tree `platforms/windows/amd64/kubectl.exe`
+tree as follows: 
+
+
+`platforms/windows/amd64/kubectl.exe`
+
 
 #### Download Replication Controller and Service Files
 
