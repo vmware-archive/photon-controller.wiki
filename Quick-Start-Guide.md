@@ -6,3 +6,12 @@ The Quick Start Guide is at the following URL:
 
 [https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf)
 
+### User Guide 
+
+The [Photon Controller User Guide](https://vmware.github.io/photon-controller/assets/files/photon-platform-user-guide.pdf) combines the quick start guide with most of the wiki pages into a PDF. It describes how to install Photon Controller, integrate with VMware NSX and vSAN, and work with Photon Platform. The user guide is at the following URL:
+
+[https://vmware.github.io/photon-controller/assets/files/photon-platform-user-guide.pdf](https://vmware.github.io/photon-controller/assets/files/photon-platform-user-guide.pdf)
+
+
+
+
