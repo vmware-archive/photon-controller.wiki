@@ -1,4 +1,4 @@
-﻿Here's how to set up VMware NSX-T to work with Photon Controller. You must set up NSX-T before installing Photon Controller. After NSX-T is installed and configured to work with Photon Controller, you add the information about the NSX network to Photon Controller's YAML deployment file.  
+Here's how to set up VMware NSX-T to work with Photon Controller. You must set up NSX-T before installing Photon Controller. After NSX-T is installed and configured to work with Photon Controller, you add the information about the NSX network to Photon Controller's YAML deployment file.  
 
 ## Prerequisites
 
@@ -213,7 +213,7 @@ You will need to enable route advertisement so that other Tier-1 routers can rea
 
 
 
-Finally, create the NAT rules to map the public IP address to the private IP address. You will create a DNAT rule that maps your DHCP server's private IP address (Translated IP) to its public IP address (Destination IP).You will also create a SNAT rule that is the reserve of the DNAT rule (private IP address as Source IP and public IP address as Translated IP). Note that you will need to configure your physical router’s routing table. The routing table needs to route traffic to the public IP address through the VLAN IP address you configured in the previous [Connect Tier-0 Router to External Network] section. 
+Finally, create the NAT rules to map the public IP address to the private IP address. You must create a DNAT rule that maps your DHCP server's private IP address (Translated IP) to its public IP address (Destination IP). You must also create a SNAT rule that is the reserve of the DNAT rule (private IP address as Source IP and public IP address as Translated IP). You must configure your physical router’s routing table. The routing table needs to route traffic to the public IP address through the VLAN IP address you configured in the previous [Connect Tier-0 Router to External Network] section. 
 
 ### Deploy DHCP Server
 
@@ -286,6 +286,9 @@ Here is an example YAML deployment file that includes settings for NSX:
       - CLOUD 
 
 After NSX is installed, see the [NSX Admin Guide](https://my.vmware.com/group/vmware/details?downloadGroup=NSX-T-101&productId=580&download=true&fileId=6bc7faad4d0419fe9523ba2b80080534&secureParam=740747d3f1afc6f1f69b37ba411d5a0b&uuId=7351cb11-70ca-4009-a1db-926fe745caf1&downloadType=) for instructions on how to manage the virtual network. 
+
+
+
 
 
 
