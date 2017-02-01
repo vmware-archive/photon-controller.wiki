@@ -88,11 +88,3 @@ Flavor ID: d168da40-71d2-4ccf-ac94-eda8fa3b081c
   Cost:  [vm.cpu 1 COUNT vm.memory 512 MB]
   State: READY
 ```
-
-### Create Cluster with New Flavor
-If you want to shrink the instances that make up your Mesos cluster.
-After going through the process of [creating](https://github.com/vmware/photon-controller/wiki/#creating-flavors) your new
-flavor, re-create the cluster using the new sizing.
-
-`photon cluster create -n Mesos2 -k MESOS <...> --vm_flavor tiny`
-
