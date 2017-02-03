@@ -7,7 +7,9 @@ A typical installation is to have a small set of image datastores shared between
 hosts (usually, one image datastore per host) and one or more local datastores
 on each host.
 
-When you create an image in Photon Controller, you specify that it is `ON_DEMAND` or `EAGER`. In either case, it will be transferred to all image datastores in the system. If you specify `EAGER`, it will also be transferred to all the other datastores in the system. This can result in faster VM creation, but it uses more storage. If you specify `ON_DEMAND` and the ESXi host that was chosen to host the VM has a datastore in addition to the image datastore, the image will be copied from the image datastore to that datastore. If there is more than one local datastore, a single datastore is chosen. A datastore specified as `ON_DEMAND` uses less storage, but it takes longer to create the VM. 
+When you create an image in Photon Controller, you mark it as either `ON_DEMAND` or `EAGER`. Both types are  transferred to all image datastores in the system. If you specify `EAGER`, it will also be transferred to all the other datastores in the system. This approach can result in faster VM creation, but it uses more storage. 
+
+If you specify `ON_DEMAND` and the ESXi host that was chosen to host the VM has a datastore in addition to the image datastore, the image will be copied from the image datastore to that datastore. If there is more than one local datastore, a single datastore is chosen. A datastore specified as `ON_DEMAND` uses less storage, but it takes longer to create the VM. 
 
 When you configure Photon Controller, you can specify the set of allowed datastores. If you do not specify the set, Photon Controller uses all the datastore that it finds. Images will only be replicated or copied to the set of allowed datastores. 
 
