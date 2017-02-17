@@ -1,6 +1,6 @@
 This page lists the guides published for each release. The current release is Photon Controller 1.1.0. You can find the release notes for the current and the past releases at [Release Notes](https://github.com/vmware/photon-controller/wiki/Release-Notes).
 
-### Version 1.1
+### Version 1.1.0
 
 * [Release Notes for 1.1.0](https://github.com/vmware/photon-controller/releases/download/v1.1.0/release-notes-for-pc-1.1.pdf).
 
