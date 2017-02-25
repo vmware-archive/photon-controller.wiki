@@ -115,7 +115,7 @@ The following sequence of commands provisions some resources for applications. Y
 
 Finally, make a network for the cluster and set it as the default: 
 
-	photon network create --name "vm-network" -portgroups "VM Network" 
+	photon network create --name "vm-network" --portgroups "VM Network" 
 
 From the output of the `photon network create` command, note the network ID and then use it to set the default network in the following command:
 
