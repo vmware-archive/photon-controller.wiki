@@ -5,11 +5,7 @@
 -   [User Guide](https://vmware.github.io/photon-controller/assets/files/photon-platform-user-guide.pdf)
 -   Installation and Setup
     -   [Getting Started](/vmware/photon-controller/wiki/Quick-Start-Guide)
-    -   [Requirements](/vmware/photon-controller/wiki/Installation-Requirements)
-    -   [Installing on ESXi](/vmware/photon-controller/wiki/esxi-installation)
     -   [YAML Deployment Template](/vmware/photon-controller/wiki/Deployment-Template)
-    -   [Setting Up Authentication](/vmware/photon-controller/wiki/Authentication#configuring-authentication)
-    -   [Installing on VMware Workstation](/vmware/photon-controller/wiki/Workstation-Installation)
 -   Deploying Clusters
     -   [Creating a Kubernetes Cluster](/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster)
     -   [Preparing to Deploy Clusters](/vmware/photon-controller/wiki/Preparing-for-Cluster-Deployments)
@@ -37,7 +33,6 @@
     -   [Troubleshooting](/vmware/photon-controller/wiki/Troubleshooting)
 -   Integration
     -   [vSAN](/vmware/photon-controller/wiki/Deploying-vSAN-for-Photon-Platform)
-    -   [NSX](/vmware/photon-controller/wiki/Setting-Up-NSX)
 -   API
     -   [API Documentation](/vmware/photon-controller/wiki/API-Documentation)
     -   [Using the API](/vmware/photon-controller/wiki/Using-the-API)

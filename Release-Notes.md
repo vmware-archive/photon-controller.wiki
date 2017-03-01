@@ -1,4 +1,4 @@
-## Photon Controller 1.1 Release Notes
+## Photon Controller 1.1.0 Release Notes
 
 ### Supported Platforms
 
