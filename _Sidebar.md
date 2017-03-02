@@ -33,6 +33,7 @@
     -   [Troubleshooting](/vmware/photon-controller/wiki/Troubleshooting)
 -   Integration
     -   [vSAN](/vmware/photon-controller/wiki/Deploying-vSAN-for-Photon-Platform)
+    -   [NSX](/vmware/photon-controller/wiki/Setting-Up-NSX)
 -   API
     -   [API Documentation](/vmware/photon-controller/wiki/API-Documentation)
     -   [Using the API](/vmware/photon-controller/wiki/Using-the-API)
