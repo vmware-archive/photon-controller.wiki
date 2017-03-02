@@ -1,3 +1,57 @@
+## VMware Photon Platform 1.1.1 Release Notes
+
+
+### Supported Platforms
+
+* VMware ESXi 6.0.0 Patch 201611001 (ESXi600-201611001), which you can find by searching for patches for ESXi 6.0.0 on [My VMware Product Patches](https://my.vmware.com/group/vmware/patch) at [https://my.vmware.com/group/vmware/patch](https://my.vmware.com/group/vmware/patch).
+* Lightwave version 1.0.3.
+* NSX-T version 1.1.
+* vSAN for Photon Platform version 1.1.
+* ESXi 6.5 is unsupported at this time.
+
+
+### Installation
+
+* A new installer makes deploying Photon Platform easier, more robust, and more secure.
+* The YAML deployment template has been restructured to be more intuitive.
+* The installer includes extensible logging.
+
+### Security
+
+* The new installer requires the use of authentication. You can neither deploy Photon Platform without authentication nor turn off authentication after you deploy the platform.
+* The new installer removes plain text passwords from the configuration and the cloudstore.
+* Photon Platform and Xenon have been updated to use the VECS endpoint certificate store instead of the previous Java Key Store, making it easier to rotate the certificates used by Photon Platform.
+
+### Networking
+
+* Photon Platform 1.1.1 upgrades the networking fabric to NSX-T 1.1. 
+* The DHCP installation no longer requires two subnets when Photon Platform is installed with NSX-T. This change simplifies and improves DHCP installation.
+* Networking components in Photon Platform have been enhanced to work with the new installer's workflow.
+* NSX host provisioning is supported only with the default uplink profile. 
+
+
+### Command-Line Interface
+
+* The CLI utility has been updated to support refreshing tokens.
+* The CLI utility has also been updated to align with changes to the installation process. You no longer deploy Photon Platform by using the Photon CLI on your Linux, Mac, or Windows workstation. 
+* The installer VM now includes a command-line utility to set up Photon Platform.
+* Before you can add a new ESXi host to a Photon Platform cluster of ESXi hosts, you must install the Photon agent VIBS on the new ESXi host. 
+
+### Kubernetes
+
+* Kubernetes has been upgraded to version 1.5.1. 
+
+### Harbor
+
+* The Harbor Docker Registry has been upgraded to version 0.4.1.
+
+### Other
+
+* For instructions on how to install Photon Platform 1.1.1 by using the new installer, see the [Quick Start Guide](https://github.com/vmware/photon-controller/wiki/Quick-Start-Guide). It's available on our [GitHub wiki](https://github.com/vmware/photon-controller/wiki). 
+
+
+
+
 ## Photon Controller 1.1.0 Release Notes
 
 ### Supported Platforms

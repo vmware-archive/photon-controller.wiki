@@ -54,14 +54,14 @@ Download the Kubernetes disk image for Photon Controller from the following URL 
 
 [https://github.com/vmware/photon-controller/releases](https://github.com/vmware/photon-controller/releases)
 
-The Kubernetes image is packaged as an OVA; it has a file name that looks like this, though the version and build numbers might be different: 
+The Kubernetes image is packaged as an OVA; it has a file name that looks like this, though the version, build, and other numbers might be different: 
 
-    kubernetes-1.4.3-pc-1.1.0-5de1cb7.ova
+    kubernetes-1.5.1-pc-1.1.1-5de1cb7.ova
 
 Upload the the Kubernetes image to Photon Controller by running the following commands as the system administrator, replacing the variables with the IP address of the load balancer for the Photon Controller management plane:   
 
 	photon target set https://mgmt-ip-address:443
-	photon image create kubernetes-1.4.3-pc-1.1.0-5de1cb7.ova -n kube1 -i EAGER
+	photon image create kubernetes-1.5.1-pc-1.1.1-5de1cb7.ova -n kube1 -i EAGER
 
 The upload takes a few minutes. When it finishes, enable the image by obtaining its ID with the `photon image list` command and using it to replace the variable in the `enable-cluster-type` command:
 
@@ -182,9 +182,7 @@ You'll need the Kubernetes command-line interface, `kubectl`, which you can quic
 
 ![Install kubectl](images/kube-get-cli.png)
 
-Or you can download the version of `kubectl` for a 64-bit Linux machine from the following URL, or see the [Kubernetes user guide](http://kubernetes.io/docs/user-guide/) for instructions on how to download versions for other operating systems: 
-
-[https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/linux/amd64/kubectl](https://storage.googleapis.com/kubernetes-release/release/v1.4.3/)
+Or you can download the version of `kubectl` for a 64-bit Linux machine from the Kubernetes web site; see the [Kubernetes user guide](http://kubernetes.io/docs/user-guide/) for instructions on how to download versions for other operating systems.
 
 After you download `kubectl`, install it by changing its mode bits so that it is executable and then moving it to `/usr/local/bin`. Here's an example: 
 
@@ -312,7 +310,7 @@ And then you can view more information about the cluster by running adding the I
 	dns:10.118.98.1 
 	container_network:10.2.0.0/16 
 	netmask:255.255.0.0 
-	cluster_version:v1.4.3 g
+	cluster_version:v1.5.1 g
 	ateway:10.118.101.253 
 	cluster_ui_url:http://10.118.101.208:8080/ui 
 	etcd_ips:10.118.101.209 

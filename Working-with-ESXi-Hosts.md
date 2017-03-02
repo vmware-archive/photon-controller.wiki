@@ -1,32 +1,75 @@
-Here's how you can use the `photon host` command or the Photon web interface to work with ESXi hosts. You can, for example, add ESXi hosts to your Photon Controller cluster by using the `photon host create` command. Adding ESXi hosts to the cluster can expand the cluster's capacity for computation and storage so that you can run more VMs or create larger Kubernetes clusters. 
+Here's how you to work with ESXi hosts. You can, for example, add ESXi hosts to your Photon Controller cluster.  Adding ESXi hosts to the cluster can expand the cluster's capacity for computation and storage so that you can run more VMs or create larger Kubernetes clusters. 
 
 ### Adding an ESXi Host to a Photon Controller Cluster
 
-You can add an ESXi host through the Photon Platform web interface. 
+Connect to the Photon Platform installer VM as root by using SSH; example: 
 
-![The Cloud Page in the web interface](images/host-add.png)
+	ssh root@198.51.100.212
 
-You can also add an ESXi host by using the `photon host create` command: 
+(The default password for the installer VM, if you haven't changed it, is `changeme`.)
+
+The Photon Platform installer VM includes a command-line utility that you use to install the Photon Platform VIBs on an ESXi host that you want to add to a Photon cluster. Here's the help for the command to install the VIBS on an ESXi host so that you can add it: 
+
+	/opt/vmware/photon/controller/bin/photon-setup agent help
+	Usage: photon-setup agent <command> <arguments>
+	Command:
+	    install
+	    help
+	agent install:
+	    -esxi_host      <ESXi hostname or IP Address>
+	    -esxi_password  <Password to ESXi host>
+	    -lw_domain      <Lightwave domain name>
+	    -lw_password    <Lightwave domain Administrator password>
+	    -lw_dns         <Lightwave preferred DNS>
+	    -syslog_server  <Syslog endpoint>
+
+Here's an example of the command to install the VIBs on an ESXi host: 
+
+	/opt/vmware/photon/controller/bin/photon-setup agent 
+	-esxi_host 192.0.2.23
+	-esxi_password  Secret1!
+	-lw_domain      lightwave-1.example.com
+	-lw_password    TopSecret!
+	-lw_dns         198.51.100.1
+
+After you install the VIBs, you can terminate your SSH connection to the installer VM and use the Photon CLI on your workstation to add the ESXi host to the cluster by using the `photon host create` command: 
 
 	photon host create --username root --password ESXiHostPw --address <ip-address-of-new-ESXi-host>
 
 Here's the usage information the `photon host create` command: 
 
+	photon host create -h
 	NAME:
-	   photon host create - Create a new host
+	   photon host create - Add a new host
 
 	USAGE:
-	   photon host create [command options] [arguments...]
+	   photon host create [command options]  
+
+	DESCRIPTION:
+	   Add a new host to Photon Controller. You must a system administrator to add a host.
 
 	OPTIONS:
-	   --username, -u 		username to create host
-	   --password, -p 		password to create host
-	   --address, -i 		ip address of the host
-	   --availability_zone, -z 	availability zone of the host
-	   --tag, -t 			tag for the host
-	   --metadata, -m 		metadata for the host
-	   --deployment_id, -d 		deployment id to create host
-   
+	   --username value, -u value           username to create host
+	   --password value, -p value           password to create host
+	   --address value, -i value            ip address of the host
+	   --availability_zone value, -z value  availability zone of the host
+	   --tag value, -t value                tag for the host
+	   --metadata value, -m value           metadata for the host   
+
+  
+After you create the host, you must provision it with the `photon host provision` command so that it is in a ready state: 
+
+	photon host provision -h
+	NAME:
+	   photon host provision - Provision host with given id
+
+	USAGE:
+	   photon host provision <host-id>
+
+	DESCRIPTION:
+	   Provision a host given its id. You must be a system administrator to do this.
+	   This will configure photon controller agent and make the host ready.
+
 ### Viewing Information about ESXi Hosts
 
 List the ESXi hosts in a Photon Controller cluster and show their status: 

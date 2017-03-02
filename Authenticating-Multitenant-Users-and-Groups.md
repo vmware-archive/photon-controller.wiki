@@ -7,8 +7,6 @@ Here's how to work with Lightwave and Photon Controller to authenticate and auth
 -   [Process Overview](#process-overview)
 -   [Connecting to the Lightwave Management
     VM](#connecting-to-the-lightwave-management-vm)
--   [Gaining Access to the Docker Container Running
-    Lightwave](#gaining-access-to-the-docker-container-running-lightwave)
 -   [Creating a System Administrator in
     Lightwave](#creating-a-system-administrator-in-lightwave)
 -   [Creating a Tenant Administrator](#creating-a-tenant-administrator)
@@ -44,8 +42,7 @@ Photon Controller's multitenant model includes the following types of users:
 
 The process of creating users and groups goes like this: 
 
-1. Find the virtual machine running Lightwave so that you can access Lightwave to create users and groups. 
-1. Connect to the Docker container running Lightwave to use the directory command-line utility. 
+1. Connect over SSH to the virtual machine running Lightwave and use the directory command-line utility to create users and groups.  
 1. Create a system administrator group and user for Photon Controller so that you can log on to Photon Controller and be authenticated with Lightwave. 
 1. Optionally create additional users and groups in Lightwave by using the Lightwave directory utility. 
 1. Log in to Photon Controller as the system administrator, a tenant administrator, or a project user.    
@@ -53,38 +50,58 @@ The process of creating users and groups goes like this:
 
 ### Connecting to the Lightwave Management VM
 
-Before you can create users and groups in Lightwave for use in Photon Controller, you must find the Lightwave management VM, connect to it with SSH, and then enter the Docker container running the Lightwave service. 
+You can log in to the Lightwave service with SSH and create additional users and groups. 
 
-First, find the end point IP address of the Lightwave container by running the following commands with the Photon command-line utility on a workstation that's connected to Photon Controller: 
+Before you can log in with SSH, however, you must access the VM through its console in ESXi and modify the VM's SSH configuration file to permit root login.  
 
-	photon deployment show
+To permit root login over SSH, open `/etc/ssh/sshd_config` with the vim text editor and set all three instances of `PermitRootLogin` to `yes`. After you modify and save the SSH daemon's configuration file, you must restart the sshd daemon for the changes to take effect:
 
-Connect to the Lightwave VM with SSH; the default password is `vmware`.
+    systemctl restart sshd
 
-	ssh esxcloud@<IPaddressOfAuthEndPoint>  
+Then connect to the Lightwave VM with SSH using the root account and password that you set in the YAML file for the Lightwave VM; example:  
 
-### Gaining Access to the Docker Container Running Lightwave
+	 ssh root@<IPaddressOfLightwaveVM>   
 
-After logging in to the Lightwave VM with SSH, you can connect to the Docker container running the Lightwave service: 
+After you log in to the Lightwave VM with SSH, change directories: 
 
-`docker exec -it Lightwave bash`
+    cd /opt/vmware/bin
 
-Change directories to the directory containing the Lightwave directory management command-line utility, called `dir-cli`: 
+Using the Lightwave adminstrator password that you defined in the YAML configuration filea when prompted, run the following Lightwave directory commands to create a group, create a user, and add the user to the group.
 
-`cd /opt/vmware/bin`
+	./dir-cli ssogroup create --name "photonControllerAdmins"
+	./dir-cli user create --account pc-admin --user-password 'Your$ecret1!' 
+	                      --first-name pc --last-name admin
+	./dir-cli group modify --name photonControllerAdmins --add pc-admin
 
-You can now use the Lightwave `dir-cli` tool to create a system administrator, a tenant administrator, and a project user for Photon Controller by using the following sequence of commands: 
+When you are done, type `exit` again to leave the SSH session.
 
-	./dir-cli ssogroup create --name "NameOfGroup"
-	./dir-cli user create --account <account-name> --user-password 'Your$ecret1!' 
-	                      --first-name <firstName> --last-name <lastName>
-	./dir-cli group modify --name <NameOfGroup> --add firstName-lastName 
+**Connecting to the Lightwave Web Interface**
+
+You can also create users and groups by the Lightwave web interface. To connect to it, you must first add a Lightwave entry to the `/etc/hosts` file of your Linux workstation so that your browser can use the hostname that you set for the Lightwave VM instead of its IP address. 
+
+Here's an example of how to add a Lightwave entry to `/etc/hosts`: 
+
+    ##
+    # Host Database
+    #
+    # localhost is used to configure the loopback interface
+    # when the system is booting.  Do not change this entry.
+    ##
+    127.0.0.1   localhost
+    255.255.255.255 broadcasthost
+    ::1             localhost
+    198.51.33.10    lightwave-1.example.com
+  
+You can now connect to the Lightwave VM by connecting to its full hostname over HTTPS; example: 
+
+    https://lightwave-1.example.com
+
 
 ### Creating a System Administrator in Lightwave
 
 After you first deploy Photon Controller with authentication turned on, you must log in to the Lightwave management VM and create a Photon Controller system administrators group that contains a user. When you're done, the user is a system administrator who can create tenants and project users on Photon Controller.
 
-Using the password defined in the `oauth_password` key of your deployment template (`L1ghtwave!` in the example in the [quick start guide](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf)), you can run Lightwave directory commands similar to the following examples to create a group in Lightwave, create a user, and add the user to the group. 
+Using the administrator password defined in the your YAML deployment template (`L1ghtwave!` in the example in the [quick start guide](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf)), you can run Lightwave directory commands similar to the following examples to create a group in Lightwave, create a user, and add the user to the group. 
 
 	./dir-cli ssogroup create --name "photonControllerAdmins"
 	./dir-cli user create --account pc-admin --user-password 'Your$ecret1!' 
@@ -175,13 +192,13 @@ Since you deployed Photon Controller with authentication, you must connect to th
 
 	photon target set -c https://<production_system_ip>:443
 
-And then you can log in by using the `pc-admin` account at `oauth_tenant` that you created in the Lightwave directory. Lightwave authenticates the user.
+And then you can log in by using the `pc-admin` account  that you created in the Lightwave directory. Combine the account name with the domain name defined in your YAML template. Lightwave authenticates the user.
 
-	photon target login --username pc-admin@<oauth_tenant> --password 'Your$ecret1!'
+	photon target login --username pc-admin@<domain> --password 'Your$ecret1!'
 
-Here is an example. In the sample YAML file used by the quick start guide, the `oauth_tenant` is set to `esxcloud`---so `<oauth_tenant>` is replaced with `esxcloud`. (You may have used a different name for the `oauth_tenant`, such as `photon`.)
+Here is an example:
 
-	photon target login --username pc-admin@esxcloud --password 'Your$ecret1!'
+	photon target login --username pc-admin@example.com --password 'Your$ecret1!'
 
 Finally, check your work: 
 
