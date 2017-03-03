@@ -43,7 +43,6 @@
     -   [Compiling the CLI Tool](/vmware/photon-controller/wiki/Compile-Photon-Controller-CLI)
     -   [Installing on Photon OS](/vmware/photon-controller/wiki/RPM-Installation-on-Photon-OS)
 -   References
-    -   [FAQ](/vmware/photon-controller/wiki/FAQ)
     -   [Photon Platform FAQ](https://www.vmware.com/content/dam/digitalmarketing/vmware/en/pdf/products/vsphere/vmware-photon-platform-faq.pdf)
     -   [Photon Platform Data Sheet](https://www.vmware.com/content/dam/digitalmarketing/vmware/en/pdf/products/vsphere/vmware-photon-platform-datasheet.pdf)
     -   [Photon OS](https://github.com/vmware/photon)
