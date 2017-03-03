@@ -2,7 +2,7 @@ This page has links to the Photon Platform bits and related tools, along
 with checksums for validating the integrity of the files.
 
 #v1.1.1 Release
-See the [release notes](/vmware/photon-controller/wiki/Release-Notes#photon-controller-111-release-notes) for a list of relevant changes.
+See the [release notes](/vmware/photon-controller/wiki/Release-Notes#vmware-photon-platform-111-release-notes) for a list of relevant changes.
 
 ## Files & Hashes
 binary              | hash
