@@ -1,10 +1,7 @@
 This document describes troubleshooting steps you can take if you run into
 issues installing or using Photon Platform. If you encounter a problem that's not addressed in this document, in the quick start guide, or in the documentation on the GitHub wiki, feel free to visit us on [Google Groups](http://groups.google.com/group/photon-controller) or, if you prefer, open a GitHub [issue](https://github.com/vmware/photon-controller/issues).
 
-
-### General Troubleshooting
-
-#### Log Files
+### Log Files
 
 The log files for the deployment reside in the following location on the installer VM. Recall from the installation guide that the default password for the root account is `changeme` if you haven't changed it already.  
 
@@ -21,10 +18,10 @@ The log files on the Photon Controller management VMs might contain useful troub
 You can access the log file through the VM's console in the vSphere Web Client. To connect to the management VM with SSH to view the log, you must first connect to the console and change the SSH configuration to permit root login; see [Permitting Root Login with SSH](https://github.com/vmware/photon/blob/master/docs/photon-admin-guide.md#permitting-root-login-with-ssh).
 
 
-#### Image Upload Failure
+### Image Upload Failure
 Verify the file path you entered.
 
-#### Reserve_Resorce Error
+### Reserve_Resorce Error
 A Reserve_Resource error may look something like this:
 
 
@@ -61,7 +58,7 @@ Here's how to check on the status of the containers:
 
 
 
-#### Failure in Allocating Resources
+### Failure in Allocating Resources
 You may run into resource contention issues if you're installing on Fusion or
 Workstation.
 
