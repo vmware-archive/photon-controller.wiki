@@ -11,6 +11,10 @@ The log files for the Photon Controller agent, which is installed on each ESXi h
 
 * /scratch/log/photon-controller-agent.log
 
+ESXi errors related to the agent's calls are stored in the following location on each target ESXi host: 
+
+* /scratch/log/syslog.log
+
 The log files on the Photon Controller management VMs might contain useful troubleshooting information about API calls that fail, such as the call to add an ESXi host to the cluster. The management VM's log resides at this location: 
 
 * /var/log/esxcloud/photon-controller.log

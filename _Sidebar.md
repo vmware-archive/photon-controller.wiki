@@ -6,11 +6,6 @@
 -   Installation and Setup
     -   [Getting Started](/vmware/photon-controller/wiki/Quick-Start-Guide)
     -   [YAML Deployment Template](/vmware/photon-controller/wiki/Deployment-Template)
--   Deploying Clusters
-    -   [Creating a Kubernetes Cluster](/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster)
-    -   [Preparing to Deploy Clusters](/vmware/photon-controller/wiki/Preparing-for-Cluster-Deployments)
-    -   [Deploying Tomcat on Kubernetes](/vmware/photon-controller/wiki/Deploy-Kubernetes)
-    -   [Commands for Managing Clusters](/vmware/photon-controller/wiki/Commands-for-Managing-Clusters)
 -   Administration and Operations
     -   [Command-Line Cheat Sheet](/vmware/photon-controller/wiki/Command-Line-Cheat-Sheet) | [PDF](https://vmware.github.io/photon-controller/assets/files/command-line-cheat-sheet.pdf)
     -   [Overview of Commands](https://github.com/vmware/photon-controller-cli#example-usage)
@@ -31,6 +26,12 @@
    -   [Working with ESXi Hosts](/vmware/photon-controller/wiki/Working-with-ESXi-Hosts)
     -   [Configuring Your Own Load Balancer](/vmware/photon-controller/wiki/Load-Balancer)
     -   [Troubleshooting](/vmware/photon-controller/wiki/Troubleshooting)
+-   Deploying Clusters
+    -   [Creating a Kubernetes Cluster](/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster)
+    -   [Preparing to Deploy Clusters](/vmware/photon-controller/wiki/Preparing-for-Cluster-Deployments)
+    -   [Deploying Tomcat on Kubernetes](/vmware/photon-controller/wiki/Deploy-Kubernetes)
+    -   [Commands for Managing Clusters](/vmware/photon-controller/wiki/Commands-for-Managing-Clusters)
+    -   [Using Harbor with Kubernetes](/vmware/photon-controller/wiki/Using-Harbor-with-kubernetes)
 -   Integration
     -   [vSAN](/vmware/photon-controller/wiki/Deploying-vSAN-for-Photon-Platform)
     -   [NSX](/vmware/photon-controller/wiki/Setting-Up-NSX) | [PDF](https://vmware.github.io/photon-controller/assets/files/Setting-Up-NSX-for-Photon-Platform-1.1.1.pdf)
