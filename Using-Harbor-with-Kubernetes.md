@@ -1,4 +1,6 @@
-Here's how to set up VMware Harbor to work with a Kubernetes cluster running on Photon Platform. Harbor is a registry server that stores, protects, and distributes Docker images. Harbor includes such enterprise functionality as a web administrative interface, role-based access control, image replication, and Lightwave authentication.  
+Here's how to set up VMware Harbor to work with a Kubernetes cluster running on Photon Platform. Harbor is a local registry that stores, protects, and distributes Docker images. 
+
+Harbor includes such enterprise features as a web administrative interface, role-based access control, image replication, and Lightwave authentication.  
 
 On Photon Platform, Harbor can be deployed on Kubernetes. First, deploy a Harbor cluster. The admin password must contain at least an uppercase letter, a lowercase letter, and a digit. 
 
@@ -14,7 +16,7 @@ Here's an example:
          --dns 192.0.2.1 --gateway 192.0.2.77 --netmask 255.255.0.0 
          --ssh-key ~/.ssh/id_rsa.pub --admin-password Secret1!
 
-Second, find the self-signed CA certificate used by Harbor by using the `photon cluster cert-to-file` command. Here's the output of the command's help: 
+Second, find the self-signed CA certificate used by Harbor. The `photon cluster cert-to-file` command can loate the self-signed CA certificate. Here's the output of the command's help: 
 
     photon cluster cert-to-file --help
     NAME:
