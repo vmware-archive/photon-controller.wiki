@@ -1,4 +1,4 @@
-Here are answers to frequently asked questions. This FAQ covers general topics; if you need help with troubleshooting, see the [installation guide](Quick-Start-Guide.md) or the page on [troubleshooting](Troubleshooting).
+Here are answers to frequently asked questions. This FAQ covers general topics; if you need help with troubleshooting, see the [installation guide](Quick-Start-Guide) or the page on [troubleshooting](Troubleshooting).
 
 
 ### What is Photon Platform?
@@ -16,20 +16,14 @@ For more information, see the [Photon Platform Data Sheet](https://www.vmware.co
 ### What are the major components of Photon Platform? 
 
 -    Photon Controller
-	-	A scale-out control plane that turns compute hosts
-into an easy-to-manage single system
-	-	Aggregates and exposes IaaS services for secure
-container and modern app runtimes
-	-	Simplifies deployment and life cycle management
-of compute, networking, security, storage, and
-operations
-	-	Complete life-cycle management of advanced
-developer services (Kubernetes and Harbor)
+	-	A scale-out control plane that turns compute hosts into an easy-to-manage single system
+	-	Aggregates and exposes IaaS services for secure container and modern app runtimes
+	-	Simplifies deployment and life cycle management of compute, networking, security, storage, and operations
+	-	Complete life-cycle management of advanced developer services (Kubernetes and Harbor)
 -	Photon OS
 	-	A lightweight Linux operating system optimized for containers
 -   VMware ESXi
-	-	Hypervisor running on bare metal
-for virtualization
+	-	Hypervisor running on bare metal for virtualization
 -	Networking
 	-	Networking virtualization with VMware NSX technology
 -	Storage
