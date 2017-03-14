@@ -4,7 +4,7 @@
 -   [Release Notes](/vmware/photon-controller/wiki/Release-Notes)
 -   [User Guide](https://vmware.github.io/photon-controller/assets/files/photon-platform-user-guide.pdf)
 -   Installation and Setup
-    -   [Getting Started](/vmware/photon-controller/wiki/Quick-Start-Guide)
+    -   [Getting Started](/vmware/photon-controller/wiki/Quick-Start-Guide) | [PDF](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf)
     -   [YAML Deployment Template](/vmware/photon-controller/wiki/Deployment-Template)
 -   Administration and Operations
     -   [Command-Line Cheat Sheet](/vmware/photon-controller/wiki/Command-Line-Cheat-Sheet) | [PDF](https://vmware.github.io/photon-controller/assets/files/command-line-cheat-sheet.pdf)
