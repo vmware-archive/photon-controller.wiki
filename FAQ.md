@@ -15,7 +15,8 @@ For more information, see the [Photon Platform Data Sheet](https://www.vmware.co
 
 ### What are the major components of Photon Platform? 
 
--    Photon Controller
+
+-	Photon Controller
 	-	A scale-out control plane that turns compute hosts into an easy-to-manage single system
 	-	Aggregates and exposes IaaS services for secure container and modern app runtimes
 	-	Simplifies deployment and life cycle management of compute, networking, security, storage, and operations
