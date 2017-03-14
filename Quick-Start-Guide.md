@@ -1,4 +1,54 @@
-### Introduction
+**Table of Contents**
+
+-   [Introduction](#introduction)
+    -   [Version](#version)
+    -   [Overview](#overview)
+    -   [Lightwave Authentication](#lightwave-authentication)
+    -   [Assumptions](#assumptions)
+    -   [Requirements](#requirements)
+-   [Installing the Photon Controller Installation
+    OVA](#installing-the-photon-controller-installation-ova)
+-   [Preparing ESXi for Photon
+    Controller](#preparing-esxi-for-photon-controller)
+-   [Preparing a YAML Configuration
+    File](#preparing-a-yaml-configuration-file)
+    -   [YAML Rules](#yaml-rules)
+    -   [The Anatomy of a Configuration
+        File](#the-anatomy-of-a-configuration-file)
+    -   [DNS](#dns)
+    -   [Example Basic Configuration
+        File](#example-basic-configuration-file)
+-   [Deploying Photon Platform](#deploying-photon-platform)
+-   [Installing the Photon Controller CLI on a Linux
+    Workstation](#installing-the-photon-controller-cli-on-a-linux-workstation)
+-   [Connecting to the Load Balancer](#connecting-to-the-load-balancer)
+    -   [Using the CLI](#using-the-cli)
+    -   [Using the Web Interface](#using-the-web-interface)
+-   [Creating a Kubernetes Cluster](#creating-a-kubernetes-cluster)
+-   [Troubleshooting](#troubleshooting)
+    -   [Log Files for the Installer](#log-files-for-the-installer)
+    -   [Installing in Memory-Constrained
+        Environments](#installing-in-memory-constrained-environments)
+    -   [Retrying the Installation](#retrying-the-installation)
+    -   [Lightwave Authentication and
+        NTP](#lightwave-authentication-and-ntp)
+-   [Deploying a Production-Level
+    Platform](#deploying-a-production-level-platform)
+    -   [Integrating with NSX](#integrating-with-nsx)
+    -   [Integrating with vSAN](#integrating-with-vsan)
+-   [Creating Accounts in Lightwave](#creating-accounts-in-lightwave)
+    -   [Connecting to the Lightwave Web
+        Interface](#connecting-to-the-lightwave-web-interface)
+    -   [Using Lightwave Groups in Photon
+        Controller](#using-lightwave-groups-in-photon-controller)
+    -   [Setting Security Groups for Administrators, Tenants, and
+        Project
+        Users](#setting-security-groups-for-administrators-tenants-and-project-users)
+
+
+
+
+## Introduction
 
 This guide explains how to install VMware Photon Controller for demonstration or trial purposes. As a quick start guide, it focuses on a minimal configuration to set up Photon Controller 1.1.1 with authentication in a controlled environment. 
 
@@ -8,11 +58,11 @@ Photon Controller forms part of VMware Photon Platform, a highly scalable multit
 
 Photon Controller furnishes an API, a CLI, and a UI to manage infrastructure as a service. You can create virtual machines and Kubernetes clusters to securely run cloud-native applications and containerized workloads at scale. 
 
-#### Version
+### Version
 
 This guide covers Photon Controller version 1.1.1. For earlier versions or a [PDF](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf), see [Photon Platform Guides](https://github.com/vmware/photon-controller/wiki/Photon-Platform-Guides). To read the release notes, see [Release Notes](https://github.com/vmware/photon-controller/wiki/Release-Notes).
 
-#### Overview
+### Overview
 
 Photon Controller runs on ESXi and virtual machines in ESXi. You install Photon Controller by first downloading the Photon Controller installer---an OVA that creates a VM to which you connect with SSH to deploy the system's infrastructure from a YAML configuration file. 
 
@@ -23,13 +73,13 @@ The infrastructure of Photon Controller contains two main components:
 
 This guide installs Photon Controller on a single ESXi machine that holds the management plane, the cloud host, the load balancer, and the Lightwave security service. For a production system, you would deploy the management plane as a cluster of 3 VMs across multiple ESXi hosts. After you install the system, you can use the management plane to create tenants, resource tickets, and projects.
 
-#### Lightwave Authentication
+### Lightwave Authentication
 
 Photon Controller integrates with [Lightwave](https://vmware.github.io/lightwave/) to help secure Photon Platform. An open source project published by VMware on GitHub, Lightwave furnishes a directory service, a certificate authority, a certificate store, and an authentication service. Lightwave authenticates users and groups with its directory service. 
 
 The Photon Controller installation OVA installs Lightwave when it installs Photon Controller. Lightwave includes a DNS server that the Photon Controller management plane, cloud host, and other components use. 
 
-#### Assumptions
+### Assumptions
 
 This guide assumes that an ESXi host is in place with the following attributes. If you do not have a computer running the ESXi operating system, you can obtain ESXi at the [VMware vSphere Hypervisor 6.0 Download Center](https://my.vmware.com/web/vmware/evalcenter?p=free-esxi6). For help installing it, see the instructions at the download center and in the [VMware vSphere 6 Documentation](https://www.vmware.com/support/pubs/vsphere-esxi-vcenter-server-6-pubs.html). The ESXi host can be either the licensed or the free version. 
 
@@ -43,14 +93,14 @@ This guide also assumes that you have root access to the ESXi host, know how to 
 
 If you plan to install Photon Controller with NSX-T, you must install NSX-T before installing Photon Controller; see [Setting UP NSX](https://github.com/vmware/photon-controller/wiki/Setting-Up-NSX).
 
-#### Requirements
+### Requirements
  
 * Photon Controller version 1.1.1. 
 * At least three static IP addresses. One static IP address is required for the VM running the Photon Controller management node; a second static IP address is required for the VM running the Lightwave security service; and a third static IP address is required for the Photon load balancer.  
 
 After you install Photon Platform, you will need a workstation that can connect to a virtual machine on your ESXi host to run commands with the Photon Controller command-line interface (CLI). This guide uses a Linux workstation running Ubuntu 14.04 as an example. You can also install the Photon Controller CLI on a Microsoft Windows or Mac workstation. 
 
-### Installing the Photon Controller Installation OVA
+## Installing the Photon Controller Installation OVA
 
 Download the installer for Photon Controller 1.1.1---`installer-ova-nv-1.1.1-dfea3bb.ova`---from the following URL and then deploy it by using the vSphere Web Client:  
 
@@ -68,7 +118,7 @@ Move through the remaining dialog boxes by clicking `Next` to accept the default
 
 When it finishes deploying, make sure it the power is on and the VM is running. Note its IP address. In a later step, you will connect to the VM by SSH to install the Photon Controller management VM, the Lightwave security service, and other components.
 
-### Preparing ESXi for Photon Controller
+## Preparing ESXi for Photon Controller
 
 You must prepare ESXi for Photon Controller before you can proceed with the installation.
 
@@ -81,7 +131,7 @@ You must prepare ESXi for Photon Controller before you can proceed with the inst
 
 
 
-### Preparing a YAML Configuration File
+## Preparing a YAML Configuration File
 
 The crux of the installation revolves around understanding the YAML installation template and configuring it with the right values for your deployment. 
 
@@ -89,7 +139,7 @@ The YAML file is, in effect, a manifest for the installation: The installer uses
 
 Understanding each field in the YAML template will help expedite the installation. This section describes the YAML template and provides an example of a completed YAML configuration file.
 
-#### YAML Rules
+### YAML Rules
 
 Indentation--defined as zero or more space characters at the start of a line--determines the structure of a block of YAML code. You must indent each line further than its parent, and all sibling nodes must adhere to the exact same level of indentation. 
 
@@ -99,7 +149,7 @@ For example, if you copy one of the example YAML code blocks in this document an
 
 You can validate your YAML configuration file at YAML Lint: [http://www.yamllint.com/](http://www.yamllint.com/).
 
-#### The Anatomy of a Configuration File
+### The Anatomy of a Configuration File
 
 The template contains four main sections:
 
@@ -221,7 +271,7 @@ loadBalancer:
         gateway: The gateway IP address that you want the load balancer to use.
 ```
 
-#### DNS
+### DNS
 
 The value that you must set for the `dns` entry for each section except `lightwave` is counterintuitive: Because Photon Controller uses the DNS server that is included with Lightwave, the DNS entry for each section except `lightwave` must be the static IP address that you are assigning to the Lightwave VM in the `lightwave` section of the YAML configuration. 
 
@@ -238,7 +288,7 @@ Here is an example that shows the value of the Lightwave VM's `dns` key and the 
 
 In the example configuration file that follows, note that the `dns` key _for each section except Lightwave_ is set to the same static IP address---the value of the `ipaddress` key in the `lightwave` section.
 
-#### Example Basic Configuration File
+### Example Basic Configuration File
 
 Here is an example configuration file with the minimum information necessary for a basic deployment on a single ESXi hypervisor.
 
@@ -340,7 +390,7 @@ The full example YAML configuration file resides on the installer VM as `pc-conf
 
 You can obtain most of the information to fill out the template by connecting to your ESXi host with the vSphere Web Client. Replace the IP addresses and the user names and password with those from your ESXi host and its network. The IP addresses for the Photon management VM and the Lightwave VM should be static IP addresses that are available for use by the ESXi host. You might have to obtain static IP addresses from your network administrator. 
 
-### Deploying Photon Platform
+## Deploying Photon Platform
 
 After you modify the YAML configuration template to match your environment, transfer the file to the Photon  installer VM by using scp or sftp. The password for the installer VM is `changeme`. Example: 
 
@@ -392,7 +442,7 @@ The installation takes a few minutes. If the deployment is unsuccessful, see the
 
 If the deployment is successful, leave the Photon Platform installer VM in place; do not delete it. You are might need it later to add additional ESXi hosts to the cluster. 
 
-### Installing the Photon Controller CLI on a Linux Workstation
+## Installing the Photon Controller CLI on a Linux Workstation
 
 Download the file named `photon-linux64` from the following URL and install it on a Linux workstation with which you can connect to the Photon Controller management VM that you installed on an ESXi host. Make sure to download the version of the CLI tool that coincides with the version of Photon Controller you are installing.  
 
@@ -406,11 +456,11 @@ To install it on Ubuntu, for example, change its mode bits so that it is executa
 
 You can also install the Photon Controller CLI on a Microsoft Windows or Mac workstation.
 
-### Connecting to the Load Balancer
+## Connecting to the Load Balancer
 
 To manage Photon Controller, you connect to the load balancer from your workstation by using either the web interface or the command-line interface.
 
-#### Using the CLI
+### Using the CLI
 
 After the installer deploys Photon Controller, you can connect to the load balancer to create tenants, resource tickets, and projects. But first, you will need the load balancer's IP address from your YAML file.
 
@@ -471,7 +521,7 @@ As the status says, you're now ready to work with the system. You can get more i
 
 To start working with Photon Platform, see the [Command-Line Cheat Sheet](https://github.com/vmware/photon-controller/wiki/Command-Line-Cheat-Sheet) and the other documentation on the [Photon Controller GitHub Wiki](https://github.com/vmware/photon-controller/wiki). To create a tenant, for instance, see [Working with Tenants](https://github.com/vmware/photon-controller/wiki/Working-with-Tenants).
 
-#### Using the Web Interface
+### Using the Web Interface
 
 You can log in to the web interface to view a range of information and to create tenants, allocate resources, establish projects, and spin up clusters. To log in the web interface, connect to the load balancer over HTTPS by using its IP address plus Port 4343:  
 
@@ -483,15 +533,15 @@ The load balancer redirects your browser to the IP address of the Lightwave secu
 	Secret1!
 
 
-### Creating a Kubernetes Cluster
+## Creating a Kubernetes Cluster
 
 To see the power of Photon Platform, you can create a Kubernetes cluster. For instructions, see [Creating a Kubernetes Cluster](https://github.com/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster) on the [Photon Controller GitHub wiki](https://github.com/vmware/photon-controller/wiki).
 
-### Troubleshooting
+## Troubleshooting
 
 You can troubleshoot by looking at the installer's logs. The most likely cause of a failure is that static IP address that you tried to assign to a VM in the Photon Controller management plane is in use, unavailable, or unreachable. Another possible cause is that the [DNS entries are incorrect](#dns) in the YAML configuration file. 
 
-#### Log Files for the Installer
+### Log Files for the Installer
 
 The log files for the deployment reside in the following location on the installer VM. The password for the root account is `changeme`. 
 
@@ -507,7 +557,7 @@ The log files on the Photon Controller management VMs might contain useful troub
 
 You can access the log file through the VM's console in the vSphere Web Client. To connect to the management VM with SSH to view the log, you must first connect to the console and change the SSH configuration to permit root login; see [Permitting Root Login with SSH](https://github.com/vmware/photon/blob/master/docs/photon-admin-guide.md#permitting-root-login-with-ssh). 
 
-#### Installing in Memory-Constrained Environments
+### Installing in Memory-Constrained Environments
 
 If you are trying to install Photon Platform on ESXi hosts with memory constraints, you can specify the amount of RAM and CPUs that the VM will use on the target ESXi host by using the `memoryMB` key and the `cpus` key. Setting the values for these keys can help overcome out-of-memory or not-enough-memory errors. 
 
@@ -535,11 +585,11 @@ However, the values must be, at a minimum, 2048 megabytes of memory and 2 CPU co
             gateway: "198.51.100.253"
 
 
-#### Retrying the Installation
+### Retrying the Installation
 
 If Photon Controller fails to install successfully, modify the YAML configuration file and try again by rerunning the installation command with the corrected YAML file. 
 
-#### Lightwave Authentication and NTP
+### Lightwave Authentication and NTP
 
 Because Lightwave authenticates users and groups by using the Kerberos security protocol, the time on the VM running Lightwave must be synchronized with the time on VMs that are authenticating with Lightwave. 
 
@@ -547,7 +597,7 @@ More specifically, the clock of the client must be within the Lightwave key dist
 
 Implementing an NTP server for the ESXi host synchronizes clocks across virtual machines to avoid Kerberos clock-skew errors. 
 
-### Deploying a Production-Level Platform
+## Deploying a Production-Level Platform
 
 Setting up Photon Controller by following this quick start guide prepares you to deploy a production-ready system that works within the context of your unique virtualized environment. The key is to take the knowledge that you gained from a minimal installation and to apply it to modifying the YAML configuration file for a production-level deployment. 
 
@@ -715,7 +765,7 @@ loadBalancer:
 ```
 
 
-#### Integrating with NSX 
+### Integrating with NSX 
 
 Here's an example of the YAML code block for NSX. The value for the `ipaddress` key in the `nsxconfig` section is the IP address of your NSX Network Manager. 
 
@@ -736,13 +786,13 @@ nsxconfig:
   hostUplinkPnic: "vmnic4"
 ```
 
-#### Integrating with vSAN
+### Integrating with vSAN
 
 Adding VMware vSAN to Photon Platform creates a powerful platform for cloud-native applications. vSAN establishes a software-defined storage cluster that transforms the local physical resources of ESXi hosts into a virtual pool of storage for Photon Controller. 
 
 After you install Photon Platform, you can add a virtual storage area network by deploying vSAN. For installation instructions, see [Deploying vSAN for Photon Platform](https://github.com/vmware/photon-controller/wiki/Deploying-vSAN-for-Photon-Platform). 
 
-### Creating Accounts in Lightwave
+## Creating Accounts in Lightwave
 
 After you deploy Photon Platform, you can log in to the Lightwave service with SSH and create additional users and groups. 
 
@@ -769,7 +819,7 @@ Using the Lightwave adminstrator password that you defined in the YAML configura
 
 When you are done, type `exit` again to leave the SSH session.
 
-#### Connecting to the Lightwave Web Interface
+### Connecting to the Lightwave Web Interface
 
 To connect to the Lightwave web interface, you must first add a Lightwave entry to the `/etc/hosts` file of your Linux workstation so that your browser can use the hostname that you set for the Lightwave VM instead of its IP address. 
 
@@ -791,7 +841,7 @@ You can now connect to the Lightwave VM by connecting to its full hostname over 
     https://lightwave-1.example.com
 
 
-#### Using Lightwave Groups in Photon Controller
+### Using Lightwave Groups in Photon Controller
 
 Photon Controller uses Lightwave groups as generic collections of user accounts. The groups are created by a Lightwave administrator, not the Photon Controller administrator. In Lightwave, the groups contain no properties that distinguish system administrators from tenant administrators or project users.
 
@@ -813,7 +863,7 @@ Members of the security groups for a project are project users. They receive pro
 
 The next section presents examples of how to set the security groups for a deployment, a tenant, and a project. Remember to be careful when you run the commands to set a security group so that you don't lock yourself out of the system.  
 
-#### Setting Security Groups for Administrators, Tenants, and Project Users
+### Setting Security Groups for Administrators, Tenants, and Project Users
 
 To set a group named `dev-project-users` as the security group for an existing project named `dev-project`, connect to Photon Controller by using the Photon command-line utility on your workstation and then run the following command:   
 
