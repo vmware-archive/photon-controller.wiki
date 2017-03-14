@@ -1,3 +1,45 @@
+**Table of Contents**
+
+-   [Introduction](#introduction)
+-   [Requirements](#requirements)
+-   [NSX Overview](#nsx-overview)
+-   [Understanding Fabric Topology](#understanding-fabric-topology)
+-   [Virtual Network Topology](#virtual-network-topology)
+-   [IP Addressing and Routing Requirements for Photon
+    Controller](#ip-addressing-and-routing-requirements-for-photon-controller)
+-   [Installation Prerequisites](#installation-prerequisites)
+-   [Download and Install the NSX
+    OVAs](#download-and-install-the-nsx-ovas)
+-   [NSX Configuration](#nsx-configuration)
+    -   [Create a VLAN Transport Zone](#create-a-vlan-transport-zone)
+    -   [Create an Overlay Transport
+        Zone](#create-an-overlay-transport-zone)
+    -   [Create an Uplink Profile](#create-an-uplink-profile)
+    -   [Create an IP Address Pool for Tunnel
+        Endpoints](#create-an-ip-address-pool-for-tunnel-endpoints)
+    -   [Configure an Edge Transport
+        Node](#configure-an-edge-transport-node)
+    -   [Create an Edge Cluster](#create-an-edge-cluster)
+    -   [Create a Tier-0 Router](#create-a-tier-0-router)
+    -   [Connect the Tier-0 Router to the External
+        Network](#connect-the-tier-0-router-to-the-external-network)
+-   [DHCP Configuration](#dhcp-configuration)
+    -   [Create the DHCP Server Virtual
+        Network](#create-the-dhcp-server-virtual-network)
+    -   [Register the ESXi Host with the NSX
+        Fabric](#register-the-esxi-host-with-the-nsx-fabric)
+    -   [Deploy the DHCP Server](#deploy-the-dhcp-server)
+-   [Deploy Photon Controller](#deploy-photon-controller)
+    -   [Additional Items to Check Before Installing Photon Platform
+        with
+        NSX](#additional-items-to-check-before-installing-photon-platform-with-nsx)
+    -   [Example YAML File](#example-yaml-file)
+
+
+
+
+## Introduction
+
 Here's how to set up VMware NSX-T 1.1 to work with Photon Controller 1.1.1. NSX-T must be in place before you install Photon Controller. After NSX-T is installed and configured to work with Photon Controller, you add the information about the NSX network to Photon Controller's YAML deployment file. 
 
 In this document, _NSX_ refers to NSX-T version 1.1. Only minimal instructions are provided for installing and setting up NSX; if you need help, see the VMware documentation for NSX. 
