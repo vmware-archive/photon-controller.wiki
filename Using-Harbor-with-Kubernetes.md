@@ -33,7 +33,7 @@ Second, find the self-signed CA certificate used by Harbor. The `photon cluster 
 
 And here's an example: 
 
-    photon cluster cert-to-file 9c246b84-8362-37e4-af58-35da7332e926 ./user/cert
+    photon cluster cert-to-file 9c246b84-8362-37e4-af58-35da7332e926 /home/photon/harbor.cert
 
 Third, create a Kubernetes cluster that refers to the Harbor certificate with the `registry-ca-cert` option:
 
