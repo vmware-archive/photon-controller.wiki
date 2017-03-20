@@ -66,7 +66,7 @@ After you log in to the Lightwave VM with SSH, change directories:
 
     cd /opt/vmware/bin
 
-Using the Lightwave adminstrator password that you defined in the YAML configuration filea when prompted, run the following Lightwave directory commands to create a group, create a user, and add the user to the group.
+Using the Lightwave administrator password that you defined in the YAML configuration filea when prompted, run the following Lightwave directory commands to create a group, create a user, and add the user to the group.
 
 	./dir-cli ssogroup create --name "photonControllerAdmins"
 	./dir-cli user create --account pc-admin --user-password 'Your$ecret1!' 
