@@ -7,7 +7,7 @@ See the [release notes](/vmware/photon-controller/wiki/Release-Notes#vmware-phot
 ## Files & Hashes
 binary              | hash
 ------------------- | ----
-[install-vm.ova](https://github.com/vmware/photon-controller/releases/download/v1.1.1/installer-ova-nv-1.1.1-dfea3bb.ova) | <ul><li>md5 = 5f557cb073d701d6f89b4599962ac6ae</li><li>sha1 = d28c5f647c460de3b33ba2235bbe6680bc35cd97</li></ul>
+[install-vm.ova](https://github.com/vmware/photon-controller/releases/download/v1.1.1/installer-ova-nv-1.1.1-cfb7512.ova) | <ul><li>md5 = 62741eb40d7da721f4d5ad06c561a505</li><li>sha1 = bcb513c720284490a6a4ca6b0bd3f4a3c8890d44</li></ul>
 [os x cli tools](https://github.com/vmware/photon-controller/releases/download/v1.1.1/photon-darwin64-1.1.1-dfea3bb) | <ul><li>md5 = 61ef345812a817e56cbc5ccbb7a7cdf3</li><li>sha1 = e8cc2d61d5a1ce15ce36f3cd1226ad2fc37d4d03</li></ul>
 [linux cli tools](https://github.com/vmware/photon-controller/releases/download/v1.1.1/photon-linux64-1.1.1-dfea3bb) | <ul><li>md5 = a7c028297c3bea3f96bc406b27ad65ca</li><li>sha1 = 043a825b5c3f609427db8d4a00acf981e2883d5e</li></ul>
 [windows cli tools](https://github.com/vmware/photon-controller/releases/download/v1.1.1/photon-windows-1.1.1-dfea3bb.exe) | <ul><li>md5 = 075aeae0211e0d79f72a137e9e2e9d79</li><li>sha1 = b6cc5e999f93307ad42eaf5ee53115f6e6e662f0</li></ul>
