@@ -1,10 +1,10 @@
 This page has links to the Photon Platform bits and related tools, along
 with checksums for validating the integrity of the files.
 
-#v1.1.1 Release
+# v1.1.1 Release
 See the [release notes](/vmware/photon-controller/wiki/Release-Notes#vmware-photon-platform-111-release-notes) for a list of relevant changes.
 
-## Files & Hashes
+## Files and Hashes
 binary              | hash
 ------------------- | ----
 [install-vm.ova](https://github.com/vmware/photon-controller/releases/download/v1.1.1/installer-ova-nv-1.1.1-cfb7512.ova) | <ul><li>md5 = 62741eb40d7da721f4d5ad06c561a505</li><li>sha1 = bcb513c720284490a6a4ca6b0bd3f4a3c8890d44</li></ul>
@@ -12,9 +12,9 @@ binary              | hash
 [linux cli tools](https://github.com/vmware/photon-controller/releases/download/v1.1.1/photon-linux64-1.1.1-dfea3bb) | <ul><li>md5 = a7c028297c3bea3f96bc406b27ad65ca</li><li>sha1 = 043a825b5c3f609427db8d4a00acf981e2883d5e</li></ul>
 [windows cli tools](https://github.com/vmware/photon-controller/releases/download/v1.1.1/photon-windows-1.1.1-dfea3bb.exe) | <ul><li>md5 = 075aeae0211e0d79f72a137e9e2e9d79</li><li>sha1 = b6cc5e999f93307ad42eaf5ee53115f6e6e662f0</li></ul>
 
-#v1.1.0 Release
+# v1.1.0 Release
 See the [release notes](/vmware/photon-controller/wiki/Release-Notes#photon-controller-110-release-notes) for a list of relevant changes.
-## Files & Hashes
+## Files and Hashes
 binary              | hash
 ------------------- | ----
 [install-vm.ova](https://github.com/vmware/photon-controller/releases/download/v1.1.0/installer-vm-1.1.0-5de1cb7.ova) | <ul><li>md5 = e730d3018c57d0ac11a8aea620ed928e</li><li>sha1 = 1231576218be4e486f4651be0da2fb8fbf671392</li></ul>

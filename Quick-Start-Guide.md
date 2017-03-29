@@ -557,6 +557,26 @@ The log files on the Photon Controller management VMs might contain useful troub
 
 You can access the log file through the VM's console in the vSphere Web Client. To connect to the management VM with SSH to view the log, you must first connect to the console and change the SSH configuration to permit root login; see [Permitting Root Login with SSH](https://github.com/vmware/photon/blob/master/docs/photon-admin-guide.md#permitting-root-login-with-ssh). 
 
+### General Troubleshooting Steps for Unknown Problems
+
+If there is no immediate indication of the issue that's blocking your installation, here are some things to check on the ESXi hosts to try to identify the problem. 
+
+First, make sure the Photon Controller agent is running: 
+
+    /etc/init.d/photon-controller-agent status
+
+Second, check whether each ESXi host has joined the Lightwave domain: 
+
+    /usr/lib/vmware/vmafd/bin/domainjoin
+
+Third, determine whether the SSL from the Lightwave certificate authority has been successfully deployed.        The SSL certificates reside in `/etc/vmware/ssl`. Run the following command and check the  Subject and X509v3 Subject Alternative Name fields. The rui.crt should have been replaced by the certificate from the Lightwave certificate authority: 
+
+    openssl x509 -in /etc/vmware/ssl/rui.crt -noout –text
+
+Examine the output of the command to make sure the Issuer field shows that the Photon Controller agent is using the certificate from the Lightwave certificate authority.   Is the Subject Name and Subject Alt Name on the SSL certificate corresponding to the ESXi's host name and its IP address? 
+
+If everything is OK, return to Photon Controller. Check the logs to see if there is a connection error to the Photon agent? Is there an issue registering the agent in the Photon cloud store?
+        
 ### Installing in Memory-Constrained Environments
 
 If you are trying to install Photon Platform on ESXi hosts with memory constraints, you can specify the amount of RAM and CPUs that the VM will use on the target ESXi host by using the `memoryMB` key and the `cpus` key. Setting the values for these keys can help overcome out-of-memory or not-enough-memory errors. 
