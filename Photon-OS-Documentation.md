@@ -1,6 +1,6 @@
 Here's a list of key documents and GitHub pages on Photon OS. Additional material resides in the [Photon OS GitHub repository](https://github.com/vmware/photon).
 
--   [Photon OS GitHub Wiki](https://github.com/vmware/photon/wiki/vmware/photon/wiki)
+-   [Photon OS GitHub Wiki](https://github.com/vmware/photon/wiki/Home)
 -   [Download Photon OS 1.0](https://github.com/vmware/photon/wiki/Downloading-Photon-OS)
 -   [FAQ](https://github.com/vmware/photon/wiki/Frequently-Asked-Questions)
 -   Getting Started Guides
