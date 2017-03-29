@@ -45,22 +45,39 @@ Here's the output of `photon -h`:
 
 ### Setting Targets and Logging In
 
-Find the load balancer's IP address: 
+To manage Photon Controller, you connect to the load balancer from your workstation by using the command-line interface. You can then create tenants, resource tickets,  projects, and Kubernetes clusters. (You can obtain the load balancer's IP address from your YAML deployment file.)
 
-	photon deployment show
- 
-Connect to the IP address of the load balancer: 
+You connect to Port 443 of the IP address of the load balancer by running the following `photon target set` command with the `-c` option: 
 
-	photon target set https://<ip_address>:443
+	photon target set -c https://<ip-of-load-balancer>:443
 
-Log in: 
+After you set the target, you can log in by using the credentials that you set in the `lightwave` section of the YAML configuration file. Here's an example: 
 
-	photon target login --username <username>@<oauth_tenant> --password <password>
-	photon target login --username pc-admin@esxcloud --password 'Your$ecret1!'
+	lightwave:
+	  domain: "example.com"
+	  credential:
+	    username: "administrator"
+	    password: "Secret1!"
 
-Check the system's status: 
+Here's the syntax of the command to log in: 
+
+	photon target login --username <username>@<lightwave-domain> --password 'Your$ecret1!'
+
+Here is an example. In the sample YAML code block above, the `username` of the Lightwave `credential` is set to `administrator` and the domain is set to `example.com`. The `photon target login` uses the Lightwave domain and credentials to authenticate the user with the Lightwave security service. 
+
+	photon target login --username administrator@example.com --password 'Secret1!'
+
+Once logged in, you can check the status of Photon Controller:  
 
 	photon system status
+	Overall status: READY
+	Component          Status
+	PHOTON_CONTROLLER  READY
+
+
+You can get more information about the deployment by running the following command: 
+
+	photon deployment show
 
 ### Images
 
@@ -216,11 +233,11 @@ View your token:
 
 	photon auth show-login-token
 
-Example output: 
+Sample output for a domain named `photon`: 
 	
 		Login Access Token:
-	    Subject: faulkner@esxcloud
-	    Groups: esxcloud\group11, esxcloud\Everyone
+	    Subject: faulkner@photon
+	    Groups: photon\group11, photon\Everyone
 	    Issued: 2016-11-30 04:02:15.00
 	    Expires: 2016-11-30 04:07:15.00
 	    Token: ...

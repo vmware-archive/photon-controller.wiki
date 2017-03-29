@@ -111,7 +111,7 @@ The POST of the API will be a string that includes four things:
 1. grant_type: password
 2. username
 3. password
-4. scope: Use the string "openid offline_access rs_esxcloud at_groups". Note that this is subject to change.
+4. scope: Use the string "openid offline_access rs_esxcloud at_groups". Note that this is subject to change, and `esxcloud` might be a different name in your release. 
 
 These are combined in a body in a way that looks similar to a URL with parameters.
 For example, if your username was 'houdini' and your password was 'secret', the

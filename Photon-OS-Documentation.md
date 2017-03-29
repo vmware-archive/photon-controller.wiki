@@ -1,3 +1,5 @@
+Photon OS is an open-source, minimalist Linux container host  from VMware optimized for VMware vSphere deployments and cloud-native applications. Photon OS is available on demand to run Docker containers on Photon Platform.
+
 Here's a list of key documents and GitHub pages on Photon OS. Additional material resides in the [Photon OS GitHub repository](https://github.com/vmware/photon).
 
 -   [Photon OS GitHub Wiki](https://github.com/vmware/photon/wiki/Home)
