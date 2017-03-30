@@ -17,6 +17,11 @@ With the Photon command-line utility, you can view the options of the `photon ne
 	OPTIONS:
 	   --help, -h	show help
 
+### Networks in the Context of Multitenancy
+
+In Photon Controller, there can be multiple tenants. Each tenant can have multiple projects, and each project can have multiple VMs. A project can have multiple subnets, including a default subnet. A virtual machine can be associated with a subnet when you create the VM; otherwise, the VM is  associated with the default subnet.  
+
+
 ### Checking the Default Network
 
 With a typical installation of Photon Controller, there is one default network, usually `VM Network`. You can check for a default network by running the following command: 
