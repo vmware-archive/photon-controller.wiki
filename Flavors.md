@@ -35,7 +35,7 @@ You can make any set of costs for a flavor that you want as long as you follow s
 ### Creating Flavors
 
 You create flavors by using the `photon flavor create` command.  You'll be
-prompted for a few details.
+prompted for a few details. Here's an example: 
 
 ```
 photon flavor create

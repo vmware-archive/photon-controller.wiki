@@ -1,5 +1,6 @@
-Understanding the objects that comprise multitenancy and their relationship is
-important when deploying Photon Controller.
+Understanding multitenant objects and their relationship is
+important when setting up and using Photon Controller.
+
 
 ### Tenants
 

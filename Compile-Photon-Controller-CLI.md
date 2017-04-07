@@ -1,5 +1,5 @@
 The easiest way to get started with the Photon Controller CLI client is to
-[download the pre-compiled version](https://github.com/vmware/photon-controller/releases). Although you can  compile it  from the source code if you want, there are a limited number of reasons you would want to go about compiling
+[download the pre-compiled version](https://github.com/vmware/photon-controller/releases). Although you can compile it  from the source code if you want, there are a limited number of reasons you would want to go about compiling
 the binary:
 
 * You like compiling things from source. No problem, we're like that, too.
@@ -12,6 +12,7 @@ of compiling this by hand if they don't want to.
 Still want to compile? Keep reading.
 
 ### Compiling CLI from source
+
 It's best to follow the instructions on the
 [photon-controller-cli](https://www.github.com/vmware/photon-controller-cli)
 repository; the directions on the Photon Controller CLI repository strictly take precedence over the
@@ -26,6 +27,7 @@ the instructions on the photon-controller-cli
 [repo](https://github.com/vmware/photon-controller-cli).
 
 ### Compatibility
+
 When we spin a release, the accompanying CLI tools will also be released in
 binary format. There might be changes that break compatibility, so it's best
 to use the binary we release or ensure that the commit you compile against is
@@ -77,5 +79,6 @@ You should then see the `photon help` output:
    
 
 ### Hitting a Problem?
+
 Chances are there's something wrong with the way your Go environment was set
 up. If you're really stuck, ping us on GitHub. 
