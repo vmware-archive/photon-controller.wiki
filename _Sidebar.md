@@ -29,6 +29,7 @@
     -   [Troubleshooting](/vmware/photon-controller/wiki/Troubleshooting)
 -   Deploying Clusters
     -   [Creating a Kubernetes Cluster](/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster)
+    -   [Setting Up a Kubernetes Cluster with NSX](https://github.com/vmware/photon-controller/wiki/Setting-Up-a-Kubernetes-Cluster-with-VMware-NSX)
     -   [Preparing to Deploy Clusters](/vmware/photon-controller/wiki/Preparing-for-Cluster-Deployments)
     -   [Deploying Tomcat on Kubernetes](/vmware/photon-controller/wiki/Deploy-Kubernetes)
     -   [Commands for Managing Clusters](/vmware/photon-controller/wiki/Commands-for-Managing-Clusters)
