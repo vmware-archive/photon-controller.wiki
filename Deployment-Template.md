@@ -1,4 +1,4 @@
-Here's a complete example YAML file that installs Photon Platform on a VMware NSX-T network. The installation includes Lightwave, DHCP, a load balancer, and VMware vSAN. 
+Here's a complete example YAML file that installs Photon Platform on a VMware NSX-T network. The installation includes Lightwave, a load balancer, and VMware vSAN. 
 
 Additional templates and explanations of the fields appear in the [Photon Controller Quick Start Guide](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf).
 
@@ -136,28 +136,6 @@ photon:
           dns: "198.51.100.12,198.51.100.13"
           ntp: "203.0.113.1"
           gateway: "198.51.100.253"
-dhcp:
-  dhcp-1:
-    appliance:
-      hostref: "esxi-1"
-      datastore: "datastore1"
-      memoryMb: 2048
-      cpus: 2
-      credential:
-        username: "root"
-        password: "Secret1!"
-      network-config-private:
-        type: "static"
-        ipaddress: "198.51.100.16"
-        network: "PrivateNetwork=VM Network"
-        netmask: "255.255.252.0"
-        gateway: "198.51.100.253"
-      network-config-public:
-        type: "static"
-        ipaddress: "198.51.100.16"
-        network: "PublicNetwork=Management VLAN"
-        netmask: "255.255.252.0"
-        gateway: "198.51.100.253"
 vsan:
   vsan-1:
     appliance:
@@ -201,15 +179,14 @@ nsxconfig:
   credential:
     username: "root"
     password: "Secret1!"
-  privateDHCPIp: "192.0.2.1"
-  publicDHCPIp: "192.0.2.2"
   privateIpRootCidr: "203.0.0.1"
   floatingIpRootRange: "198.51.100.2-198.51.100.20"
   t0RouterId: "123"
-  edgeCLusterId: "456"
+  edgeClusterId: "456"
   overlayTransportZoneId: "123"
   tunnelIpPoolId: "123"
   hostUplinkPnic: "vmnic4"
+  hostUplinkVlanId: "0"
+  dnsServerAddresses: "198.51.100.12"
 ```
-
 

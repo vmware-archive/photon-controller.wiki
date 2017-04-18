@@ -16,7 +16,7 @@ An installation of Photon Platform requires two components: Photon Controller an
 * [Download the Photon Controller installer OVA](https://github.com/vmware/photon-controller/releases).
 * [Download the command-line utility](https://github.com/vmware/photon-controller/releases) for your Linux, Mac, or Windows workstation.
 * See the [Photon Controller Quick Start Guide](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf) for instructions on how to get the system up and running. 
-* Read the Photon Controller 1.1.1 [release notes](https://github.com/vmware/photon-controller/wiki/Release-Notes) for information about the latest version. 
+* Read the Photon Controller 1.2 [release notes](https://github.com/vmware/photon-controller/wiki/Release-Notes) for information about the latest version. 
  
 
 # Is It Production Ready?

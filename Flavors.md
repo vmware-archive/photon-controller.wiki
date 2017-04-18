@@ -1,7 +1,7 @@
 A flavor is a named collection of _costs_ for a VM or disk image. 
-Flavors are closely related to [resource tickets](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects):
+Flavors are closely related to [quotas](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects):
 The costs that a flavor specifies are subtracted from the total allocation in 
-the resource ticket you are using.
+the quota you are using.
 
 To create VM or disk, you must specify both an image and a flavor.
 
@@ -24,7 +24,7 @@ You can make any set of costs for a flavor that you want as long as you follow s
     photon -n flavor create --name "vm-cpu-memory" --kind "vm" 
                             --cost "vm.cpu 2 COUNT, vm.memory 4 GB"
     ``` 
-* If you want to limit the total number of VMs a user can create, you’d make a “vm COUNT” cost. Extending the example above, the costs would be: "vm 1 COUNT, vm.cpu 2 COUNT, vm.memory 4 GB". This doesn’t have to be named “vm”, but it’s a conventional way to do it. There must be a corresponding limit in the resource ticket.
+* If you want to limit the total number of VMs a user can create, you’d make a “vm COUNT” cost. Extending the example above, the costs would be: "vm 1 COUNT, vm.cpu 2 COUNT, vm.memory 4 GB". This doesn’t have to be named “vm”, but it’s a conventional way to do it. There must be a corresponding limit in the quota.
  
 * If you want to specify other costs, you can do so. For example, you can make a “vm.calories COUNT” cost. The meaning of this is entirely up to you. Photon Controller will ensure the user doesn’t exceed their calorie limit, but will not assign special meaning when managing the VM.
  
@@ -63,6 +63,38 @@ Are you sure [y/n]? y
 Using target 'https://10.18.155.101:443'
 Created flavor ID: d168da40-71d2-4ccf-ac94-eda8fa3b081c 
 ```
+
+The complete help output for the command contains additional examples: 
+
+	photon flavor create -h
+	NAME:
+	   photon flavor create - Create a flavor
+	USAGE:
+	   photon flavor create [command options]  
+	DESCRIPTION:
+	   This creates a new flavor. Only system administrators can create flavors.
+	   A flavor is defined by a set of costs. Each cost has a type (e.g. vm.memory),
+	   a numnber (e.g. 1) and a unit (e.g. GB). VM flavors must specify at
+	   least two costs: vm.memory and vm.cpu. Disk flavors must specify at
+	   least one cost, and it's typically the number of disk (typically one)
+	   Valid units:  GB, MB, KB, B, or COUNT
+	   Common costs:
+	     vm.count:               Number of VMs this is (probably 1 COUNT)
+	     vm.cpu:                 Number of vCPUs for a VM (use with COUNT)
+	     vm.memory:              Amount of RAM for a VM (use with GB, MB, KB, or B)
+	     persistent-disk.count:  Number of persistent disk (probably 1 COUNT)
+	     ephemeral-disk.count:   Number of ephemeral disks (probably 1 COUNT)
+	   Example VM flavor command:
+	      photon flavor create --name f1 --kind vm 
+	                           --cost 'vm.memory 1 GB, vm.cpu 1 COUNT'
+	   Example disk flavor:
+	      photon flavor create --name f1 --kind persistent-disk.count 
+	                           --cost 'persistent-disk.count 1 COUNT'
+	OPTIONS:
+	   --name value, -n value  Flavor name
+	   --kind value, -k value  Flavor kind: persistent-disk, ephemeral-disk, or vm
+	   --cost value, -c value  Comma-separated costs. Each cost is "type number unit"
+
 
 ### List All Flavors
 You can list all flavors configured on the system; abridged example: 

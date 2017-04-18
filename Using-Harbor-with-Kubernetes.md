@@ -4,26 +4,26 @@ Harbor includes such enterprise features as a web administrative interface, role
 
 On Photon Platform, Harbor can be deployed on Kubernetes. First, deploy a Harbor cluster. The admin password must contain at least an uppercase letter, a lowercase letter, and a digit. 
 
-    photon cluster create --type HARBOR \
+    photon service create --type HARBOR \
            --master-ip <HARBOR-STATIC-IP> \
            --dns <DNS-IP> --gateway <GATEWAY-IP> --netmask <NETMASK> \
            --ssh-key ~/.ssh/id_rsa.pub --admin-password password
 
 Here's an example: 
 
-    photon cluster create --type HARBOR 
+    photon service create --type HARBOR 
          --master-ip 198.51.100.22 
          --dns 192.0.2.1 --gateway 192.0.2.77 --netmask 255.255.0.0 
          --ssh-key ~/.ssh/id_rsa.pub --admin-password Secret1!
 
-Second, find the self-signed CA certificate used by Harbor. The `photon cluster cert-to-file` command can loate the self-signed CA certificate. Here's the output of the command's help: 
+Second, find the self-signed CA certificate used by Harbor. The `photon service cert-to-file` command can loate the self-signed CA certificate. Here's the output of the command's help: 
 
-    photon cluster cert-to-file --help
+    photon service cert-to-file --help
     NAME:
-    photon cluster cert-to-file - Save the CA Certificate to a file 
+    photon service cert-to-file - Save the CA Certificate to a file 
     with the specified path if the certificate exists
     USAGE:
-    photon cluster cert-to-file cluster-id file_path
+    photon service cert-to-file cluster-id file_path
     DESCRIPTION:
     If a cluster has a CA certificate, this extracts it and saves
     it to a file. If the specified file path doesn't exist, it will create
@@ -33,11 +33,11 @@ Second, find the self-signed CA certificate used by Harbor. The `photon cluster 
 
 And here's an example: 
 
-    photon cluster cert-to-file 9c246b84-8362-37e4-af58-35da7332e926 /home/photon/harbor.cert
+    photon service cert-to-file 9c246b84-8362-37e4-af58-35da7332e926 /home/photon/harbor.cert
 
 Third, create a Kubernetes cluster that refers to the Harbor certificate with the `registry-ca-cert` option:
 
-    photon cluster create --namen my-cluster --type KUBERNETES \
+    photon service create --namen my-cluster --type KUBERNETES \
            --master-ip <HARBOR-STATIC-IP> \
            --etcd1 <ETCD-STATIC-IP> \
            --worker_count 5
@@ -49,7 +49,7 @@ Third, create a Kubernetes cluster that refers to the Harbor certificate with th
 
 Here's an example: 
 
-    photon cluster create --name kube-cluster1 --type KUBERNETES 
+    photon service create --name kube-cluster1 --type KUBERNETES 
          --master-ip 198.51.100.22 
          --etcd1 198.51.100.75 
          --worker_count 5

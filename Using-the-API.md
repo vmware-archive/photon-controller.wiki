@@ -2,7 +2,7 @@ This document describes how to use the Photon Controller API. It is a RESTful
 API.
 
 Although the following examples use the cURL command-line tool, but you can use your
-favorite REST client. The example also use the [jq](https://stedolan.github.io/jq/)
+favorite REST client. The examples also use the [jq](https://stedolan.github.io/jq/)
 command-line tool to neatly format the responses from cURL: The tool is not required,
 but it aids in understanding the response.
 
@@ -18,8 +18,8 @@ Here are a couple of tips to help you navigate the API:
 #### Unauthenticated APIs
 Two APIs are unauthenticated:
 
-1. `/auth`: This allows you to get information about how to contact Lightwave to get tokens.
-2. `/available`: This is meant for use by a load-balancer to determine whether the API is available.
+1. `/v1/system/auth`: This allows you to get information about how to contact Lightwave to get tokens.
+2. `/v1/system/available`: This is meant for use by a load-balancer to determine whether the API is available.
 
 #### Authorization
 Not all users can use all APIs. See  [authentication](https://github.com/vmware/photon-controller/wiki/Authentication)
@@ -90,10 +90,9 @@ order to authenticate.
 
 Example:
 
-    % curl -k -s https://192.9.2.54/auth | jq .
+    % curl -k -s https://192.9.2.54/v1/system/auth | jq .
     {
-      "enabled": true,
-      "endpoint": "192.9.2.42"
+       "endpoint": "192.9.2.42"
     }
 
 Note that the port number is not included. Normally Lightwave will be on the standard
@@ -111,19 +110,19 @@ The POST of the API will be a string that includes four things:
 1. grant_type: password
 2. username
 3. password
-4. scope: Use the string "openid offline_access rs_esxcloud at_groups". Note that this is subject to change, and `esxcloud` might be a different name in your release. 
+4. scope: Use the string "openid offline_access rs_photon at_groups". Note that this is subject to change, and `photon` might be a different name in your release. 
 
 These are combined in a body in a way that looks similar to a URL with parameters.
 For example, if your username was 'houdini' and your password was 'secret', the
 body would look like:
 
-grant_type=password&username=houdini&password=secret&scope=openid offline_access rs_esxcloud at_groups'
+grant_type=password&username=houdini&password=secret&scope=openid offline_access rs_photon at_groups'
 
 Putting this into a POST request would look like this:
 
     curl -k -s -X POST -H "Content-Type: application/x-www-form-urlencoded" \
-      -d 'grant_type=password&username=ec-admin@esxcloud&password=Passw0rd!&scope=openid \ 
-      offline_access rs_esxcloud at_groups' \ https://192.9.2.42/openidconnect/token | jq .
+      -d 'grant_type=password&username=ec-admin@example.com&password=Passw0rd!&scope=openid \ 
+      offline_access rs_photon at_groups' \ https://192.9.2.42/openidconnect/token | jq .
     {
       "access_token":  "eyJhbGc...NFD8k",
       "refresh_token": "eyJhbGc...uon-Q",
@@ -140,7 +139,7 @@ Pass the token in the Authorization header, like this:
     {
       "components": [
         {
-          "component": "HOUSEKEEPER",
+          "component": "PHOTON-CONTROLLER-CORE",
           "status": "READY",
         ... output trimmed ...
       "status": "READY"

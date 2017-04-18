@@ -1,3 +1,52 @@
+## VMware Photon Platform 1.2 Release Notes
+
+### Supported Platforms
+
+* This release of Photon Platform must be used with VMware ESXi 6.5, Patch 201701001 (ESXi650-201701001), which you can find by searching for patches for ESXi 6.5.0 on the [My VMware Product Patches web site](https://my.vmware.com/group/vmware/patch) at [https://my.vmware.com/group/vmware/patch](https://my.vmware.com/group/vmware/patch). The patch's build number is 4887370. Support for ESX 6.0 has been dropped.
+* Photon Platform 1.2 uses Lightwave 1.2 client and server. Photon Platform 1.2 is incompatible with previous versions of Lightwave.
+* All hostnames in the YAML deployment template now need to be distinct.
+
+### Kubernetes
+
+* This release now supports Kubernetes 1.6.0.
+* This release supports upgrading existing Kubernetes clusters by running the `photon service change-version` command.
+* This release supports Kubernetes persistent volumes, both static and dynamic. See [Persistent Volumes for Kubernetes](https://github.com/vmware/photon-controller/wiki/Persistent-Volumes-for-Kubernetes). 
+* This release uses and requires OpenID Connect for authentication with Kubernetes. When using the Kubernetes CLI, you'll need to configure it with an OIDC token. The Photon Controller command-line interface has a new command to help with this, `photon service get-kubectl-auth`. The Kubernetes web interface doesn't natively support OIDC, but you can use the Kubernetes command-line interface (`kubectl proxy`) to login with OIDC. See the instructions in [Creating a Kubernetes Cluster](https://github.com/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster).
+* This release supports deploying multiple Kubernetes masters behind a load-balancer, for high-availability.
+* This release supports deploying Kubernetes clusters on VMs attached to NSX networks. See [Setting Up a Kubernetes Cluster with NSX](https://github.com/vmware/photon-controller/wiki/Setting-Up-a-Kubernetes-Cluster-with-VMware-NSX).
+* When you create a Kubernetes cluster with the command-line interface, the command has changed from `photon cluster create` to `photon service create`. 
+
+
+### Networking
+
+* This release supports VMware NSX-T 1.1 for integrating Photon Controller with VMware NSX.
+* This release now supports NSX-T 1.1 DHCP integration. A customized DHCP server is no longer required for networking in Photon Platform.
+* This release supports overlapping IP addresses across subnets.
+* This release supports floating IP addresses for VMs.
+* This release supports the creation  of multiple routers in a project.
+* This release supports the creation  of multiple subnets under a router.
+
+### Compute
+
+* Resource tickets have been replaced with quotas. Previously a tenant could have multiple resource tickets and could not update the resource allocation within a ticket. Now a tenant can have a single quota, but quota can be increased or decreased if needed. But note that unlike resource tickets, quotas must provide limits for all costs used. For instance, if a flavor specifies a "vm.cpu" cost, then the quota must have a limit for "vm.cpu", or the creation of VMs will fail because of an insufficient quota. See [Creating Projects, Tenants, and Quotas](https://github.com/vmware/photon-controller/wiki/Creating-a-Tenant,-a-Project,-and-a-Quota.md).
+* This release now allows project users to upload images; uploading images is no longer limited to system administrators. These images will have "project" scope instead of "infrastructure" scope. Images provide full identity and access management (IAM): By default, only system administrators can manage images with infrastructure scope and users from one project cannot manage images from another project. However, fine-grained RBAC rules can be applied to images. 
+* On Microsoft Windows, the command-line interface now supports authentication using the existing Windows login if Lightwave has been associated with the appropriate Active Directory domain.
+
+### APIs
+
+* APIs have been updated to be versioned: All API URLs start with `/v1` now.
+* Some of the APIs have been renamed. For instance, `/auth` and `/info` are now `/v1/system/auth` and `/v1/system/info`. See the [list of APIs](https://vmware.github.io/photon-controller/assets/files/api-list.html).
+* When the API returns an error, it now returns a numeric error code (e.g., 1904) along with the pre-existing error name (e.g., ExpiredAuthToken).
+* You can now get a full OpenAPI 2.0 spec file from a running Photon Controller instance. They are available from the `/v1/swagger.yaml` URL; for example: `wget --no-check-certificate https://{load_balancer_ip}:443/v1/swagger.yaml`
+
+### Known Issues
+
+* A hostname including its domain name should not exceed 64 characters to register the host with Lightwave.
+* NSX VIBs need to be removed from ESXi hosts before Photon Platform deployment. For instructions, see [Troubleshooting](https://github.com/vmware/photon-controller/wiki/Troubleshooting). 
+* In some cases when you create a Kubernetes cluster with the CLI, you may need to specify a smaller worker batch size (`--batchSize 1`) to work around a problem when deploying multiple Kubernetes workers simultaneously. This issue will be fixed in the next release.
+* When creating a cluster by using the Photon Platform user interface, you have to use the CLI to create subnets for the cluster.
+
+
 ## VMware Photon Platform 1.1.1 Release Notes
 
 

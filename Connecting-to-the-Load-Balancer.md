@@ -2,21 +2,16 @@ You can log in to Photon Controller by connecting to the load balancer. First, f
 
 	photon deployment show
  
-If you deployed Photon Controller with authentication, you must connect to the IP address of the load balancer by appending Port `443`: 
+Connect to the IP address of the load balancer by appending Port `443`: 
 
 	photon target set https://<production_system_ip>:443
-
-If you deployed Photon Controller without authentication turned on, connect to Port `9000`.
-
-	photon target set http://<production_system_ip>:9000
-
-For security, VMware recommends that you run Photon Controller only with authentication turned on. 
+ 
 
 ## Logging In to Photon Controller
 
 And then you can log in by using an account that you created in the Lightwave directory. Lightwave authenticates the user. Here's an example with a user named pc-admin: 
 
-	photon target login --username pc-admin@esxcloud --password 'Your$ecret1!'
+	photon target login --username pc-admin@example --password 'Your$ecret1!'
 
 After you log in, check the system's status: 
 
@@ -25,7 +20,7 @@ After you log in, check the system's status:
 	Component          Status
 	PHOTON_CONTROLLER  READY
 
-As the status says, you're now ready to work with the system by creating tenants, resource tickets, and projects. 
+As the status says, you're now ready to work with the system by creating tenants, quotas, and projects. 
 
 
 
@@ -33,7 +28,7 @@ As the status says, you're now ready to work with the system by creating tenants
 
 You can also log into the web interface to view a range of information: 
 
-	http://<ip-address-of-load-balancer>
+	https://<ip-address-of-load-balancer>:4343
 
 Here's what the web interface looks like after Photon Controller was installed but no resources have been created: 
 

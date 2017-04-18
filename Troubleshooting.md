@@ -17,9 +17,53 @@ ESXi errors related to the agent's calls are stored in the following location on
 
 The log files on the Photon Controller management VMs might contain useful troubleshooting information about API calls that fail, such as the call to add an ESXi host to the cluster. The management VM's log resides at this location: 
 
-* /var/log/esxcloud/photon-controller.log
+* /var/log/photon-platform/photon-controller.log
 
 You can access the log file through the VM's console in the vSphere Web Client. To connect to the management VM with SSH to view the log, you must first connect to the console and change the SSH configuration to permit root login; see [Permitting Root Login with SSH](https://github.com/vmware/photon/blob/master/docs/photon-admin-guide.md#permitting-root-login-with-ssh).
+
+### Removing Residue of Lightwave and NSX VIBs
+
+If you encounter a problem installing a new version of Photon Platform on ESXi hosts on which a previous version was installed, make sure that you have removed the residue from the Lightwave, Photon, and NSX VIBs. Connect to each ESXi host with SSH and run the following commands by using the ESX CLI: 
+
+
+First, make sure that there is no Lightwave VIB residue: 
+
+    esxcli software vib list | grep lightwave
+
+If present, uninstall it:
+
+    esxcli software vib remove -f -n lightwave-esx --no-live-install
+
+Then reboot.
+
+Second, make sure that there is no NSX agent VIB residue: 
+
+    esxcli software vib list | grep nsx
+
+If present, uninstall it:
+
+    esxcli software vib remove -n nsx-aggservice -n nsx-da -n nsx-esx-datapath -n nsx-exporter -n nsx-host -n nsx-lldp -n nsx-mpa -n nsx-netcpa -n nsx-python-protobuf -n nsx-sfhc -n nsxa -n nsxcli -n nsx-support-bundle-client --no-live-install
+
+Then reboot. 
+
+Third, make sure that there is no vmk VTEP residue (check that there is no vmk10):
+
+    esxcli network ip interface ipv4 get
+
+If present, remove it:
+
+    esxcli network ip  interface remove --interface-name=vmk10
+
+ 
+Third, make sure no NSX vSwitch (DVS) residue remains: 
+
+    net-vds
+
+If present, remove it:
+
+    net-vds -d  hostswitch1
+
+
 
 
 ### Image Upload Failure
@@ -30,8 +74,8 @@ A Reserve_Resource error may look something like this:
 
 
 
-	2015/11/10 01:08:12 esxcloud: Task '48b474d6-1773-4dca-a5cb-7a45a38e1904' is in error 
-	state. Examine task for full details.API Errors: [esxcloud: { HTTP status: '0', code: 
+	2015/11/10 01:08:12 photon: Task '48b474d6-1773-4dca-a5cb-7a45a38e1904' is in error 
+	state. Examine task for full details.API Errors: [photon: { HTTP status: '0', code: 
 	'InternalError', message: 'Failed to roll out SwarmEtcd. Error: MultiException
 	[java.lang.IllegalStateException: VmProvisionTaskService failed with error 
 	[Task "CREATE_VM": step "RESERVE_RESOURCE" failed with error code "InternalError", 

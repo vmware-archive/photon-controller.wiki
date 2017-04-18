@@ -23,30 +23,33 @@
 
 ### Introduction
 
-Setting up a Kubernetes cluster for a web application demonstrates the power of Kubernetes as a service.  
+Setting up a Kubernetes cluster to run a web application demonstrates the power of Kubernetes as a service. Photon Platform supports Kubernetes clusters with multiple masters, persistent volumes, and authentication. A Kubernetes cluster can use traditional networking or virtualized networking powered by VMware NSX.
 
-Deploying a Kubernetes cluster involves two main steps:  creating resources for a tenant and spinning them up into a cluster with the `photon cluster create` command. On Photon Controller, the following primitives are the building blocks of clusters: 
+Deploying a Kubernetes cluster involves two main steps:  creating resources for a tenant and spinning them up into a cluster with the `photon service create` command. On Photon Controller, the following primitives are the building blocks of clusters: 
 
 * Images
 * Virtual machines
 * Disks
-* Resource tickets
+* Quotas
 
 ### Requirements
 
 A Kubernetes cluster carries several  requirements: 
 
 * A static IP address to assign as the master IP address of the cluster.
+* A static IP address for the load balancer. 
 * At least one static IP address for an etcd node in the cluster. For high availability of etcd, you'll need three static IP addresses. 
 * The [Kubernetes image](https://github.com/vmware/photon-controller/releases) for Photon Controller.
 
-The instructions assume that you are using a Linux workstation with the Photon Controller CLI connected to a deployment of Photon Controller on ESXi. You can also use a Mac or Windows workstation with the Photon Controller CLI installed, but you will have to adapt some of the commands to your operating system and environment.
+The instructions assume that you are using a Linux workstation with the Photon Controller CLI connected to a deployment of Photon Controller on ESXi without VMware NSX. You can also use a Mac or Windows workstation with the Photon Controller CLI installed, but you will have to adapt some of the commands to your operating system and environment.
 
 For information about photon commands, subcommands, and options, see the help for the Photon Controller CLi on your Linux workstation; examples: 
 
 	photon --help
-	photon resource-ticket create --help
-	photon cluster create -h
+	photon tenant create --help
+	photon service create -h
+
+**The VMware NSX option:** If you deployed Photon Platform with NSX, you can set up a Kubernetes cluster with a virtualized network; see [Setting Up a Kubernetes Cluster with NSX](https://github.com/vmware/photon-controller/wiki/Setting-Up-a-Kubernetes-Cluster-with-VMware-NSX). 
 
 ### Obtaining, Uploading, and Enabling the Kubernetes Image
 
@@ -54,14 +57,14 @@ Download the Kubernetes disk image for Photon Controller from the following URL 
 
 [https://github.com/vmware/photon-controller/releases](https://github.com/vmware/photon-controller/releases)
 
-The Kubernetes image is packaged as an OVA; it has a file name that looks like this, though the version, build, and other numbers might be different: 
+The Kubernetes image is packaged as an OVA; it has a file name that looks like this, though the version, build, and other numbers might be slightly different: 
 
-    kubernetes-1.5.1-pc-1.1.1-5de1cb7.ova
+    kubernetes-1.6.0-pc-1.2-5caa892.ova
 
 Upload the the Kubernetes image to Photon Controller by running the following commands as the system administrator, replacing the variables with the IP address of the load balancer for the Photon Controller management plane:   
 
 	photon target set https://mgmt-ip-address:443
-	photon image create kubernetes-1.5.1-pc-1.1.1-5de1cb7.ova -n kube1 -i EAGER
+	photon image create kubernetes-1.6.0-pc-1.2-5caa892.ova -n kube1 -i EAGER
 
 The upload takes a few minutes. When it finishes, enable the image by obtaining its ID with the `photon image list` command and using it to replace the variable in the `enable-cluster-type` command:
 
@@ -72,16 +75,15 @@ As the Photon Controller system administrator, you typically need to enable a cl
 
 ### Creating a Tenant and a Project for the Cluster
 
-A tenant is a unit of administrative control allocated a [quota](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects) for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, gives it a pool of resources, and creates a project with a ticket to use all the resources in the pool.
+A tenant is a unit of administrative control allocated a [quota](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects) for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, sets a quota to give it a pool of resources, and creates a project that uses use all the resources in the pool.
 
 	photon tenant create plato
-	photon resource-ticket create --tenant "plato" --name "plato-resources" 
-	    --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, 
-	    persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
-	photon project create --tenant "plato" --name "plato-prjt" 
-	    --resource-ticket "plato-resources" 
-	    --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, 
-	    persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
+	photon tenant quota set plato \
+             --limits 'vm.count 100 COUNT, vm.memory 1000 GB, vm.cpu 500 COUNT'
+	photon project create --tenant "plato" --name "plato-prjt" \
+	    --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, \
+	    persistent-disk 100 COUNT, persistent-disk.capacity 200 GB, \
+	    ephereral-disk 100 COUNT, ephereral-disk.capacity 200 GB" 
 	photon tenant set "plato"
 	photon project set "plato-prjt"
 
@@ -89,25 +91,26 @@ A tenant is a unit of administrative control allocated a [quota](https://github.
 
 The following command creates a flavor for a small VM that you'll use when you create the Kubernetes cluster.
 
-    photon flavor create --name cluster-small -k vm --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
+    photon flavor create --name cluster-small -k vm \
+    --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
 
 If you are setting up a Kubernetes cluster for production purposes in an environment without memory constraints, you can omit this command because Photon Controller includes the following default flavors for clusters: 
 
 * cluster-master-vm. Photon Controller supplies this flavor as the default for a Kubernetes master node.
-* cluster-other-vm, for etcd nodes.
-* cluster-vm-disk, the default ephemeral disk for a Kubernetes cluster. 
+* cluster-other-vm. This flavor is for etcd nodes and Kubernetes workers. 
+* cluster-vm-disk. This flavor is the default ephemeral disk for a Kubernetes cluster. 
 
-When you create a Kubernetes cluster, Photon Controller taps the default flavors unless you specify other flavors.
+When you create a Kubernetes cluster, Photon Controller uses the default flavors unless you specify other flavors.
 
 ### Creating Resources for Containerized Applications
 
 The following sequence of commands provisions some resources for applications. You can skip these commands if you want, but the resources they create might come in handy later when you deploy applications. For more information, see [Flavors](https://github.com/vmware/photon-controller/wiki/Flavors).
 
-	photon -n flavor create --name "vm-basic" --kind "vm" 
-	       --cost "vm 1 COUNT, vm.cpu 2 COUNT, vm.memory 2 GB" 
-	photon -n flavor create --name "disk-eph" --kind "ephemeral-disk" 
+	photon -n flavor create --name "vm-basic" --kind "vm" \
+	       --cost "vm 1 COUNT, vm.cpu 2 COUNT, vm.memory 2 GB" \
+	photon -n flavor create --name "disk-eph" --kind "ephemeral-disk" \
 	       --cost "ephemeral-disk 1 COUNT"
-	photon -n flavor create --name "disk-persist" --kind "persistent-disk" 
+	photon -n flavor create --name "disk-persist" --kind "persistent-disk" \
 	       --cost "persistent-disk 1 COUNT"
 
 
@@ -115,41 +118,88 @@ The following sequence of commands provisions some resources for applications. Y
 
 Finally, make a network for the cluster and set it as the default: 
 
-	photon network create --name "vm-network" --portgroups "VM Network" 
+	photon subnet create --name "vm-network" --portgroups "VM Network" 
 
-From the output of the `photon network create` command, note the network ID and then use it to set the default network in the following command:
+From the output of the `photon subnet create` command, note the network ID and then use it to set the default network in the following command:
 
-	photon network set-default <network_ID>
+	photon subnet set-default <network_ID>
 
 
 ### Creating the Kubernetes Cluster
 
 You are now ready to create a Kubernetes cluster by running the following command. Replace the example IP addresses with those from your ESXi and network environments. The IP address for the `master-ip` option should contain the static IP address that you want to assign to the Kubernetes cluster. The `etcd` option should also contain a static IP address.
 
-    photon cluster create -n kube-socrates -k KUBERNETES --master-ip 203.0.113.208 
-        --etcd1 203.0.113.209 --container-network 10.2.0.0/16 --dns 203.0.113.1 
+    photon service create -n kube-socrates -k KUBERNETES --master-ip 203.0.113.208 \
+    	--load-balancer-ip 203.0.113.207
+        --etcd1 203.0.113.209 --container-network 10.2.0.0/16 --dns 203.0.113.1 \
         --gateway 203.0.113.253 --netmask 255.255.0.0 -c 1 --vm_flavor cluster-small 
 
-The `cluster create` command prompts you for several inputs. You can press `Enter` to accept the defaults and type `1` to for a worker node, or you can specify the options that you want.
+The `service create` command prompts you for several inputs. You can press `Enter` to accept the defaults and type `1` to for a worker node, or you can specify the options that you want.
 
-The `photon cluster create --help` command shows descriptions of the options' values. Here's a truncated sample of its output: 
+#### The `photon service create` Command
 
-	   --name, -n 			Cluster name
-	   --type, -k 			Cluster type (accepted values are KUBERNETES, MESOS, or SWARM)
-	   --dns 			VM network DNS server IP address
-	   --gateway 			VM network gateway IP address
-	   --netmask 			VM network netmask
-	   --master-ip 			Kubernetes master IP address (required for Kubernetes clusters)
-	   --container-network 		CIDR representation of the container network, 
-	                            e.g. '10.2.0.0/16' (required for Kubernetes clusters)
-	   --etcd1 			Static IP address with which to create etcd node 1 
-	                            (required for Kubernetes  clusters)
+The `photon service create --help` command shows descriptions of the options' values. Here's the output of its help:  
+
+	photon service create -h
+	NAME:
+	   photon service create - Create a new service
+	USAGE:
+	   photon service create [command options]  
+	DESCRIPTION:
+	   Create a new Kubernetes service or Harbor Docker registry. 
+	   Example: 
+	   photon service create -n k8-service -k KUBERNETES --dns 10.0.0.1 \ 
+	     --gateway 192.0.2.1 --netmask 255.255.255.0 --master-ip 192.0.2.20 \ 
+	     --container-network 10.2.0.0/16 --etcd1 192.0.2.21 \ 
+	     -c 1 -v cluster-vm -d small-disk --ssh-key ~/.ssh/id_dsa.pub
+	OPTIONS:
+	   --tenant value, -t value            Tenant name
+	   --project value, -p value           Project name
+	   --name value, -n value              Service name
+	   --type value, -k value              Service type (KUBERNETES or HARBOR)
+	   --vm_flavor value, -v value         VM flavor name for master and worker
+	   --master-vm-flavor value, -m value  Override master VM flavor
+	   --worker-vm-flavor value, -W value  Override worker VM flavor
+	   --disk_flavor value, -d value       Disk flavor name
+	   --subnet_id value, -w value         VM subnet ID
+	   --image-id value, -i value          Image ID
+	   --worker_count value, -c value      Worker count (default: 0)
+	   --dns value                         VM network DNS server IP address
+	   --gateway value                     VM network gateway IP address
+	   --netmask value                     VM network netmask
+	   --number-of-masters value           Number of Kubernetes masters 
+	     (required for Kubernetes services with virtual networking) (default: 0)
+	   --master-ip value                   Kubernetes master IP address 
+	     (required for Kubernetes services with physical networking)
+	   --master-ip2 value                  Static IP address with which 
+	                                       to create Kubernetes node 2
+	   --load-balancer-ip value            Kubernetes load balancer IP address 
+	     (required for Kubernetes services with physical networking)
+	   --container-network value           CIDR representation of the container network, 
+	     e.g. '10.2.0.0/16' (required for Kubernetes services)
+	   --number-of-etcds value             Number of Etcd instances for Kubernetes 
+	     (required for Kubernetes services with virtual networking) (default: 0)
+	   --etcd1 value                       Static IP address with which to create etcd node 1 
+	     (required for Kubernetes services with physical networking)
+	   --etcd2 value                       Static IP address with which to create etcd node 2
+	   --etcd3 value                       Static IP address with which to create etcd node 3
+	   --ssh-key value                     The file path of the SSH key
+	   --registry-ca-cert value            The file path of the file containing the CA 
+	     certificate for a docker registry (optional)
+	   --admin-password value              The Harbor registry admin password (optional). 
+	     The password needs to have at least 7 characters with 1 lowercase letter, 1 capital 
+	     letter and 1 numeric character. If not specified, the default user name is admin 
+	     and the password is Harbor12345
+	   --batchSize value                   Batch size for expanding worker nodes (default: 0)
+	   --wait-for-ready                    Wait synchronously for the service to become 
+	                                       ready and expanded fully
+
 
 ### Checking the Cluster's Resources and Status
 
 After provisioning the cluster and its resources, you can log in to the Photon Controller web interface to check them out: 
 
-    http://<ip-address-of-load-balancer-or-mgt->
+    https://<ip-address-of-photon-load-balancer>:4343
 
 Take a few moments to click through the web UI. Examine the tenant who owns the project running Kubernetes: 
 
@@ -164,13 +214,72 @@ And once you've reached the project, you can click `Clusters` and then click the
 ![A Kubernetes Cluster](images/kube1-cluster.png)
 
 
-
-
 ### Opening the Kubernetes Dashboard
 
-To open the Kubernetes web interface in a browser, go to the  following URL:
+To open the Kubernetes web interface in a browser, you first must obtain information about authentication for the Kubernetes cluster from Photon Controller and then you must add it to your kubectl configuration file. Here's how: 
 
-	http://<ip-address-of-kubernetes-master>:8080
+First, get the kubectl authentication information from Photon Controller by running the following command on your workstation. Replace the username and password with your Photon Controller username and password: 
+ 
+	photon service get-kubectl-auth -u <username> -p <password> <service-id>
+
+Here's and example:
+
+	photon service get-kubectl-auth -u administrator@example.com \
+	         -p 'MySecret1!' 446c5839-992c-456a-b271-bc2aa48e88fc
+ 
+Second, copy the command's output and add it to the following command to insert it into the kubectl configuration. Here's an example with sample output: 
+
+	kubectl config set-credentials administrator@example.com \
+    --auth-provider=oidc \
+    --auth-provider-arg=idp-issuer-url=https://198.51.100.3/openidconnect/example.com \
+    --auth-provider-arg=client-id=fc50e7cd-7166-4025-907b-c2af210fb902 \
+    --auth-provider-arg=client-secret=fc50e7cd-7166-4025-907b-c2af210fb902 \
+    --auth-provider-arg=refresh-token=eyJhbGciOiJSUzI1NiJ9.eyJzdWIi ... \
+    --auth-provider-arg=id-token=eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJhZ ... \
+    --auth-provider-arg=idp-certificate-authority=/tmp/lw-ca-cert-FNKP.pem 
+
+Next, set the cluster and server: 
+ 
+	kubectl config set-cluster <cluster-name> \
+	--server <k8s-load-balancer-address> \
+	--insecure-skip-tls-verify=true
+ 
+Example: 
+
+	kubectl config set-cluster default-cluster \
+	--server https://198.51.100.166:6443 \
+	--insecure-skip-tls-verify=true
+ 
+Next, set the context in the kubectl config: 
+ 
+	kubectl config set-context <context-name> \
+	--cluster <cluster-name> \
+	--user <username>
+ 
+Example:
+
+	kubectl config set-context default-system \
+	--cluster default-cluster \
+	--user administrator@example.com
+ 
+Now make the context the current context:
+ 
+	kubectl config use-context <context-name>
+
+
+Example:
+
+	kubectl config use-context default-system
+
+Verify that you set it up correctly and that it works: 
+
+	kubectl get pods --all-namespaces
+
+
+Finally, launch the Kubernetes user interface and go to it by entering the following URL in your web browser: 
+ 
+	kubectl proxy
+	http://localhost:8001/ui
 
 Now you're ready to load and run an application in your Kubernetes cluster. 
 
@@ -190,13 +299,7 @@ After you download `kubectl`, install it by changing its mode bits so that it is
 	chmod +x kubectl 
 	sudo mv kubectl /usr/local/bin
 
-Here's a quick trick to create a Kubernetes configuration file to simplify the commands that you will run: 
- 
-	kubectl config set-cluster default --server=http://<ip-address-of-kubernetes-master>:8080
-	kubectl config set-context default --cluster=default
-	kubectl config use-context default
-
-Now you can quickly check your nodes' status, and you can  omit the `server` option in the commands because the default is set: 
+Now you can check your nodes' status, and you can omit the `server` option in the commands because the default is set: 
  
 	kubectl get nodes
 	NAME            STATUS    AGE
@@ -281,6 +384,25 @@ You should see the nginx welcome screen:
 
 ![nginx Welcome Screen](images/nginx-welcome.png)
 
+### Upgrading to New Version of Kubernetes
+
+You can upgrade to a new version of Kubernetes by running the `photon service change-version` command. Here's the help output for the command: 
+
+	photon service change-version -h
+	NAME:
+	   photon service change-version - Configure the service 
+	   to use specified image id
+	USAGE:
+	   photon service change-version [command options] service-id
+	DESCRIPTION:
+	   Example: photon service change-version \
+	   9b159e92-9495-49a4-af58-53ad4764f616 \
+	   -i 2aeaf034-3b02-4873-a6fc-f92615dca849
+	OPTIONS:
+	   --image-id value, -i value  Image ID
+	   --wait-for-ready            Wait synchronously for the 
+	   service to become ready and fully upgraded
+	   
 
 
 ### Troubleshooting Cluster Creation
@@ -289,28 +411,28 @@ If the creation of the Kubernetes cluster failed, run the following photon comma
 
 Keep in mind that this command deletes all your  clusters, so you should run it only if you are trying to deploy your first one: 
 
-	photon -n cluster list | awk '{print $1}' | xargs -n 1 photon -n cluster delete
+	photon -n service list | awk '{print $1}' | xargs -n 1 photon -n service delete
 
 Another troubleshooting method is to log into the VMs that Photon Controller creates for the Kubernetes master and the etcd nodes. The default password for the root account is `changeme`. You should change it the first time you log in. 
 
 After logging in, examine the system's status and logs as well as the Docker networking configuration.
 
-You can get the ID of the cluster with the following the `photon cluster list` command; example: 
+You can get the ID of the cluster with the following the `photon service list` command; example: 
 
-	photon cluster list
+	photon service list
 	ID                                    Name           Type        State  Worker Count
 	dd0118d1-3b91-473d-8ecf-c25a373e75d1  kube-socrates  KUBERNETES  READY  1
 	Total: 1
 	READY: 1
 
-And then you can view more information about the cluster by running adding the ID to the `photon cluster show` command; example with abridged output: 
+And then you can view more information about the cluster by running adding the ID to the `photon service show` command; example with abridged output: 
 
-	photon -n cluster show dd0118d1-3b91-473d-8ecf-c25a373e75d1
+	photon -n service show dd0118d1-3b91-473d-8ecf-c25a373e75d1
 	dd0118d1-3b91-473d-8ecf-c25a373e75d1	kube-socrates	READY	KUBERNETES	1
 	dns:10.118.98.1 
 	container_network:10.2.0.0/16 
 	netmask:255.255.0.0 
-	cluster_version:v1.5.1 g
+	cluster_version:v1.6.0 g
 	ateway:10.118.101.253 
 	cluster_ui_url:http://10.118.101.208:8080/ui 
 	etcd_ips:10.118.101.209 
@@ -322,11 +444,11 @@ And then you can view more information about the cluster by running adding the I
 
 If you mistakenly deleted Photon's default flavors for Kubernetes clusters, you can restore them by running the following commands as the system administrator: 
 
-	photon -n flavor create --name "cluster-master-vm" --kind "vm" 
+	photon -n flavor create --name "cluster-master-vm" --kind "vm" \
 	                        --cost "vm 1 COUNT, vm.cpu 4 COUNT, vm.memory 4 GB"
-	photon -n flavor create --name "cluster-other-vm" --kind "vm" 
+	photon -n flavor create --name "cluster-other-vm" --kind "vm" \
 	                        --cost "vm 1 COUNT, vm.cpu 1 COUNT, vm.memory 2 GB"
-	photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" 
+	photon -n flavor create --name "cluster-vm-disk" --kind "ephemeral-disk" \
 	                        --cost "ephemeral-disk 1 COUNT" 
 
 #### Dealing with "Not Enough Memory Resource" Errors
@@ -352,7 +474,7 @@ Another alternative for working in an environment with memory constraints is to 
 
 To delete a cluster to free up space for a new cluster in an environment with memory constraints, run this command: 
 
-	photon cluster delete <cluster_ID>
+	photon service delete <cluster_ID>
 
 #### Deleting a Kubernetes Image
 
@@ -363,5 +485,9 @@ If you want to wipe out the Kubernetes image for some reason, such as recovering
 
 ### Related
 
-[Deploying Tomcat](https://github.com/vmware/photon-controller/wiki/Deploy-Kubernetes#deploy-app-to-cluster) on a Kubernetes cluster.
+
+* [Setting Up a Kubernetes Cluster with NSX](https://github.com/vmware/photon-controller/wiki/Setting-Up-a-Kubernetes-Cluster-with-VMware-NSX)
+* [Deploying Tomcat on a Kubernetes Cluster](https://github.com/vmware/photon-controller/wiki/Deploy-Kubernetes#deploy-app-to-cluster)
+* [Persistent Volumes for Kubernetes](https://github.com/vmware/photon-controller/wiki/Persistent-Volumes-for-Kubernetes)
+
 

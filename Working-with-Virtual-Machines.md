@@ -114,5 +114,28 @@ You can start, stop, restart, suspend, and resume a virtual machine by citing it
 	photon vm suspend bac117cb-fc32-46e0-abcd-999199c6b6d5
 	photon vm resume bac117cb-fc32-46e0-abcd-999199c6b6d5
 
+### Other Options for Creating VMs
 
+You can run the `photon vm create` command with additional options, the following help output for the command shows: 
+
+	photon vm create --help
+	NAME:
+	   photon vm create - Create a new VM
+
+	USAGE:
+	   photon vm create [command options]  
+
+	OPTIONS:
+	   --name value, -n value              VM name
+	   --flavor value, -f value            VM flavor
+	   --image value, -i value             Image ID
+	   --boot-disk-flavor value, -b value  Boot disk flavor
+	   --disks value, -d value             VM disks
+	   --environment value, -e value       VM environment({key:value})
+	   --affinities value, -a value        VM Locality(kind id)
+	   --networks value, -w value          VM Networks(id1, id2)
+	   --tenant value, -t value            Tenant name
+	   --project value, -p value           Project name
+
+For example, adding the `--boot-disk-flavor` option to the `photon vm create` command inserts the boot disk as the first disk implicitly. In interactive mode, the Photon CLI may prompt you for additional data disks, which can no longer be a boot disk. When `--boot-disk-flavor` does not appear in the command in interactive mode, you may be prompted to supply it but command prompt accepts an empty value. If it's empty, you are prompted to supply disk and at least one boot disk is required.
 

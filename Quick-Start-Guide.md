@@ -50,7 +50,7 @@
 
 ## Introduction
 
-This guide explains how to install VMware Photon Controller for demonstration or trial purposes. As a quick start guide, it focuses on a minimal configuration to set up Photon Controller 1.1.1 with authentication in a controlled environment. 
+This guide explains how to install VMware Photon Controller for demonstration or trial purposes. As a quick start guide, it focuses on a minimal configuration to set up Photon Controller 1.2 with authentication in a controlled environment. 
 
 Setting up Photon Controller by following this guide prepares you to deploy a production-ready system that works in the context of your unique virtualized environment.
 
@@ -60,7 +60,7 @@ Photon Controller furnishes an API, a CLI, and a UI to manage infrastructure as 
 
 ### Version
 
-This guide covers Photon Controller version 1.1.1. For earlier versions or a [PDF](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf), see [Photon Platform Guides](https://github.com/vmware/photon-controller/wiki/Photon-Platform-Guides). To read the release notes, see [Release Notes](https://github.com/vmware/photon-controller/wiki/Release-Notes).
+This guide covers Photon Controller version 1.2. For earlier versions or a [PDF](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf), see [Photon Platform Guides](https://github.com/vmware/photon-controller/wiki/Photon-Platform-Guides). To read the release notes, see [Release Notes](https://github.com/vmware/photon-controller/wiki/Release-Notes).
 
 ### Overview
 
@@ -71,7 +71,7 @@ The infrastructure of Photon Controller contains two main components:
 * A management ESXi host composed of one or more virtual machines running on ESXi. The management plane coordinates workloads and allocates resources.
 * A cloud host that resides on an ESXi host to run your users' VMs.  
 
-This guide installs Photon Controller on a single ESXi machine that holds the management plane, the cloud host, the load balancer, and the Lightwave security service. For a production system, you would deploy the management plane as a cluster of 3 VMs across multiple ESXi hosts. After you install the system, you can use the management plane to create tenants, resource tickets, and projects.
+This guide installs Photon Controller on a single ESXi machine that holds the management plane, the cloud host, the load balancer, and the Lightwave security service. For a production system, you would deploy the management plane as a cluster of 3 VMs across multiple ESXi hosts. After you install the system, you can use the management plane to create tenants, quotas, and projects.
 
 ### Lightwave Authentication
 
@@ -81,9 +81,9 @@ The Photon Controller installation OVA installs Lightwave when it installs Photo
 
 ### Assumptions
 
-This guide assumes that an ESXi host is in place with the following attributes. If you do not have a computer running the ESXi operating system, you can obtain ESXi at the [VMware vSphere Hypervisor 6.0 Download Center](https://my.vmware.com/web/vmware/evalcenter?p=free-esxi6). For help installing it, see the instructions at the download center and in the [VMware vSphere 6 Documentation](https://www.vmware.com/support/pubs/vsphere-esxi-vcenter-server-6-pubs.html). The ESXi host can be either the licensed or the free version. 
+This guide assumes that an ESXi host is in place with the following attributes. If you do not have a computer running the ESXi operating system, you can obtain ESXi at the [VMware vSphere Hypervisor Download Center](https://my.vmware.com/web/vmware/evalcenter?p=free-esxi6). For help installing it, see the instructions at the download center and in the [VMware vSphere 6 Documentation](https://www.vmware.com/support/pubs/vsphere-esxi-vcenter-server-6-pubs.html). The ESXi host can be either the licensed or the free version. 
 
-* It is running VMware ESXi 6.0.0 Patch 201611001 (ESXi600-201611001), which you can find by searching for patches for ESXi 6.0.0 on the [My VMware Product Patches web site](https://my.vmware.com/group/vmware/patch) at [https://my.vmware.com/group/vmware/patch](https://my.vmware.com/group/vmware/patch). The patch's build number is 4600944.
+* It is running VMware ESXi 6.5 Patch 201701001 (ESXi650-201701001), which you can find by searching for patches for ESXi 6.5.0 on the [My VMware Product Patches web site](https://my.vmware.com/group/vmware/patch) at [https://my.vmware.com/group/vmware/patch](https://my.vmware.com/group/vmware/patch). The patch's build number is 4887370.
 * It contains no existing VMs or workloads and has at least 4 CPU cores and 8 GB of RAM. 
 * It is assigned a static IP address. 
 * It contains a datastore with read-write access.
@@ -95,14 +95,14 @@ If you plan to install Photon Controller with NSX-T, you must install NSX-T befo
 
 ### Requirements
  
-* Photon Controller version 1.1.1. 
+* Photon Controller version 1.2. 
 * At least three static IP addresses. One static IP address is required for the VM running the Photon Controller management node; a second static IP address is required for the VM running the Lightwave security service; and a third static IP address is required for the Photon load balancer.  
 
 After you install Photon Platform, you will need a workstation that can connect to a virtual machine on your ESXi host to run commands with the Photon Controller command-line interface (CLI). This guide uses a Linux workstation running Ubuntu 14.04 as an example. You can also install the Photon Controller CLI on a Microsoft Windows or Mac workstation. 
 
 ## Installing the Photon Controller Installation OVA
 
-Download the installer for Photon Controller 1.1.1---`installer-ova-nv-1.1.1-dfea3bb.ova`---from the following URL and then deploy it by using the vSphere Web Client:  
+Download the installer for Photon Controller 1.2---`installer-ova-nv-1.2.0-dfea3bb.ova`---from the following URL and then deploy it by using the vSphere Web Client:  
 
 	https://github.com/vmware/photon-controller/releases
 
@@ -462,7 +462,7 @@ To manage Photon Controller, you connect to the load balancer from your workstat
 
 ### Using the CLI
 
-After the installer deploys Photon Controller, you can connect to the load balancer to create tenants, resource tickets, and projects. But first, you will need the load balancer's IP address from your YAML file.
+After the installer deploys Photon Controller, you can connect to the load balancer to create tenants, quotas, and projects. But first, you will need the load balancer's IP address from your YAML file.
 
 You connect to Port 443 of the IP address of the load balancer by running the following `photon target set` command with the `-c` option: 
 
@@ -539,7 +539,7 @@ To see the power of Photon Platform, you can create a Kubernetes cluster. For in
 
 ## Troubleshooting
 
-You can troubleshoot by looking at the installer's logs. The most likely cause of a failure is that static IP address that you tried to assign to a VM in the Photon Controller management plane is in use, unavailable, or unreachable. Another possible cause is that the [DNS entries are incorrect](#dns) in the YAML configuration file. 
+You can troubleshoot by looking at the installer's logs. The most likely cause of a failure is that a static IP address that you tried to assign to a VM in the Photon Controller management plane is in use, unavailable, or unreachable. Another possible cause is that the [DNS entries are incorrect](#dns) in the YAML configuration file. 
 
 ### Log Files for the Installer
 
@@ -553,7 +553,7 @@ The log files for the Photon Controller agent, which is installed on each ESXi h
 
 The log files on the Photon Controller management VMs might contain useful troubleshooting information about API calls that fail, such as the call to add an ESXi host to the cluster. The management VM's log resides at this location: 
 
-* /var/log/esxcloud/photon-controller.log
+* /var/log/photon-platform/photon-controller.log
 
 You can access the log file through the VM's console in the vSphere Web Client. To connect to the management VM with SSH to view the log, you must first connect to the console and change the SSH configuration to permit root login; see [Permitting Root Login with SSH](https://github.com/vmware/photon/blob/master/docs/photon-admin-guide.md#permitting-root-login-with-ssh). 
 
@@ -795,8 +795,6 @@ nsxconfig:
   credential:
     username: "admin"
     password: "secret$1"
-  privateDHCPIp: "192.168.2.1"
-  publicDHCPIp: "203.0.113.223"
   privateIpRootCidr: "192.168.1.0/24"
   floatingIpRootRange: "203.0.113.160-203.0.113.170"
   t0RouterId: "d3b1a8gr-6c58-2062-2562-2drc8977e414"
@@ -804,6 +802,8 @@ nsxconfig:
   overlayTransportZoneId: "dg821bea-c5r3-34b2-a32g-b02d44726d24"
   tunnelIpPoolId: "b4h8c34d-7714-507c-78g2-ef93b6b2db2a"
   hostUplinkPnic: "vmnic4"
+  hostUplinkVlanId: "0"
+  dnsServerAddresses: "198.51.100.12"
 ```
 
 ### Integrating with vSAN

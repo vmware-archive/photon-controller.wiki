@@ -40,42 +40,40 @@ You can test the binary by running it without any parameters:
 
 You should then see the `photon help` output:
 
-
+      photon -h
       NAME:
-      photon - Command line interface for Photon Controller
-
+         photon - Command line interface for Photon Controller
       USAGE:
-      photon [global options] command [command options] [arguments...]
-      
+         photon [global options] command [command options] [arguments...]
       VERSION:
-      Git commit hash: 98db5e4
-      
+         Git commit hash: 11f5e4c
       COMMANDS:
-      auth        options for auth
-      system      options for system operations
-      target      options for target
-      tenant      options for tenant
-      host        options for host
-      deployment     options for deployment
-      resource-ticket   options for resource-ticket
-      image    options for image
-      task        options for task
-      flavor      options for flavor
-      project     options for project
-      disk        options for disk
-      vm       options for vm
-      network     options for network
-      cluster     Options for clusters
-      availability-zone options for availability-zone
-      help, h     Shows a list of commands or help for one command
-      
+           auth              options for auth
+           system            options for system operations
+           target            options for target
+           tenant            options for tenant
+           host              options for host
+           datastore         options for datastore
+           deployment        options for deployment
+           image             options for image
+           task              options for task
+           flavor            options for flavor
+           project           options for project
+           disk              Options for persistent disks
+           vm                options for vm
+           service, cluster  Options for services
+           router            options for router
+           subnet            options for subnet
+           zone              options for zone
+           help, h           Shows a list of commands or help for one command
       GLOBAL OPTIONS:
-      --non-interactive, -n   trigger for non-interactive mode (scripting)
-      --log-file, -l       write logging information into a logfile at the specified path
-      --output, -o      select output format
-      --detail, -d         print the current target, user, tenant and project
-      --help, -h        show help
-      --version, -v     print the version
+         --non-interactive, -n       trigger for non-interactive mode (scripting)
+         --log-file value, -l value  write logging information into a logfile at 
+                                     the specified path
+         --output value, -o value    select output format
+         --detail, -d                print the current target, user, tenant, project
+         --help, -h                  show help
+         --version, -v               print the version
    
 
 ### Hitting a Problem?

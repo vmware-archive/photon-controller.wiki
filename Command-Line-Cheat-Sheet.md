@@ -3,41 +3,45 @@ This cheat sheet lists common Photon Controller commands. The commands assume th
 **Viewing help for commands:** For information about photon commands, subcommands, and options, see the help for the Photon CLi. Examples: 
 
 	photon --help
-	photon resource-ticket create --help
-	photon cluster create -h
+	photon tenant quota --help
+	photon service create -h
 
 Here's the output of `photon -h`: 
 
+	photon -h
 	NAME:
 	   photon - Command line interface for Photon Controller
 	USAGE:
 	   photon [global options] command [command options] [arguments...]
 	VERSION:
-	   Git commit hash: 63a4889
+	   Git commit hash: 11f5e4c
 	COMMANDS:
-	   auth			options for auth
-	   system		options for system operations
-	   target		options for target
-	   tenant		options for tenant
-	   host			options for host
-	   deployment		options for deployment
-	   resource-ticket	options for resource-ticket
-	   image		options for image
-	   task			options for task
-	   flavor		options for flavor
-	   project		options for project
-	   disk			options for disk
-	   vm			options for vm
-	   network		options for network
-	   cluster		Options for clusters
-	   availability-zone	options for availability-zone
-	   help, h		Shows a list of commands or help for one command
+	     auth              options for auth
+	     system            options for system operations
+	     target            options for target
+	     tenant            options for tenant
+	     host              options for host
+	     datastore         options for datastore
+	     deployment        options for deployment
+	     image             options for image
+	     task              options for task
+	     flavor            options for flavor
+	     project           options for project
+	     disk              Options for persistent disks
+	     vm                options for vm
+	     service, cluster  Options for services
+	     router            options for router
+	     subnet            options for subnet
+	     zone              options for zone
+	     help, h           Shows a list of commands or help for one command
 	GLOBAL OPTIONS:
-	   --non-interactive, -n	trigger for non-interactive mode (scripting)
-	   --log-file, -l 		writes logging information into a logfile at the specified path
-	   --output, -o 		Select output format
-	   --help, -h			show help
-	   --version, -v		print the version
+	   --non-interactive, -n       trigger for non-interactive mode (scripting)
+	   --log-file value, -l value  write logging information into a logfile at 
+	                               the specified path
+	   --output value, -o value    select output format
+	   --detail, -d                print the current target, user, tenant, project
+	   --help, -h                  show help
+	   --version, -v               print the version
 
 **Non-interactive mode:** The `-n` option suppresses prompting but assumes that the command contains all the information required to execute successfully.
 
@@ -45,7 +49,7 @@ Here's the output of `photon -h`:
 
 ### Setting Targets and Logging In
 
-To manage Photon Controller, you connect to the load balancer from your workstation by using the command-line interface. You can then create tenants, resource tickets,  projects, and Kubernetes clusters. (You can obtain the load balancer's IP address from your YAML deployment file.)
+To manage Photon Controller, you connect to the load balancer from your workstation by using the command-line interface. You can then create tenants, quotas,  projects, and Kubernetes clusters. (You can obtain the load balancer's IP address from your YAML deployment file.)
 
 You connect to Port 443 of the IP address of the load balancer by running the following `photon target set` command with the `-c` option: 
 
@@ -98,24 +102,26 @@ Create an image, list all your images, show information about an image, and then
 
 ### Tenants and Projects
 
-Here are some of the commands for managing tenants and resource tickets: 
+Here are some of the commands for managing tenants and quotas: 
 
 	photon tenant create <name_of_tenant>
 	photon tenant list
 	photon tenant show <tenant-ID>
-	photon resource-ticket list
-	photon resource-ticket show <resource ticket name>
-	photon resource-ticket create 
+	photon tenant quota show <tenant-id>
+	photon project quota show <project-id>
+	photon tenant quota set ...
+	photon project quota set ...
 
 Here are some examples: 
 
 	photon tenant create plato
-	photon resource-ticket create --tenant "plato" --name "plato-resources" 
+	photon tenant quota set plato
+             --limits 'vm.count 100 COUNT, vm.memory 1000 GB, vm.cpu 500 COUNT'
+	photon project create --tenant "plato" --name "plato-prjt"  
 	--limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, 
 	          persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
-	photon project create --tenant "plato" --name "plato-prjt" --resource-ticket "plato-resources" 
-	--limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, 
-	          persistent-disk 100 COUNT, persistent-disk.capacity 200 GB" 
+	photon project quota set projectid1 
+    --limits 'vm.count 100 COUNT, vmMemory 1000 GB, vmCpu 500 COUNT'
 	photon tenant set "plato"
 	photon project set "plato-prjt"
 
@@ -196,25 +202,25 @@ Here are examples of how to establish resources for a Kubernetes cluster:
 
 Here's how to create a Kubernetes cluster. Replace the example IP addresses with those from your Photon Controller environment. The IP address for the `master-ip` option should contain the static IP address that you want to assign to the Kubernetes cluster. The `etcd` option should also contain a static IP address. 
 
-	photon cluster create -n kube-socrates -k KUBERNETES --master-ip 198.51.100.85 
+	photon service create -n kube-socrates -k KUBERNETES --master-ip 198.51.100.85 
 	--etcd1 198.51.100.86 --container-network 192.0.2.0/16 --dns 198.51.100.1 
 	--gateway 198.51.100.253 --netmask 255.255.0.0
 
-More `photon cluster` commands: 
+More `photon service` commands: 
 
-	photon cluster list
+	photon service list
 
 To get the Kubernetes master node IP address, use `show`:
 
-	photon cluster show <cluster-id>
+	photon service show <cluster-id>
 
 See all the VMs in a cluster: 
 
-	photon cluster list_vms <cluster-ID>
+	photon service list-vms <cluster-ID>
 
 Delete it: 
 
-	photon cluster delete <cluster-ID>
+	photon service delete <cluster-ID>
 
 ### Availability Zones
 

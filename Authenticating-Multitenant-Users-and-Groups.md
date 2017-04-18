@@ -17,8 +17,8 @@ Here's how to work with Lightwave and Photon Controller to authenticate and auth
     Users](#setting-security-groups-for-administrators-tenants-and-project-users)
 -   [Connecting to the Load Balancer for Secure
     Login](#connecting-to-the-load-balancer-for-secure-login)
--   [Tenants, Resource Tickets, and
-    Projects](#tenants-resource-tickets-and-projects)
+-   [Tenants, Quotas, and
+    Projects](#tenants-quotas-and-projects)
 -   [Projects](#projects)
 
 
@@ -34,7 +34,7 @@ Photon Controller's multitenant model includes the following types of users:
 
 **System administrators.** The Photon Controller system administrator has rights to perform any action. They create tenants and establish the security group for each tenant.  
 
-**Tenant administrators.** A system administrator assigns at least one tenant administrator to each tenant. Under the tenant to which they are assigned, a tenant administrator can create, modify, and delete resource tickets, projects, and other objects scoped under a tenant or a project. A tenant administrator can also manage the security groups associated with the tenant. 
+**Tenant administrators.** A system administrator assigns at least one tenant administrator to each tenant. Under the tenant to which they are assigned, a tenant administrator can create, modify, and delete quotas, projects, and other objects scoped under a tenant or a project. A tenant administrator can also manage the security groups associated with the tenant. 
 
 **Project users.** Project users can view and modify project resources, including Kubernetes clusters, VMs, and disks. After a Photon Controller tenant administrator or system administrator sets a security group for a project, the group members are granted project user rights.
 
@@ -182,7 +182,7 @@ All the commands to set security groups can contain a comma-separated list of gr
 
 ### Connecting to the Load Balancer for Secure Login
 
-After you created a security group in Lightwave, you can connect to the load balancer to create tenants, resource tickets, and projects. 
+After you created a security group in Lightwave, you can connect to the load balancer to create tenants, quotas, and projects. 
 
 First, find the load balancer's IP address by running the following commands with the Photon CLI on your  workstation: 
 
@@ -210,30 +210,30 @@ Finally, check your work:
 As the status says, you're now ready to work with the system. You can create tenants, projects, and other resources.
 
 
-### Tenants, Resource Tickets, and Projects
+### Tenants, Quotas, and Projects
 
-As a multitenant system, Photon Controller abstracts physical resources so that it can allocate them across the system on behalf of users. In Photon Controller's multitenant structure, tenants, resource tickets, and project users are closely tied together. 
+As a multitenant system, Photon Controller abstracts physical resources so that it can allocate them across the system on behalf of users. In Photon Controller's multitenant structure, tenants, quotas, and project users are closely tied together. 
 
-When you create a tenant, you give it a pool of resources  that the tenant's projects can consume. The pool is allocated through resource tickets. A resource ticket sets aside a limited amount of resources, such as CPUs, RAM, and disks. 
+When you create a tenant, you give it a pool of resources  that the tenant's projects can consume. The pool is allocated through quotas. A quota sets aside a limited amount of resources, such as CPUs, RAM, and disks. 
 
 The limits for each class of resource are defined as a tuple that includes a key, a value, and a unit.
 
 Key       | Value (type) | Unit  | Description
 --------- | ------------ | ----- | -----------
-vm        | integer      | COUNT | The number of Virtual Machines that can be created by all projects using this ticket
-vm.memory | integer      | GB    | The amount of virtual memory, in gigabytes, that can be consumed by all virtual machines in all projects using this ticket
-vm.cpu    | integer      | COUNT | The number of virtual CPU cores that can be consumed by all virtual machines in all projects using this ticket
+vm        | integer      | COUNT | The number of Virtual Machines that can be created by all projects using this quota
+vm.memory | integer      | GB    | The amount of virtual memory, in gigabytes, that can be consumed by all virtual machines in all projects using this quota
+vm.cpu    | integer      | COUNT | The number of virtual CPU cores that can be consumed by all virtual machines in all projects using this quota
 
-A resource ticket is scoped to a singe tenant, persists for the life of the tenant, and is removed when the tenant is deleted.
+A quota is scoped to a singe tenant, persists for the life of the tenant, and is removed when the tenant is deleted.
 
 ### Projects
 
-A project is a way to allocate the pool of resources assigned to a tenant through resource tickets. 
+A project is a way to allocate the pool of resources assigned to a tenant through quotas. 
 
-Tenant administrators create projects based on a resource ticket and can impose project-specific limits on ticketed resources. A project can be granted the right to use all or part of a ticket's resources. Project users can create VMs and disks by paring images with flavors.
+Tenant administrators create projects based on a quota and can impose project-specific limits on the resources. A project can be granted the right to use all or part of a quota's resources. Project users can create VMs and disks by paring images with flavors.
 
 
-For more information about tenants, projects, and resources, see [Working with Tenants, Resource Tickets, and Projects](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects).
+For more information about tenants, projects, and resources, see [Working with Tenants, Quotas, and Projects](https://github.com/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects).
 
 
 

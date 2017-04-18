@@ -7,12 +7,13 @@
     -   [Getting Started](/vmware/photon-controller/wiki/Quick-Start-Guide) | [PDF](https://vmware.github.io/photon-controller/assets/files/Photon_Controller_Getting_Started_Guide_20151116.pdf)
     -   [YAML Deployment Template](/vmware/photon-controller/wiki/Deployment-Template)
 -   Administration and Operations
-    -   [Command-Line Cheat Sheet](/vmware/photon-controller/wiki/Command-Line-Cheat-Sheet) | [PDF](https://vmware.github.io/photon-controller/assets/files/command-line-cheat-sheet.pdf)
+    -   [Command-Line Cheat Sheet](/vmware/photon-controller/wiki/Command-Line-Cheat-Sheet)
     -   [Overview of Commands](https://github.com/vmware/photon-controller-cli#example-usage)
     -   [Authenticating Multitenant Users and Groups](/vmware/photon-controller/wiki/Authenticating-Multitenant-Users-and-Groups)
     -   [Authorization Model](/vmware/photon-controller/wiki/Authorization-Model)
     -   [Connecting to the Load Balancer and Logging In](/vmware/photon-controller/wiki/Connecting-to-the-Load-Balancer)
-    -   [Tenants, Resource Tickets, and Projects](/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects)
+    -   [Tenants, Quotas, and Projects](/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects)
+    -   [Creating Tenants, Projects, and Quotas](/vmware/photon-controller/wiki/Creating-a-Tenant,-a-Project,-and-a-Quota)
     -   [Working with Tenants](/vmware/photon-controller/wiki/Working-with-Tenants)
     -   [Creating a Project](/vmware/photon-controller/wiki/Creating-a-Project)
     -   [Uploading Images](/vmware/photon-controller/wiki/Uploading-Images)
@@ -34,13 +35,12 @@
     -   [Using Harbor with Kubernetes](/vmware/photon-controller/wiki/Using-Harbor-with-kubernetes)
 -   Integration
     -   [vSAN](/vmware/photon-controller/wiki/Deploying-vSAN-for-Photon-Platform)
-    -   [NSX](/vmware/photon-controller/wiki/Setting-Up-NSX) | [PDF](https://vmware.github.io/photon-controller/assets/files/Setting-Up-NSX-for-Photon-Platform-1.1.1.pdf)
+    -   [NSX](/vmware/photon-controller/wiki/Setting-Up-NSX) | [PDF](https://vmware.github.io/photon-controller/assets/files/Setting-Up-NSX.pdf)
     -   [Photon OS Documentation](/vmware/photon-controller/wiki/Photon-OS-Documentation)
 -   API
-    -   [API Documentation](/vmware/photon-controller/wiki/API-Documentation)
+    -   [Interactive API Documentation](/vmware/photon-controller/wiki/API-Documentation)
     -   [Using the API](/vmware/photon-controller/wiki/Using-the-API)
-    -   [Rest API Methods](https://vmware.github.io/photon-controller/assets/files/api-methods.html)
-    -   [API Operations](https://vmware.github.io/photon-controller/assets/files/api-operations.html)
+    -   [API Guide](https://vmware.github.io/photon-controller/assets/files/api-list.html)
 -   Information for Developers
     -   [Compiling the CLI Tool](/vmware/photon-controller/wiki/Compile-Photon-Controller-CLI)
     -   [Installing on Photon OS](/vmware/photon-controller/wiki/RPM-Installation-on-Photon-OS)
@@ -50,3 +50,6 @@
     -   [Photon OS](https://github.com/vmware/photon)
     -   [Lightwave](https://github.com/vmware/lightwave)
     -   [Lightwave FAQ](https://github.com/vmware/lightwave/wiki/Frequently-Asked-Questions)
+-   Legal
+    -   [License](https://vmware.github.io/photon-controller/assets/files/LICENSE_Photon-Controller-1.2.txt)
+    -   [License: Terms and Conditions for Use, Reproduction, and Distribution](https://vmware.github.io/photon-controller/assets/files/Photon-Controller-1.2-GA-LICENSE.txt)

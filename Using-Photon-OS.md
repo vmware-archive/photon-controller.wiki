@@ -10,7 +10,7 @@ On your workstation, download the OVA for the minimal version of Photon OS from 
 
 Now open a web browser and connect to the Photon Controller web interface: 
 
-	http://<ip-address-of-load-balancer>
+	https://<ip-address-of-load-balancer>:4343
 
 In the Photon Controller web interface, click `Images`, and then click `Upload` image.
 

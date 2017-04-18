@@ -5,9 +5,10 @@ Here's how to set up and run an Apache Tomcat server on a Kubernetes cluster. Th
 
 First, create a new cluster on Photon Controller for the Tomcat server:
 
-`photon cluster create -n Kube2 -k KUBERNETES --dns 192.168.209.2
---gateway 192.168.209.2 --netmask 255.255.255.0 --master-ip 192.168.209.35
---container-network  10.2.0.0/16 --etcd1 192.168.209.36  -c 2`
+	photon service create -n Kube2 -k KUBERNETES --dns 192.168.209.2 \
+	--gateway 192.168.209.2 --netmask 255.255.255.0 --master-ip 192.168.209.35 \
+	--load-balancer-ip 192.168.209.34 \
+	--container-network  10.2.0.0/16 --etcd1 192.168.209.36  -c 2
 
 The container network should be in CIDR format (for example, 10.2.0.0/16).
 
@@ -16,23 +17,12 @@ Workstation, skip the creation of etcd node 2 to work within the size constraint
 
 ### Deploying an App to the Cluster
 Now we want to deploy a basic web server application onto the Kubernetes cluster we
-created. Make sure you have the `kubectl` tool installed on your workstation.
-
-#### Linux, Unix, and Mac Users
-* Download the `kubectl` utility for Mac from [https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/darwin/amd64/kubectl](https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/darwin/amd64/kubectl)
-* Download the `kubectl` utility for Linux from [https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/linux/amd64/kubectl](https://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/linux/amd64/kubectl)
-* Ensure the utility is executable: `chmod u+x kubectl`
-* Put `kubectl` in your path (optional for Mac users):
-`mv kubectl /usr/local/bin`
-
-#### Windows Users
-* Download the `kubectl` utility for Microsoft Windows from Google
-[here](https://github.com/kubernetes/kubernetes/releases/tag/v1.0.1)
-* Unzip and untar the downloaded zip and use `kubectl.exe` from the source
-tree as follows: 
+created. 
 
 
-`platforms/windows/amd64/kubectl.exe`
+Make sure you have the `kubectl` tool installed on your workstation. To download the `kubectl` utility, see [Installing and Setting Up kubectl](https://kubernetes.io/docs/tasks/kubectl/install/).
+
+
 
 
 #### Download Replication Controller and Service Files
@@ -82,5 +72,5 @@ After you deploy your app on this cluster, you may need to delete it in order
 to create additional clusters in a small environment.  When you are ready
 to delete it, run the following command: 
 
-`photon cluster delete <cluster_uuid>`
+`photon service delete <cluster_uuid>`
 
