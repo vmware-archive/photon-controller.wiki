@@ -102,7 +102,7 @@ After you install Photon Platform, you will need a workstation that can connect 
 
 ## Installing the Photon Controller Installation OVA
 
-Download the installer for Photon Controller 1.2---`installer-ova-nv-1.2.0-dfea3bb.ova`---from the following URL and then deploy it by using the vSphere Web Client:  
+Download the installer for Photon Controller 1.2---` installer-ova-nv-1.2-dd9d360.ova`---from the following URL and then deploy it by using the vSphere Web Client:  
 
 	https://github.com/vmware/photon-controller/releases
 
