@@ -233,7 +233,7 @@ A project is a way to allocate the pool of resources assigned to a tenant throug
 Tenant administrators create projects based on a quota and can impose project-specific limits on the resources. A project can be granted the right to use all or part of a quota's resources. Project users can create VMs and disks by paring images with flavors.
 
 
-For more information about tenants, projects, and resources, see [Working with Tenants, Quotas, and Projects](https://github.com/vmware/photon-controller/wiki/Tenants,-Quotas, -and-Projects).
+For more information about tenants, projects, and resources, see [Working with Tenants, Quotas, and Projects](https://github.com/vmware/photon-controller/wiki/Tenants,-Quotas,-and-Projects).
 
 
 

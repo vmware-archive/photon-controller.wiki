@@ -1,5 +1,5 @@
 A flavor is a named collection of _costs_ for a VM or disk image. 
-Flavors are closely related to [quotas](https://github.com/vmware/photon-controller/wiki/Tenants,-Quotas, -and-Projects):
+Flavors are closely related to [quotas](https://github.com/vmware/photon-controller/wiki/Tenants,-Quotas,-and-Projects):
 The costs that a flavor specifies are subtracted from the total allocation in 
 the quota you are using.
 

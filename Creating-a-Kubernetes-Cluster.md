@@ -75,7 +75,7 @@ As the Photon Controller system administrator, you typically need to enable a cl
 
 ### Creating a Tenant and a Project for the Cluster
 
-A tenant is a unit of administrative control allocated a [quota](https://github.com/vmware/photon-controller/wiki/Tenants,-Quotas, -and-Projects) for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, sets a quota to give it a pool of resources, and creates a project that uses use all the resources in the pool.
+A tenant is a unit of administrative control allocated a [quota](https://github.com/vmware/photon-controller/wiki/Tenants,-Quotas,-and-Projects) for projects, such as a Kubernetes cluster. The following sequence of commands creates a tenant, sets a quota to give it a pool of resources, and creates a project that uses use all the resources in the pool.
 
 	photon tenant create plato
 	photon tenant quota set plato \

@@ -52,7 +52,7 @@ As the Photon Controller system administrator, you typically need to enable a cl
 
 ### Creating a Tenant, a Project, and a Quota for the Cluster
 
-A tenant is a unit of administrative control allocated a [quota](https://github.com/vmware/photon-controller/wiki/Tenants,-Quotas, -and-Projects) for projects, such as a Kubernetes cluster. The command creates a tenant and gives it quota of resources with the `limits` option. To provide the tenant with resources for NSX and Kubernetes clusters, the quota includes persistent disks, VMware vSAN storage, and floating IP addresses. 
+A tenant is a unit of administrative control allocated a [quota](https://github.com/vmware/photon-controller/wiki/Tenants,-Quotas,-and-Projects) for projects, such as a Kubernetes cluster. The command creates a tenant and gives it quota of resources with the `limits` option. To provide the tenant with resources for NSX and Kubernetes clusters, the quota includes persistent disks, VMware vSAN storage, and floating IP addresses. 
 
 (This example code block requires that vSAN is installed and set up to work with Photon Controller. However, vSAN is not required for the Kubernetes cluster with NSX, and you can provision a different set of resources in the quota. See [Creating a Tenant, a Project, and a Quota](https://github.com/vmware/photon-controller/wiki/Creating-a-Tenant,-a-Project,-and-a-Quota).) 
 

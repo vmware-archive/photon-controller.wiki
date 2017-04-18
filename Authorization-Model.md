@@ -68,7 +68,7 @@ API Call                                     | Description
 
 
 
-For more information about tenants and resources, see [Understanding Multitenancy](https://github.com/vmware/photon-controller/wiki/Understanding-Multitenancy) and [Working with Tenants, Quotas, and Projects](https://github.com/vmware/photon-controller/wiki/Tenants,-Quotas, -and-Projects).
+For more information about tenants and resources, see [Understanding Multitenancy](https://github.com/vmware/photon-controller/wiki/Understanding-Multitenancy) and [Working with Tenants, Quotas, and Projects](https://github.com/vmware/photon-controller/wiki/Tenants,-Quotas,-and-Projects).
 
 
 
