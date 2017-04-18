@@ -12,7 +12,7 @@
     -   [Authenticating Multitenant Users and Groups](/vmware/photon-controller/wiki/Authenticating-Multitenant-Users-and-Groups)
     -   [Authorization Model](/vmware/photon-controller/wiki/Authorization-Model)
     -   [Connecting to the Load Balancer and Logging In](/vmware/photon-controller/wiki/Connecting-to-the-Load-Balancer)
-    -   [Tenants, Quotas, and Projects](/vmware/photon-controller/wiki/Tenants,-Resource-Tickets,-and-Projects)
+    -   [Tenants, Quotas, and Projects](/vmware/photon-controller/wiki/Tenants,-Quotas,-and-Projects)
     -   [Creating Tenants, Projects, and Quotas](/vmware/photon-controller/wiki/Creating-a-Tenant,-a-Project,-and-a-Quota)
     -   [Working with Tenants](/vmware/photon-controller/wiki/Working-with-Tenants)
     -   [Creating a Project](/vmware/photon-controller/wiki/Creating-a-Project)
