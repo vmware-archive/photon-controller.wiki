@@ -13,7 +13,7 @@
 * This release supports Kubernetes persistent volumes, both static and dynamic. See [Persistent Volumes for Kubernetes](https://github.com/vmware/photon-controller/wiki/Persistent-Volumes-for-Kubernetes). 
 * This release uses and requires OpenID Connect for authentication with Kubernetes. When using the Kubernetes CLI, you'll need to configure it with an OIDC token. The Photon Controller command-line interface has a new command to help with this, `photon service get-kubectl-auth`. The Kubernetes web interface doesn't natively support OIDC, but you can use the Kubernetes command-line interface (`kubectl proxy`) to login with OIDC. See the instructions in [Creating a Kubernetes Cluster](https://github.com/vmware/photon-controller/wiki/Creating-a-Kubernetes-Cluster).
 * This release supports deploying multiple Kubernetes masters behind a load-balancer, for high-availability.
-* This release supports deploying Kubernetes clusters on VMs attached to NSX networks. See [Setting Up a Kubernetes Cluster with NSX](https://github.com/vmware/photon-controller/wiki/Setting-Up-a-Kubernetes-Cluster-with-VMware-NSX).
+* This release supports deploying Kubernetes clusters on NSX-backed VMs (but does not provide pod-level network virtualization). See [Setting Up a Kubernetes Cluster with NSX](https://github.com/vmware/photon-controller/wiki/Setting-Up-a-Kubernetes-Cluster-with-VMware-NSX).
 * When you create a Kubernetes cluster with the command-line interface, the command has changed from `photon cluster create` to `photon service create`. 
 
 
