@@ -567,7 +567,7 @@ First, make sure the Photon Controller agent is running:
 
 Second, check whether each ESXi host has joined the Lightwave domain: 
 
-    /usr/lib/vmware/vmafd/bin/domainjoin
+    /usr/lib/vmware/vmafd/bin/domainjoin info
 
 Third, determine whether the SSL from the Lightwave certificate authority has been successfully deployed.        The SSL certificates reside in `/etc/vmware/ssl`. Run the following command and check the  Subject and X509v3 Subject Alternative Name fields. The rui.crt should have been replaced by the certificate from the Lightwave certificate authority: 
 
