@@ -1,5 +1,15 @@
 This page has links to the Photon Platform bits and related tools, along
 with checksums for validating the integrity of the files.
+# v1.2.1 Release
+See the [release notes](/vmware/photon-controller/wiki/Release-Notes) for a list of relevant changes.
+## Files and Hashes
+binary              | hash
+------------------- | ----
+[installer-ova-nv-1.2.1-77a6d82.ova](https://github.com/vmware/photon-controller/releases/download/v1.2.1/installer-ova-nv-1.2-77a6d82.ova) | <ul><li>md5 = bb0b74f85af12681964eb61ab0a82c21</li><li>sha1 = 7253125dbd49f5dc25c573413ed3c88be4b2ff39</li></ul>
+[os x cli tools](https://github.com/vmware/photon-controller/releases/download/v1.2.1/photon-darwin64-1.2-77a6d82) | <ul><li>md5 = 741b4a651fa7128fe7721fbe8957acb5</li><li>sha1 = 01fa9dbe637f7a2cfd282867b95ae3bcb0be72e2</li></ul>
+[linux cli tools](https://github.com/vmware/photon-controller/releases/download/v1.2.1/photon-linux64-1.2-77a6d82) | <ul><li>md5 = 86bcaaea5a592a3b6b06fc69c57335c3</li><li>sha1 = d238f3d6b21d03d667e1c1e2c93e9e54a69e5219</li></ul>
+[windows cli tools](https://github.com/vmware/photon-controller/releases/download/v1.2.1/photon-windows-1.2-77a6d82.exe) | <ul><li>md5 = 3ac5e94ad4de447e7368964453ca56ed</li><li>sha1 = 425cd221f1630218320b1651ed9f4a14f05a2b28</li></ul>
+
 # v1.2.0 Release
 See the [release notes](/vmware/photon-controller/wiki/Release-Notes) for a list of relevant changes.
 ## Files and Hashes
