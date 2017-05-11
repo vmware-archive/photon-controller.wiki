@@ -1,6 +1,4 @@
-## VMware Photon Platform 1.2 Release Notes
-
-### 1.2.1 Maintenance Release
+## Photon Platform 1.2.1 Maintenance Release
 
 This maintenance release fixes bugs and improves or extends several features:  
 
@@ -15,6 +13,9 @@ This maintenance release fixes bugs and improves or extends several features:
 * This release also includes a technology preview: Support  for container networking with NSX for Kubernetes
 * This release updates the user interface
 
+For more information, see the release notes for Photon Platform 1.2 below. 
+
+## VMware Photon Platform 1.2 Release Notes
 
 ### Supported Platforms
 
