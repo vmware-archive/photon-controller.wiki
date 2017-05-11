@@ -2,16 +2,16 @@
 
 This maintenance release fixes bugs and improves or extends several features:  
 
-* You can now upload images larger than 8 GB
-* This release fixes image-uploading bugs with the Photon controller agent
-* This release updates API end points to be more consistent with the refactoring done in the 1.2 release
-* You can now create Kubernetes clusters with more than 10 workers
-* This releases improves scalability and reliability
-* This release adds DNS support for creating subnets
-* This release extends validation of the installation configuration before attempting the installation
-* This release adds support for making a white list of data stores
-* This release also includes a technology preview: Support  for container networking with NSX for Kubernetes
-* This release updates the user interface
+* You can now upload images larger than 8 GB.
+* This release fixes image-uploading bugs with the Photon controller agent.
+* This release updates API end points to be more consistent with the refactoring done in the 1.2 release.
+* You can now create Kubernetes clusters with more than 10 workers.
+* This releases improves scalability and reliability.
+* This release adds DNS support for creating subnets.
+* This release extends validation of the installation configuration before attempting the installation.
+* This release adds support for making a white list of data stores.
+* This release also includes a technology preview: Support  for container networking with NSX for Kubernetes.
+* This release updates the user interface.
 
 For more information, see the release notes for Photon Platform 1.2 below. 
 
