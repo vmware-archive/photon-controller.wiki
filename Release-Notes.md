@@ -1,5 +1,21 @@
 ## VMware Photon Platform 1.2 Release Notes
 
+### 1.2.1 Maintenance Release
+
+This maintenance release fixes bugs and improves or extends several features:  
+
+* You can now upload images larger than 8 GB
+* This release fixes image-uploading bugs with the Photon controller agent
+* This release updates API end points to be more consistent with the refactoring done in the 1.2 release
+* You can now create Kubernetes clusters with more than 10 workers
+* This releases improves scalability and reliability
+* This release adds DNS support for creating subnets
+* This release extends validation of the installation configuration before attempting the installation
+* This release adds support for making a white list of data stores
+* This release also includes a technology preview: Support  for container networking with NSX for Kubernetes
+* This release updates the user interface
+
+
 ### Supported Platforms
 
 * This release of Photon Platform must be used with VMware ESXi 6.5, Patch 201701001 (ESXi650-201701001), which you can find by searching for patches for ESXi 6.5.0 on the [My VMware Product Patches web site](https://my.vmware.com/group/vmware/patch) at [https://my.vmware.com/group/vmware/patch](https://my.vmware.com/group/vmware/patch). The patch's build number is 4887370. Support for ESX 6.0 has been dropped.
