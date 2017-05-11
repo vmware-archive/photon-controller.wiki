@@ -1,4 +1,4 @@
-## Photon Platform 1.2.1 Maintenance Release
+## VMware Photon Platform 1.2.1 Maintenance Release
 
 This maintenance release fixes bugs and improves or extends several features:  
 
