@@ -26,7 +26,7 @@ As a tenant administrator, you need to set a quota that specifies, among other t
     ephemeral-disk 100 COUNT, persistent-disk.capacity 100 GB,  \
     persistent-disk 100 COUNT, storage.LOCAL_VMFS 100 COUNT, \
     storage.SHARED_VMFS 100 COUNT, storage.VSAN 100 COUNT, \
-    storage.NFS 100 COUNT’
+    storage.NFS 100 COUNT'
 
 
 ### Creating a Dynamically Provisioned Persistent Volume
