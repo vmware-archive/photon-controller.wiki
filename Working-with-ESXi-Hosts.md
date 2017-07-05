@@ -25,7 +25,7 @@ The Photon Platform installer VM includes a command-line utility that you use to
 
 Here's an example of the command to install the VIBs on an ESXi host: 
 
-	/opt/vmware/photon/controller/bin/photon-setup agent 
+	/opt/vmware/photon/controller/bin/photon-setup agent install
 	-esxi_host 192.0.2.23
 	-esxi_password  Secret1!
 	-lw_domain      lightwave-1.example.com
