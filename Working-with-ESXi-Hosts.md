@@ -56,8 +56,20 @@ Here's the usage information the `photon host create` command:
 	   --tag value, -t value                tag for the host (MGMT and/or CLOUD)
 	   --metadata value, -m value           metadata for the host 
 
-Metadata values need to provided in the following form : 
-	{"MANAGEMENT_DATASTORE":"<datastore_name>", "MANAGEMENT_NETWORK_DNS_SERVER":"<internal_dns_server>","MANAGEMENT_NETWORK_GATEWAY":"<net_gateway>","MANAGEMENT_NETWORK_IP":"<net_ip>",MANAGEMENT_NETWORK_NETMASK":"<net_netmask>", "MANAGEMENT_PORTGROUP":"<dedicated_host_portgroup>"}
+Metadata values need to provided in the following form (use double-quotes only) : 
+
+```
+{"MANAGEMENT_DATASTORE":"<datastore_name>", "MANAGEMENT_NETWORK_DNS_SERVER":"<internal_dns_server>","MANAGEMENT_NETWORK_GATEWAY":"<net_gateway>","MANAGEMENT_NETWORK_IP":"<net_ip>",MANAGEMENT_NETWORK_NETMASK":"<net_netmask>", "MANAGEMENT_PORTGROUP":"<dedicated_host_portgroup>"}
+```
+
+If you want to specify metadatas, which is mandatory for a MGMT node, the best way to achieve it is to let the photon command prompts us to provide the required metadatas. Here is an example command with all the mandatory metadatas for a MGMT node : 
+
+```
+$ photon host create --username root --password <host_pass> --address <host_ip_addr> --tag MGMT,CLOUD # Press Enter
+
+Host Metadata ({'key':'value'}. required by host of 'MGMT' tag): {"MANAGEMENT_DATASTORE":"datastore1", "MANAGEMENT_NETWORK_DNS_SERVER":"193.51.196.130", "MANAGEMENT_NETWORK_GATEWAY":"128.93.130.100","MANAGEMENT_NETWORK_IP":"128.93.130.0", "MANAGEMENT_NETWORK_NETMASK":"255.255.255.0", "MANAGEMENT_PORTGROUP":"VM Network"}
+CREATE_HOST completed for 'host' entity cea32cb3-6125-4498-b67c-9fb9eb06cb36                        
+```
 
 After you create the host, you must provision it with the `photon host provision` command so that it is in a ready state: 
 
