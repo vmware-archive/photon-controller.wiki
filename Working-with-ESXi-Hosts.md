@@ -53,10 +53,12 @@ Here's the usage information the `photon host create` command:
 	   --password value, -p value           password to create host
 	   --address value, -i value            ip address of the host
 	   --availability_zone value, -z value  availability zone of the host
-	   --tag value, -t value                tag for the host
-	   --metadata value, -m value           metadata for the host   
+	   --tag value, -t value                tag for the host (MGMT and/or CLOUD)
+	   --metadata value, -m value           metadata for the host 
 
-  
+Metadata values need to provided in the following form : 
+  {"MANAGEMENT_DATASTORE":"<datastore_name>", "MANAGEMENT_NETWORK_DNS_SERVER":"<internal_dns_server>", "MANAGEMENT_NETWORK_GATEWAY":"<net_gateway>","MANAGEMENT_NETWORK_IP":"<net_ip>", "MANAGEMENT_NETWORK_NETMASK":"<net_netmask>", "MANAGEMENT_PORTGROUP":"<dedicated_host_portgroup>"}
+
 After you create the host, you must provision it with the `photon host provision` command so that it is in a ready state: 
 
 	photon host provision -h
