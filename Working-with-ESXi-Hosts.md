@@ -57,7 +57,9 @@ Here's the usage information the `photon host create` command:
 	   --metadata value, -m value           metadata for the host 
 
 Metadata values need to provided in the following form : 
-  {"MANAGEMENT_DATASTORE":"<datastore_name>", "MANAGEMENT_NETWORK_DNS_SERVER":"<internal_dns_server>", "MANAGEMENT_NETWORK_GATEWAY":"<net_gateway>","MANAGEMENT_NETWORK_IP":"<net_ip>", "MANAGEMENT_NETWORK_NETMASK":"<net_netmask>", "MANAGEMENT_PORTGROUP":"<dedicated_host_portgroup>"}
+     {"MANAGEMENT_DATASTORE":"<datastore_name>", "MANAGEMENT_NETWORK_DNS_SERVER":"<internal_dns_server>", 
+     "MANAGEMENT_NETWORK_GATEWAY":"<net_gateway>","MANAGEMENT_NETWORK_IP":"<net_ip>", 
+     "MANAGEMENT_NETWORK_NETMASK":"<net_netmask>", "MANAGEMENT_PORTGROUP":"<dedicated_host_portgroup>"}
 
 After you create the host, you must provision it with the `photon host provision` command so that it is in a ready state: 
 
