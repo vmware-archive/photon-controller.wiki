@@ -83,7 +83,7 @@ A tenant is a unit of administrative control allocated a [quota](https://github.
 	photon project create --tenant "plato" --name "plato-prjt" \
 	    --limits "vm.memory 100 GB, vm.cpu 100 COUNT, vm 100 COUNT, \
 	    persistent-disk 100 COUNT, persistent-disk.capacity 200 GB, \
-	    ephereral-disk 100 COUNT, ephereral-disk.capacity 200 GB" 
+	    ephemeral-disk 100 COUNT, ephemeral-disk.capacity 200 GB" 
 	photon tenant set "plato"
 	photon project set "plato-prjt"
 
