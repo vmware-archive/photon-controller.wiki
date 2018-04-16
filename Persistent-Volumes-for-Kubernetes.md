@@ -1,4 +1,4 @@
-Persistent volumes let pods create storage that persists beyond the lifetime of a pod. As a Photoon project user, you can create persistent disks on Photon Platform and expose them as static persistent volumes in Kubernetes. 
+Persistent volumes let pods create storage that persists beyond the lifetime of a pod. As a Photon project user, you can create persistent disks on Photon Platform and expose them as static persistent volumes in Kubernetes. 
 
 After you deploy a Kubernetes cluster, you can create dynamic persistent volumes entirely within Kubernetes without the intervention of an administrator. A tenant administrator, however, must provision a quota that includes persistent disks and storage resources.  
 
